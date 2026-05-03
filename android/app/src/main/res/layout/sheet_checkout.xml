@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:background="?android:colorBackground"
+    android:paddingBottom="32dp">
+    <!-- Handle -->
+    <View android:layout_width="40dp" android:layout_height="4dp"
+        android:layout_gravity="center" android:layout_marginTop="12dp"
+        android:layout_marginBottom="16dp" android:background="#444444"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Checkout" android:textColor="?android:textColorPrimary" android:textSize="22sp"
+        android:textStyle="bold" android:layout_marginHorizontal="20dp" android:layout_marginBottom="20dp"/>
+    <!-- Order Summary -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="8dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Items" android:textColor="?android:textColorSecondary" android:textSize="15sp"/>
+        <TextView android:id="@+id/tvCheckoutCount"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="20dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Total" android:textColor="?android:textColorSecondary"
+            android:textSize="18sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/tvCheckoutTotal"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#2979FF" android:textSize="22sp" android:textStyle="bold"/>
+    </LinearLayout>
+    <!-- Divider -->
+    <View android:layout_width="match_parent" android:layout_height="1dp"
+        android:background="?attr/colorSurface" android:layout_marginBottom="20dp"/>
+    <!-- Address -->
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Delivery Address" android:textColor="?android:textColorPrimary" android:textSize="15sp"
+        android:textStyle="bold" android:layout_marginHorizontal="20dp" android:layout_marginBottom="8dp"/>
+    <EditText android:id="@+id/etCheckoutAddress"
+        android:layout_width="match_parent" android:layout_height="52dp"
+        android:layout_marginHorizontal="20dp" android:layout_marginBottom="20dp"
+        android:background="?attr/colorSurface" android:textColor="?android:textColorPrimary" android:textColorHint="#666666"
+        android:hint="Enter your address" android:padding="12dp" android:inputType="textPostalAddress"/>
+    <!-- Payment -->
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Payment Method" android:textColor="?android:textColorPrimary" android:textSize="15sp"
+        android:textStyle="bold" android:layout_marginHorizontal="20dp" android:layout_marginBottom="12dp"/>
+    <RadioGroup android:id="@+id/rgPayment"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="24dp">
+        <RadioButton android:id="@+id/rbCash"
+            android:layout_width="match_parent" android:layout_height="52dp"
+            android:text="💵  Cash on delivery" android:textColor="?android:textColorPrimary"
+            android:checked="true" android:background="?attr/colorSurface" android:padding="12dp"
+            android:layout_marginBottom="8dp"/>
+        <RadioButton android:id="@+id/rbCard"
+            android:layout_width="match_parent" android:layout_height="52dp"
+            android:text="💳  Pay by card" android:textColor="?android:textColorPrimary"
+            android:background="?attr/colorSurface" android:padding="12dp" android:layout_marginBottom="8dp"/>
+        <RadioButton android:id="@+id/rbOnline"
+            android:layout_width="match_parent" android:layout_height="52dp"
+            android:text="📱  Online payment" android:textColor="?android:textColorPrimary"
+            android:background="?attr/colorSurface" android:padding="12dp"/>
+    </RadioGroup>
+    <!-- Confirm Button -->
+    <TextView android:id="@+id/btnConfirmOrder"
+        android:layout_width="match_parent" android:layout_height="56dp"
+        android:layout_marginHorizontal="20dp" android:background="#2979FF"
+        android:text="Confirm Order" android:textColor="?android:textColorPrimary"
+        android:textSize="17sp" android:textStyle="bold" android:gravity="center"/>
+</LinearLayout>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:background="?android:colorBackground" android:paddingBottom="32dp">
+    <View android:layout_width="40dp" android:layout_height="4dp"
+        android:layout_gravity="center" android:layout_marginTop="12dp"
+        android:layout_marginBottom="16dp" android:background="#444444"/>
+    <!-- Driver info -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:padding="16dp" android:gravity="center_vertical">
+        <TextView android:layout_width="64dp" android:layout_height="64dp"
+            android:text="👨‍✈️" android:textSize="36sp" android:gravity="center"
+            android:background="?attr/colorSurface"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="12dp">
+            <TextView android:id="@+id/tvDriverName"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Aleksey" android:textColor="?android:textColorPrimary"
+                android:textSize="18sp" android:textStyle="bold"/>
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="⭐" android:textSize="14sp"/>
+                <TextView android:id="@+id/tvDriverRating"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="4.9" android:textColor="#FFD700"
+                    android:textSize="14sp" android:layout_marginStart="2dp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text=" • " android:textColor="#666666"/>
+                <TextView android:id="@+id/tvDriverCar"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Toyota Camry" android:textColor="?android:textColorSecondary" android:textSize="14sp"/>
+            </LinearLayout>
+            <TextView android:id="@+id/tvDriverPlate"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="А123ВС77" android:textColor="#2979FF"
+                android:textSize="13sp" android:textStyle="bold"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/tvEtaMin"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="5" android:textColor="#4CAF50"
+                android:textSize="32sp" android:textStyle="bold" android:gravity="center"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="min" android:textColor="?android:textColorSecondary" android:textSize="12sp" android:gravity="center"/>
+        </LinearLayout>
+    </LinearLayout>
+    <!-- Car class badge -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="16dp">
+        <TextView android:id="@+id/tvRideClass"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Economy" android:textColor="?android:textColorPrimary" android:textSize="13sp"
+            android:background="#2979FF" android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp" android:layout_marginEnd="8dp"/>
+        <TextView android:id="@+id/tvRidePrice"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="249 ₽" android:textColor="#4CAF50"
+            android:textSize="16sp" android:textStyle="bold" android:gravity="center_vertical"/>
+    </LinearLayout>
+    <!-- Route -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:background="?attr/colorSurface"
+        android:layout_marginHorizontal="16dp" android:padding="12dp" android:layout_marginBottom="16dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="8dp">
+            <View android:layout_width="10dp" android:layout_height="10dp"
+                android:background="#4CAF50" android:layout_marginEnd="10dp"/>
+            <TextView android:id="@+id/tvRideFrom"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:textColor="?android:textColorPrimary" android:textSize="14sp"/>
+        </LinearLayout>
+        <View android:layout_width="1dp" android:layout_height="16dp"
+            android:background="#444444" android:layout_marginStart="4dp" android:layout_marginBottom="8dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <View android:layout_width="10dp" android:layout_height="10dp"
+                android:background="#FF3B30" android:layout_marginEnd="10dp"/>
+            <TextView android:id="@+id/tvRideTo"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:textColor="?android:textColorPrimary" android:textSize="14sp"/>
+        </LinearLayout>
+    </LinearLayout>
+    <!-- Timer -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="20dp" android:gravity="center_vertical">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Driver is on the way"
+            android:textColor="?android:textColorSecondary" android:textSize="13sp"/>
+        <TextView android:id="@+id/tvRideTimer"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="05:00" android:textColor="#2979FF"
+            android:textSize="20sp" android:textStyle="bold"/>
+    </LinearLayout>
+    <!-- Buttons -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginHorizontal="16dp">
+        <TextView android:id="@+id/btnCancelRide"
+            android:layout_width="0dp" android:layout_height="52dp"
+            android:layout_weight="1" android:background="?attr/colorSurface"
+            android:text="Cancel" android:textColor="#FF3B30"
+            android:textSize="15sp" android:textStyle="bold"
+            android:gravity="center" android:layout_marginEnd="8dp"/>
+        <TextView android:id="@+id/btnCallDriver"
+            android:layout_width="0dp" android:layout_height="52dp"
+            android:layout_weight="1" android:background="#2979FF"
+            android:text="📞 Call Driver" android:textColor="?android:textColorPrimary"
+            android:textSize="15sp" android:textStyle="bold" android:gravity="center"/>
+    </LinearLayout>
+</LinearLayout>
