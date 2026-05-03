@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#121212">
+    android:background="?android:colorBackground">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -24,7 +24,7 @@
             android:layout_height="wrap_content"
             android:text="@string/app_tagline"
             android:textSize="14sp"
-            android:textColor="#888888"
+            android:textColor="?android:textColorSecondary"
             android:layout_marginBottom="48dp"/>
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilEmail"
@@ -38,7 +38,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="textEmailAddress"
-                android:textColor="#FFFFFF"/>
+                android:textColor="?android:textColorPrimary"/>
         </com.google.android.material.textfield.TextInputLayout>
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilPassword"
@@ -53,7 +53,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="textPassword"
-                android:textColor="#FFFFFF"/>
+                android:textColor="?android:textColorPrimary"/>
         </com.google.android.material.textfield.TextInputLayout>
         <TextView
             android:id="@+id/tvForgotPassword"
@@ -85,18 +85,18 @@
             android:gravity="center"
             android:layout_marginBottom="16dp">
             <View android:layout_width="0dp" android:layout_height="1dp"
-                android:layout_weight="1" android:background="#333333"/>
+                android:layout_weight="1" android:background="?attr/colorSurface"/>
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="@string/txt_or" android:textColor="#888888" android:padding="8dp"/>
+                android:text="@string/txt_or" android:textColor="?android:textColorSecondary" android:padding="8dp"/>
             <View android:layout_width="0dp" android:layout_height="1dp"
-                android:layout_weight="1" android:background="#333333"/>
+                android:layout_weight="1" android:background="?attr/colorSurface"/>
         </LinearLayout>
         <Button
             android:id="@+id/btnGoogle"
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:text="@string/btn_google"
-            android:textColor="#FFFFFF"
+            android:textColor="?android:textColorPrimary"
             android:backgroundTint="#333333"
             android:layout_marginBottom="12dp"/>
         <Button
@@ -104,7 +104,7 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:text="@string/btn_biometric"
-            android:textColor="#FFFFFF"
+            android:textColor="?android:textColorPrimary"
             android:backgroundTint="#333333"
             android:layout_marginBottom="32dp"/>
         <LinearLayout
@@ -115,7 +115,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/txt_no_account"
-                android:textColor="#888888"/>
+                android:textColor="?android:textColorSecondary"/>
             <TextView
                 android:id="@+id/tvRegister"
                 android:layout_width="wrap_content"

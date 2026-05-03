@@ -1,42 +1,36 @@
 package com.nexacity.app.ui.food;
-import android.os.Bundle;
 import android.view.*;
+import android.widget.*;
 import androidx.annotation.*;
-import androidx.fragment.app.Fragment;
-import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.*;
 import com.bumptech.glide.Glide;
 import com.nexacity.app.R;
-import com.nexacity.app.api.RetrofitClient;
-import com.nexacity.app.databinding.FragmentFoodBinding;
-import com.nexacity.app.model.*;
-import retrofit2.*;
-import java.util.*;
-
+import com.nexacity.app.model.MenuItemModel;
+import java.util.List;
 public class MenuAdapter extends RecyclerView.Adapter<MenuAdapter.VH> {
-    interface OnAdd { void add(MenuItemModel item); }
     private final List<MenuItemModel> items;
-    private final OnAdd onAdd;
-    MenuAdapter(List<MenuItemModel> items, OnAdd onAdd) { this.items = items; this.onAdd = onAdd; }
+    public MenuAdapter(List<MenuItemModel> items) { this.items = items; }
     @NonNull @Override public VH onCreateViewHolder(@NonNull ViewGroup p, int t) {
         return new VH(LayoutInflater.from(p.getContext()).inflate(R.layout.item_menu_item, p, false));
     }
     @Override public void onBindViewHolder(@NonNull VH h, int pos) {
-        MenuItemModel item = items.get(pos);
-        h.tvName.setText(item.name);
-        h.tvDesc.setText(item.description);
-        h.tvPrice.setText(String.format("%.0f ₽", item.price));
-        h.tvWeight.setText(item.weightGrams + " г");
-        Glide.with(h.ivPhoto).load(item.imageUrl).centerCrop().into(h.ivPhoto);
-        h.btnAdd.setOnClickListener(v -> onAdd.add(item));
+        MenuItemModel m = items.get(pos);
+        if (h.tvName != null) h.tvName.setText(m.name);
+        if (h.tvDesc != null) h.tvDesc.setText(m.description);
+        if (h.tvPrice != null) h.tvPrice.setText(String.format("%.0f ₽", m.price));
+        if (h.tvWeight != null) h.tvWeight.setText(m.weightGrams + "g");
+        if (h.ivPhoto != null && m.imageUrl != null)
+            Glide.with(h.ivPhoto).load(m.imageUrl).centerCrop().into(h.ivPhoto);
     }
-    @Override public int getItemCount() { return items.size(); }
+    @Override public int getItemCount() { return items == null ? 0 : items.size(); }
     static class VH extends RecyclerView.ViewHolder {
-        android.widget.TextView tvName, tvDesc, tvPrice, tvWeight;
-        android.widget.ImageView ivPhoto; android.widget.Button btnAdd;
+        ImageView ivPhoto; TextView tvName, tvDesc, tvPrice, tvWeight;
         VH(View v) { super(v);
-            tvName = v.findViewById(R.id.tvMenuName); tvDesc = v.findViewById(R.id.tvMenuDesc);
-            tvPrice = v.findViewById(R.id.tvMenuPrice); tvWeight = v.findViewById(R.id.tvMenuWeight);
-            ivPhoto = v.findViewById(R.id.ivMenuPhoto); btnAdd = v.findViewById(R.id.btnMenuAdd); }
+            ivPhoto = v.findViewById(R.id.ivMenuItemPhoto);
+            tvName = v.findViewById(R.id.tvMenuItemName);
+            tvDesc = v.findViewById(R.id.tvMenuItemDesc);
+            tvPrice = v.findViewById(R.id.tvMenuItemPrice);
+            tvWeight = v.findViewById(R.id.tvMenuItemWeight);
+        }
     }
 }

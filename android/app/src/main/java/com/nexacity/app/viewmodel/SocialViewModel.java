@@ -8,18 +8,18 @@ import com.nexacity.app.utils.Resource;
 import retrofit2.*;
 import java.util.List;
 public class SocialViewModel extends AndroidViewModel {
-    private final MutableLiveData<Resource<PagedResult<PostModel>>> feed = new MutableLiveData<>();
-    private final MutableLiveData<Resource<PostModel>> post = new MutableLiveData<>();
+    private final MutableLiveData<Resource<List<PostModel>>> feed = new MutableLiveData<>();
     private final MutableLiveData<Resource<List<StoryPreview>>> stories = new MutableLiveData<>();
     public SocialViewModel(@NonNull Application app) { super(app); }
     public void loadFeed(int page) {
         feed.setValue(Resource.loading());
-        RetrofitClient.api().getPosts(page, 20).enqueue(new Callback<ApiResponse<PagedResult<PostModel>>>() {
-            @Override public void onResponse(Call<ApiResponse<PagedResult<PostModel>>> c, Response<ApiResponse<PagedResult<PostModel>>> r) {
-                if (r.isSuccessful() && r.body() != null) feed.postValue(Resource.success(r.body().data));
-                else feed.postValue(Resource.error("Ошибка"));
+        RetrofitClient.api().getPosts().enqueue(new Callback<ApiResponse<List<PostModel>>>() {
+            @Override public void onResponse(Call<ApiResponse<List<PostModel>>> c, Response<ApiResponse<List<PostModel>>> r) {
+                if (r.isSuccessful() && r.body() != null && r.body().data != null)
+                    feed.postValue(Resource.success(r.body().data));
+                else feed.postValue(Resource.error("Error"));
             }
-            @Override public void onFailure(Call<ApiResponse<PagedResult<PostModel>>> c, Throwable t) { feed.postValue(Resource.error(t.getMessage())); }
+            @Override public void onFailure(Call<ApiResponse<List<PostModel>>> c, Throwable t) { feed.postValue(Resource.error(t.getMessage())); }
         });
     }
     public void likePost(long postId) {
@@ -36,6 +36,6 @@ public class SocialViewModel extends AndroidViewModel {
             @Override public void onFailure(Call<ApiResponse<List<StoryPreview>>> c, Throwable t) {}
         });
     }
-    public LiveData<Resource<PagedResult<PostModel>>> getFeed() { return feed; }
+    public LiveData<Resource<List<PostModel>>> getFeed() { return feed; }
     public LiveData<Resource<List<StoryPreview>>> getStories() { return stories; }
 }

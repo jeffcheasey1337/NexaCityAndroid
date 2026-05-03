@@ -1,67 +1,54 @@
 package com.nexacity.app.adapter;
 import android.view.*;
-import androidx.annotation.NonNull;
-import androidx.recyclerview.widget.*;
+import android.widget.*;
+import androidx.annotation.*;
+import androidx.recyclerview.widget.DiffUtil;
+import androidx.recyclerview.widget.ListAdapter;
+import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.nexacity.app.R;
-import com.nexacity.app.model.*;
-import java.util.List;
-
+import com.nexacity.app.model.RentalModel;
+import java.util.*;
 public class RentalAdapter extends ListAdapter<RentalModel, RentalAdapter.VH> {
-
     public interface OnClick { void onClick(RentalModel r); }
-    private final OnClick onClick;
-
-    public RentalAdapter(OnClick onClick) {
+    private final OnClick listener;
+    public RentalAdapter(OnClick listener) {
         super(new DiffUtil.ItemCallback<RentalModel>() {
             @Override public boolean areItemsTheSame(@NonNull RentalModel a, @NonNull RentalModel b) { return a.id == b.id; }
-            @Override public boolean areContentsTheSame(@NonNull RentalModel a, @NonNull RentalModel b) { return a.pricePerMonth == b.pricePerMonth; }
+            @Override public boolean areContentsTheSame(@NonNull RentalModel a, @NonNull RentalModel b) { return a.id == b.id; }
         });
-        this.onClick = onClick;
+        this.listener = listener;
     }
-
-    @NonNull @Override
-    public VH onCreateViewHolder(@NonNull ViewGroup p, int t) {
+    @NonNull @Override public VH onCreateViewHolder(@NonNull ViewGroup p, int t) {
         return new VH(LayoutInflater.from(p.getContext()).inflate(R.layout.item_rental, p, false));
     }
-
-    @Override
-    public void onBindViewHolder(@NonNull VH h, int pos) {
-        RentalModel r = getItem(pos);
-        h.tvTitle.setText(r.title);
-        h.tvType.setText(r.type);
-        h.tvCity.setText(r.city);
-        h.tvArea.setText((int)r.areaSqm + " м² · " + r.rooms + " комн.");
-        h.tvRating.setText(String.valueOf(r.rating));
-
-        if ("SHORT".equals(r.rentalPeriod))
-            h.tvPrice.setText((int)r.pricePerNight + " ₽/сут");
-        else
-            h.tvPrice.setText((int)r.pricePerMonth + " ₽/мес");
-
-        if (r.imageUrls != null && !r.imageUrls.isEmpty()) {
-            Glide.with(h.ivPhoto).load(r.imageUrls.get(0))
-                .placeholder(R.drawable.ic_rental_placeholder).into(h.ivPhoto);
+    @Override public void onBindViewHolder(@NonNull VH h, int pos) {
+        RentalModel m = getItem(pos);
+        if (h.tvTitle != null) h.tvTitle.setText(m.title);
+        if (h.tvType != null) h.tvType.setText(m.type != null ? m.type : "Apartment");
+        if (h.tvAddress != null) h.tvAddress.setText(m.address != null ? "📍 " + m.address : "");
+        if (h.tvRooms != null) h.tvRooms.setText(m.rooms + " rooms • " + (int)m.areaSqm + " m²");
+        if (h.tvPrice != null) {
+            double price = m.pricePerNight > 0 ? m.pricePerNight : m.pricePerMonth;
+            String period = m.pricePerNight > 0 ? "/night" : "/month";
+            h.tvPrice.setText(String.format("%.0f ₽%s", price, period));
         }
-        h.itemView.setOnClickListener(v -> onClick.onClick(r));
+        String imgUrl = (m.imageUrls != null && !m.imageUrls.isEmpty()) ? m.imageUrls.get(0) : m.imageUrl;
+        if (h.ivPhoto != null && imgUrl != null)
+            Glide.with(h.ivPhoto).load(imgUrl).centerCrop().placeholder(android.R.color.darker_gray).into(h.ivPhoto);
+        if (h.btnBook != null) h.btnBook.setOnClickListener(v -> { if (listener != null) listener.onClick(m); });
+        h.itemView.setOnClickListener(v -> { if (listener != null) listener.onClick(m); });
     }
-
     static class VH extends RecyclerView.ViewHolder {
-        android.widget.ImageView ivPhoto;
-        android.widget.TextView  tvTitle, tvType, tvCity, tvArea, tvRating, tvPrice;
-        VH(View v) {
-            super(v);
-            ivPhoto  = v.findViewById(R.id.ivRentalPhoto);
-            tvTitle  = v.findViewById(R.id.tvRentalTitle);
-            tvType   = v.findViewById(R.id.tvRentalType);
-            tvCity   = v.findViewById(R.id.tvRentalCity);
-            tvArea   = v.findViewById(R.id.tvRentalArea);
-            tvRating = v.findViewById(R.id.tvRentalRating);
-            tvPrice  = v.findViewById(R.id.tvRentalPrice);
+        ImageView ivPhoto; TextView tvTitle, tvType, tvAddress, tvRooms, tvPrice, btnBook;
+        VH(View v) { super(v);
+            ivPhoto = v.findViewById(R.id.ivRentalPhoto);
+            tvTitle = v.findViewById(R.id.tvRentalTitle);
+            tvType = v.findViewById(R.id.tvRentalType);
+            tvAddress = v.findViewById(R.id.tvRentalAddress);
+            tvRooms = v.findViewById(R.id.tvRentalRooms);
+            tvPrice = v.findViewById(R.id.tvRentalPrice);
+            btnBook = v.findViewById(R.id.btnRentalBook);
         }
     }
 }
-
-// ════════════════════════════════════════════════════════
-// ServiceGridAdapter — home screen 8-icon grid
-// ════════════════════════════════════════════════════════

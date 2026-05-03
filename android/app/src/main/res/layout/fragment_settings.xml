@@ -1,245 +1,143 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:background="@color/bgPrimary">
-
+    android:background="?android:colorBackground">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:gravity="center_vertical"
-        android:paddingTop="56dp" android:paddingHorizontal="20dp" android:paddingBottom="12dp">
-        <ImageButton android:id="@+id/btnBack"
-            android:layout_width="36dp" android:layout_height="36dp"
-            android:background="@drawable/bg_chip_glass"
-            android:src="@drawable/ic_back" android:layout_marginEnd="12dp"/>
+        android:orientation="vertical" android:paddingTop="56dp" android:paddingBottom="100dp">
+        <!-- Header -->
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Настройки"
-            android:textAppearance="@style/TextAppearance.NexaCity.LargeTitle"/>
-    </LinearLayout>
-
-    <androidx.core.widget.NestedScrollView
-        android:layout_width="match_parent" android:layout_height="match_parent"
-        android:overScrollMode="never">
+            android:text="Settings" android:textColor="?android:textColorPrimary"
+            android:textSize="28sp" android:textStyle="bold"
+            android:layout_marginHorizontal="20dp" android:layout_marginBottom="24dp"/>
+        <!-- Profile card -->
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingBottom="32dp">
-
-            <!-- Уведомления -->
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Уведомления" android:textAppearance="@style/TextAppearance.NexaCity.Footnote"
-                android:textColor="@color/textSecondary" android:layout_marginTop="24dp"
-                android:layout_marginBottom="8dp" android:paddingStart="4dp"/>
-
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginBottom="20dp" style="@style/Widget.NexaCity.Card">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
-                    <include layout="@layout/item_settings_row"
-                        android:id="@+id/rowNotifOrders"/>
-                    <!-- Повторяем для каждого типа через код — здесь показан паттерн -->
-
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="52dp"
-                        android:orientation="horizontal" android:gravity="center_vertical"
-                        android:paddingHorizontal="16dp">
-                        <ImageView android:layout_width="20dp" android:layout_height="20dp"
-                            android:src="@drawable/ic_orders" android:layout_marginEnd="12dp" android:alpha="0.6"/>
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:text="Заказы и доставка"
-                            android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
-                        <com.google.android.material.switchmaterial.SwitchMaterial
-                            android:id="@+id/switchNotifOrders"
-                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    </LinearLayout>
-
-                    <View android:layout_width="match_parent" android:layout_height="0.5dp"
-                        android:background="@color/glassBorder" android:layout_marginStart="48dp"/>
-
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="52dp"
-                        android:orientation="horizontal" android:gravity="center_vertical"
-                        android:paddingHorizontal="16dp">
-                        <ImageView android:layout_width="20dp" android:layout_height="20dp"
-                            android:src="@drawable/ic_taxi" android:layout_marginEnd="12dp" android:alpha="0.6"/>
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:text="Такси"
-                            android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
-                        <com.google.android.material.switchmaterial.SwitchMaterial
-                            android:id="@+id/switchNotifTaxi"
-                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    </LinearLayout>
-
-                    <View android:layout_width="match_parent" android:layout_height="0.5dp"
-                        android:background="@color/glassBorder" android:layout_marginStart="48dp"/>
-
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="52dp"
-                        android:orientation="horizontal" android:gravity="center_vertical"
-                        android:paddingHorizontal="16dp">
-                        <ImageView android:layout_width="20dp" android:layout_height="20dp"
-                            android:src="@drawable/ic_promo" android:layout_marginEnd="12dp" android:alpha="0.6"/>
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:text="Акции и промокоды"
-                            android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
-                        <com.google.android.material.switchmaterial.SwitchMaterial
-                            android:id="@+id/switchNotifPromo"
-                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    </LinearLayout>
-
-                    <View android:layout_width="match_parent" android:layout_height="0.5dp"
-                        android:background="@color/glassBorder" android:layout_marginStart="48dp"/>
-
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="52dp"
-                        android:orientation="horizontal" android:gravity="center_vertical"
-                        android:paddingHorizontal="16dp">
-                        <ImageView android:layout_width="20dp" android:layout_height="20dp"
-                            android:src="@drawable/ic_chat" android:layout_marginEnd="12dp" android:alpha="0.6"/>
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:text="Сообщения"
-                            android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
-                        <com.google.android.material.switchmaterial.SwitchMaterial
-                            android:id="@+id/switchNotifChat"
-                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    </LinearLayout>
-
-                    <View android:layout_width="match_parent" android:layout_height="0.5dp"
-                        android:background="@color/glassBorder" android:layout_marginStart="48dp"/>
-
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="52dp"
-                        android:orientation="horizontal" android:gravity="center_vertical"
-                        android:paddingHorizontal="16dp">
-                        <ImageView android:layout_width="20dp" android:layout_height="20dp"
-                            android:src="@drawable/ic_social" android:layout_marginEnd="12dp" android:alpha="0.6"/>
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:text="Лента и соцсеть"
-                            android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
-                        <com.google.android.material.switchmaterial.SwitchMaterial
-                            android:id="@+id/switchNotifSocial"
-                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    </LinearLayout>
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Безопасность -->
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Безопасность" android:textAppearance="@style/TextAppearance.NexaCity.Footnote"
-                android:textColor="@color/textSecondary" android:layout_marginBottom="8dp"
-                android:paddingStart="4dp"/>
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardBiometric"
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginBottom="20dp" style="@style/Widget.NexaCity.Card">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="52dp"
-                    android:orientation="horizontal" android:gravity="center_vertical"
-                    android:paddingHorizontal="16dp">
-                    <ImageView android:layout_width="20dp" android:layout_height="20dp"
-                        android:src="@drawable/ic_face_id" android:layout_marginEnd="12dp" android:alpha="0.6"/>
-                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
-                        android:layout_weight="1" android:orientation="vertical">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="Вход по биометрии"
-                            android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="Face ID / отпечаток"
-                            android:textAppearance="@style/TextAppearance.NexaCity.Caption"/>
-                    </LinearLayout>
-                    <com.google.android.material.switchmaterial.SwitchMaterial
-                        android:id="@+id/switchBiometric"
-                        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Интерфейс -->
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Интерфейс" android:textAppearance="@style/TextAppearance.NexaCity.Footnote"
-                android:textColor="@color/textSecondary" android:layout_marginBottom="8dp"
-                android:paddingStart="4dp"/>
-
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginBottom="20dp" style="@style/Widget.NexaCity.Card">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="52dp"
-                        android:orientation="horizontal" android:gravity="center_vertical"
-                        android:paddingHorizontal="16dp">
-                        <ImageView android:layout_width="20dp" android:layout_height="20dp"
-                            android:src="@drawable/ic_more" android:layout_marginEnd="12dp" android:alpha="0.6"/>
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:text="Тёмная тема"
-                            android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
-                        <com.google.android.material.switchmaterial.SwitchMaterial
-                            android:id="@+id/switchDarkTheme"
-                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    </LinearLayout>
-
-                    <View android:layout_width="match_parent" android:layout_height="0.5dp"
-                        android:background="@color/glassBorder" android:layout_marginStart="48dp"/>
-
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="52dp"
-                        android:orientation="horizontal" android:gravity="center_vertical"
-                        android:paddingHorizontal="16dp">
-                        <ImageView android:layout_width="20dp" android:layout_height="20dp"
-                            android:src="@drawable/ic_more" android:layout_marginEnd="12dp" android:alpha="0.6"/>
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:text="Язык"
-                            android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
-                        <android.widget.Spinner
-                            android:id="@+id/spinnerLanguage"
-                            android:layout_width="120dp" android:layout_height="wrap_content"
-                            android:entries="@array/languages"/>
-                    </LinearLayout>
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Хранилище -->
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Хранилище" android:textAppearance="@style/TextAppearance.NexaCity.Footnote"
-                android:textColor="@color/textSecondary" android:layout_marginBottom="8dp"
-                android:paddingStart="4dp"/>
-
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginBottom="20dp" style="@style/Widget.NexaCity.Card">
-                <LinearLayout android:id="@+id/rowClearCache"
-                    android:layout_width="match_parent" android:layout_height="52dp"
-                    android:orientation="horizontal" android:gravity="center_vertical"
-                    android:paddingHorizontal="16dp">
-                    <ImageView android:layout_width="20dp" android:layout_height="20dp"
-                        android:src="@drawable/ic_close" android:layout_marginEnd="12dp" android:alpha="0.6"/>
-                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
-                        android:layout_weight="1" android:orientation="vertical">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="Очистить кэш"
-                            android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
-                        <TextView android:id="@+id/tvCacheSize"
-                            android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="Вычисляется..."
-                            android:textAppearance="@style/TextAppearance.NexaCity.Caption"/>
-                    </LinearLayout>
-                    <ImageView android:layout_width="16dp" android:layout_height="16dp"
-                        android:src="@drawable/ic_chevron_right" android:alpha="0.3"/>
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- О приложении -->
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                style="@style/Widget.NexaCity.Card">
-                <LinearLayout android:id="@+id/rowAbout"
-                    android:layout_width="match_parent" android:layout_height="52dp"
-                    android:orientation="horizontal" android:gravity="center_vertical"
-                    android:paddingHorizontal="16dp">
-                    <ImageView android:layout_width="20dp" android:layout_height="20dp"
-                        android:src="@drawable/ic_notification" android:layout_marginEnd="12dp" android:alpha="0.6"/>
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                        android:layout_weight="1" android:text="О приложении"
-                        android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="v1.0.0"
-                        android:textAppearance="@style/TextAppearance.NexaCity.Caption"/>
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
+            android:orientation="horizontal" android:background="?attr/colorSurface"
+            android:layout_marginHorizontal="16dp" android:padding="16dp"
+            android:layout_marginBottom="24dp" android:gravity="center_vertical">
+            <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/ivSettingsAvatar"
+                android:layout_width="72dp" android:layout_height="72dp"
+                android:src="@drawable/ic_profile" android:layout_marginEnd="16dp"/>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/tvSettingsName"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="?android:textColorPrimary" android:textSize="18sp"
+                    android:textStyle="bold"/>
+                <TextView android:id="@+id/tvSettingsEmail"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="?android:textColorSecondary" android:textSize="14sp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Tap avatar to change photo" android:textColor="#2979FF"
+                    android:textSize="12sp" android:layout_marginTop="4dp"/>
+            </LinearLayout>
         </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
-</LinearLayout>
+        <!-- Appearance -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="APPEARANCE" android:textColor="?android:textColorSecondary" android:textSize="12sp"
+            android:letterSpacing="0.1" android:layout_marginHorizontal="20dp"
+            android:layout_marginBottom="8dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="?attr/colorSurface"
+            android:layout_marginHorizontal="16dp" android:layout_marginBottom="24dp"
+            android:paddingHorizontal="16dp">
+            <LinearLayout android:id="@+id/llThemes"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical"/>
+        </LinearLayout>
+        <!-- Notifications -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="NOTIFICATIONS" android:textColor="?android:textColorSecondary" android:textSize="12sp"
+            android:letterSpacing="0.1" android:layout_marginHorizontal="20dp"
+            android:layout_marginBottom="8dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="?attr/colorSurface"
+            android:layout_marginHorizontal="16dp" android:layout_marginBottom="24dp">
+            <include layout="@layout/item_setting_switch" android:id="@+id/rowOrders"/>
+            <include layout="@layout/item_setting_switch" android:id="@+id/rowTaxi"/>
+            <include layout="@layout/item_setting_switch" android:id="@+id/rowPromo"/>
+            <include layout="@layout/item_setting_switch" android:id="@+id/rowSocial"/>
+        </LinearLayout>
+        <!-- Privacy -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="PRIVACY" android:textColor="?android:textColorSecondary" android:textSize="12sp"
+            android:letterSpacing="0.1" android:layout_marginHorizontal="20dp"
+            android:layout_marginBottom="8dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="?attr/colorSurface"
+            android:layout_marginHorizontal="16dp" android:layout_marginBottom="24dp"
+            android:paddingHorizontal="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="📊 Analytics"
+                    android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
+                <Switch android:id="@+id/swAnalytics" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorSurface"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="📍 Location services"
+                    android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
+                <Switch android:id="@+id/swLocation" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorSurface"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="🌙 Dark mode"
+                    android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
+                <Switch android:id="@+id/swDarkMode" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+        </LinearLayout>
+        <!-- Notifications -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="?attr/colorSurface"
+            android:layout_marginHorizontal="16dp" android:layout_marginBottom="24dp"
+            android:paddingHorizontal="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="📦 Order updates"
+                    android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
+                <Switch android:id="@+id/swNotifOrders" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorSurface"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="🚖 Taxi updates"
+                    android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
+                <Switch android:id="@+id/swNotifTaxi" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorSurface"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="🎁 Promo offers"
+                    android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
+                <Switch android:id="@+id/swNotifPromo" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorSurface"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="👥 Social activity"
+                    android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
+                <Switch android:id="@+id/swNotifSocial" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+        </LinearLayout>
+        <!-- App info -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="NexaCity v1.0.0 • Made with ❤️"
+            android:textColor="#555555" android:textSize="12sp"
+            android:layout_gravity="center" android:layout_marginTop="8dp"/>
+    </LinearLayout>
+</ScrollView>

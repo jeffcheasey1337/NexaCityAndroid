@@ -17,22 +17,24 @@ public class ProfileViewModel extends AndroidViewModel {
         RetrofitClient.api().getMe().enqueue(new Callback<ApiResponse<UserModel>>() {
             @Override public void onResponse(Call<ApiResponse<UserModel>> c, Response<ApiResponse<UserModel>> r) {
                 if (r.isSuccessful() && r.body() != null) profile.postValue(Resource.success(r.body().data));
-                else profile.postValue(Resource.error("Ошибка"));
+                else profile.postValue(Resource.error("Error"));
             }
             @Override public void onFailure(Call<ApiResponse<UserModel>> c, Throwable t) { profile.postValue(Resource.error(t.getMessage())); }
         });
     }
     public void loadPosts() {
-        RetrofitClient.api().getPosts(1, 20).enqueue(new Callback<ApiResponse<PagedResult<PostModel>>>() {
-            @Override public void onResponse(Call<ApiResponse<PagedResult<PostModel>>> c, Response<ApiResponse<PagedResult<PostModel>>> r) {
+        RetrofitClient.api().getPosts().enqueue(new Callback<ApiResponse<List<PostModel>>>() {
+            @Override public void onResponse(Call<ApiResponse<List<PostModel>>> c, Response<ApiResponse<List<PostModel>>> r) {
                 if (r.isSuccessful() && r.body() != null && r.body().data != null)
-                    posts.postValue(Resource.success(r.body().data.items));
+                    posts.postValue(Resource.success(r.body().data));
             }
-            @Override public void onFailure(Call<ApiResponse<PagedResult<PostModel>>> c, Throwable t) {}
+            @Override public void onFailure(Call<ApiResponse<List<PostModel>>> c, Throwable t) {}
         });
     }
     public void updateProfile(UpdateProfileRequest req) {
-        RetrofitClient.api().updateProfile(req).enqueue(new Callback<ApiResponse<UserModel>>() {
+        UserModel u = new UserModel();
+        u.name = req.name; u.phone = req.phone; u.bio = req.bio; u.avatarUrl = req.avatarUrl;
+        RetrofitClient.api().updateProfile(u).enqueue(new Callback<ApiResponse<UserModel>>() {
             @Override public void onResponse(Call<ApiResponse<UserModel>> c, Response<ApiResponse<UserModel>> r) {
                 if (r.isSuccessful() && r.body() != null) profile.postValue(Resource.success(r.body().data));
             }

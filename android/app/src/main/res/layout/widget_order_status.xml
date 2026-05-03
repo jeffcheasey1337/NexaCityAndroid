@@ -18,7 +18,7 @@
 
         <TextView android:layout_width="0dp" android:layout_height="wrap_content"
             android:layout_weight="1" android:text="NexaCity"
-            android:textColor="#AAAAAA" android:textSize="11sp"/>
+            android:textColor="?android:textColorSecondary" android:textSize="11sp"/>
 
         <ImageButton android:id="@+id/btnWidgetRefresh"
             android:layout_width="24dp" android:layout_height="24dp"
@@ -30,7 +30,7 @@
     <!-- Заголовок -->
     <TextView android:id="@+id/tvWidgetTitle"
         android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="NexaCity" android:textColor="#FFFFFF"
+        android:text="NexaCity" android:textColor="?android:textColorPrimary"
         android:textSize="15sp" android:textStyle="bold"
         android:layout_marginBottom="4dp"/>
 

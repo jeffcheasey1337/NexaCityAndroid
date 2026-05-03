@@ -8,18 +8,18 @@ import com.nexacity.app.utils.Resource;
 import retrofit2.*;
 import java.util.List;
 public class EducationViewModel extends AndroidViewModel {
-    private final MutableLiveData<Resource<PagedResult<CourseModel>>> courses = new MutableLiveData<>();
+    private final MutableLiveData<Resource<List<CourseModel>>> courses = new MutableLiveData<>();
     private final MutableLiveData<Resource<CourseModel>> detail = new MutableLiveData<>();
-    private final MutableLiveData<Resource<EnrollmentModel>> enrollment = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> enrolled = new MutableLiveData<>();
     public EducationViewModel(@NonNull Application app) { super(app); }
     public void loadCourses(String category, String level, int page) {
         courses.setValue(Resource.loading());
-        RetrofitClient.api().getCourses(category, level, page).enqueue(new Callback<ApiResponse<PagedResult<CourseModel>>>() {
-            @Override public void onResponse(Call<ApiResponse<PagedResult<CourseModel>>> c, Response<ApiResponse<PagedResult<CourseModel>>> r) {
+        RetrofitClient.api().getCourses(category).enqueue(new Callback<ApiResponse<List<CourseModel>>>() {
+            @Override public void onResponse(Call<ApiResponse<List<CourseModel>>> c, Response<ApiResponse<List<CourseModel>>> r) {
                 if (r.isSuccessful() && r.body() != null) courses.postValue(Resource.success(r.body().data));
-                else courses.postValue(Resource.error("Ошибка"));
+                else courses.postValue(Resource.error("Error"));
             }
-            @Override public void onFailure(Call<ApiResponse<PagedResult<CourseModel>>> c, Throwable t) { courses.postValue(Resource.error(t.getMessage())); }
+            @Override public void onFailure(Call<ApiResponse<List<CourseModel>>> c, Throwable t) { courses.postValue(Resource.error(t.getMessage())); }
         });
     }
     public void loadCourse(long id) {
@@ -27,20 +27,20 @@ public class EducationViewModel extends AndroidViewModel {
         RetrofitClient.api().getCourse(id).enqueue(new Callback<ApiResponse<CourseModel>>() {
             @Override public void onResponse(Call<ApiResponse<CourseModel>> c, Response<ApiResponse<CourseModel>> r) {
                 if (r.isSuccessful() && r.body() != null) detail.postValue(Resource.success(r.body().data));
-                else detail.postValue(Resource.error("Ошибка"));
+                else detail.postValue(Resource.error("Error"));
             }
             @Override public void onFailure(Call<ApiResponse<CourseModel>> c, Throwable t) { detail.postValue(Resource.error(t.getMessage())); }
         });
     }
     public void enroll(long courseId) {
-        RetrofitClient.api().enrollCourse(courseId).enqueue(new Callback<ApiResponse<EnrollmentModel>>() {
-            @Override public void onResponse(Call<ApiResponse<EnrollmentModel>> c, Response<ApiResponse<EnrollmentModel>> r) {
-                if (r.isSuccessful() && r.body() != null) enrollment.postValue(Resource.success(r.body().data));
+        RetrofitClient.api().enrollCourse(courseId).enqueue(new Callback<ApiResponse<Void>>() {
+            @Override public void onResponse(Call<ApiResponse<Void>> c, Response<ApiResponse<Void>> r) {
+                enrolled.postValue(r.isSuccessful());
             }
-            @Override public void onFailure(Call<ApiResponse<EnrollmentModel>> c, Throwable t) {}
+            @Override public void onFailure(Call<ApiResponse<Void>> c, Throwable t) { enrolled.postValue(false); }
         });
     }
-    public LiveData<Resource<PagedResult<CourseModel>>> getCourses() { return courses; }
+    public LiveData<Resource<List<CourseModel>>> getCourses() { return courses; }
     public LiveData<Resource<CourseModel>> getDetail() { return detail; }
-    public LiveData<Resource<EnrollmentModel>> getEnrollment() { return enrollment; }
+    public LiveData<Boolean> getEnrolled() { return enrolled; }
 }

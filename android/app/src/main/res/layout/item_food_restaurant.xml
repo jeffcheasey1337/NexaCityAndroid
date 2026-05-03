@@ -13,10 +13,10 @@
             android:orientation="vertical" android:padding="12dp">
             <TextView android:id="@+id/tvRestName"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:textColor="#FFFFFF" android:textSize="17sp" android:textStyle="bold"/>
+                android:textColor="?android:textColorPrimary" android:textSize="17sp" android:textStyle="bold"/>
             <TextView android:id="@+id/tvRestCuisine"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:textColor="#888888" android:textSize="13sp"/>
+                android:textColor="?android:textColorSecondary" android:textSize="13sp"/>
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="horizontal" android:layout_marginTop="8dp">
                 <TextView android:id="@+id/tvRestRating"
@@ -24,10 +24,10 @@
                     android:textColor="#FFD700" android:textSize="13sp"/>
                 <TextView android:id="@+id/tvRestTime"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textColor="#888888" android:textSize="13sp" android:layout_marginStart="12dp"/>
+                    android:textColor="?android:textColorSecondary" android:textSize="13sp" android:layout_marginStart="12dp"/>
                 <TextView android:id="@+id/tvRestMinOrder"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textColor="#888888" android:textSize="13sp" android:layout_marginStart="12dp"/>
+                    android:textColor="?android:textColorSecondary" android:textSize="13sp" android:layout_marginStart="12dp"/>
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

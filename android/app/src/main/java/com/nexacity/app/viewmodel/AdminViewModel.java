@@ -58,9 +58,9 @@ public class AdminViewModel extends AndroidViewModel {
     }
     public void updateOrderStatus(long orderId, String status) {
         RetrofitClient.api().updateCourierOrderStatus(orderId, status)
-            .enqueue(new Callback<ApiResponse<OrderModel>>() {
-                @Override public void onResponse(Call<ApiResponse<OrderModel>> c, Response<ApiResponse<OrderModel>> r) { loadOrders(null, 1); }
-                @Override public void onFailure(Call<ApiResponse<OrderModel>> c, Throwable t) {}
+            .enqueue(new Callback<ApiResponse<Void>>() {
+                @Override public void onResponse(Call<ApiResponse<Void>> c, Response<ApiResponse<Void>> r) { loadOrders(null, 1); }
+                @Override public void onFailure(Call<ApiResponse<Void>> c, Throwable t) {}
             });
     }
     public void banUser(long id) {

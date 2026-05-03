@@ -1,45 +1,101 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="#121212">
+    android:background="?android:colorBackground">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:padding="24dp" android:gravity="center_horizontal">
-        <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/ivProfileAvatar"
-            android:layout_width="96dp" android:layout_height="96dp"
-            android:layout_marginTop="24dp" android:layout_marginBottom="16dp"
-            android:src="@drawable/ic_profile"/>
-        <TextView android:id="@+id/tvProfileName"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Loading..." android:textColor="#FFFFFF"
-            android:textSize="22sp" android:textStyle="bold"/>
-        <TextView android:id="@+id/tvProfileEmail"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:textColor="#888888" android:textSize="14sp" android:layout_marginTop="4dp"/>
+        android:orientation="vertical" android:paddingBottom="24dp">
+        <!-- Avatar + info -->
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="horizontal" android:layout_marginTop="24dp">
+            android:orientation="vertical" android:gravity="center_horizontal" android:padding="24dp">
+            <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/ivProfileAvatar"
+                android:layout_width="96dp" android:layout_height="96dp"
+                android:layout_marginBottom="12dp" android:src="@drawable/ic_profile"/>
+            <TextView android:id="@+id/tvProfileName"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Loading..." android:textColor="?android:textColorPrimary"
+                android:textSize="22sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/tvProfileEmail"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="?android:textColorSecondary" android:textSize="14sp" android:layout_marginTop="4dp"/>
+        </LinearLayout>
+        <!-- Stats -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="20dp">
             <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
                 android:layout_weight="1" android:orientation="vertical"
-                android:gravity="center" android:background="#1E1E1E" android:padding="16dp"
+                android:gravity="center" android:background="?attr/colorSurface" android:padding="16dp"
                 android:layout_marginEnd="8dp">
                 <TextView android:id="@+id/tvProfileLevel"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textColor="#2979FF" android:textSize="18sp" android:textStyle="bold"/>
+                    android:textColor="#2979FF" android:textSize="20sp" android:textStyle="bold"/>
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="Level" android:textColor="#888888"/>
+                    android:text="Level" android:textColor="?android:textColorSecondary" android:textSize="12sp"/>
             </LinearLayout>
             <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
                 android:layout_weight="1" android:orientation="vertical"
-                android:gravity="center" android:background="#1E1E1E" android:padding="16dp">
+                android:gravity="center" android:background="?attr/colorSurface" android:padding="16dp">
                 <TextView android:id="@+id/tvProfileCoins"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textColor="#FFD700" android:textSize="18sp" android:textStyle="bold"/>
+                    android:textColor="#FFD700" android:textSize="20sp" android:textStyle="bold"/>
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="NexaCoins" android:textColor="#888888"/>
+                    android:text="NexaCoins" android:textColor="?android:textColorSecondary" android:textSize="12sp"/>
+            </LinearLayout>
+        </LinearLayout>
+        <!-- Active ride -->
+        <!-- Active ride -->
+        <LinearLayout android:id="@+id/llActiveRide"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:background="#1A2A1A"
+            android:layout_marginHorizontal="16dp" android:layout_marginBottom="16dp"
+            android:padding="16dp" android:gravity="center_vertical"
+            android:visibility="gone">
+            <TextView android:id="@+id/tvActiveRide"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="#4CAF50" android:textSize="14sp" android:textStyle="bold"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Track →" android:textColor="#2979FF" android:textSize="13sp"/>
+        </LinearLayout>
+        <!-- Orders section -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="My Orders" android:textColor="?android:textColorPrimary" android:textSize="18sp"
+            android:textStyle="bold" android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="12dp"/>
+        <TextView android:id="@+id/tvOrdersEmpty"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="No orders yet" android:textColor="?android:textColorSecondary"
+            android:layout_marginHorizontal="16dp" android:visibility="gone"/>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvProfileOrders"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"/>
+        <!-- Logout -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="16dp" android:layout_marginBottom="8dp">
+            <LinearLayout android:id="@+id/btnSettings"
+                android:layout_width="0dp" android:layout_height="52dp"
+                android:layout_weight="1" android:background="?attr/colorSurface"
+                android:gravity="center" android:layout_marginEnd="8dp"
+                android:clickable="true" android:focusable="true" android:orientation="horizontal">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="⚙️ Settings" android:textColor="?android:textColorPrimary"
+                    android:textSize="15sp"/>
+            </LinearLayout>
+            <LinearLayout android:id="@+id/btnNotifications"
+                android:layout_width="0dp" android:layout_height="52dp"
+                android:layout_weight="1" android:background="?attr/colorSurface"
+                android:gravity="center" android:clickable="true" android:focusable="true"
+                android:orientation="horizontal">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="🔔 Alerts" android:textColor="?android:textColorPrimary"
+                    android:textSize="15sp"/>
             </LinearLayout>
         </LinearLayout>
         <Button android:id="@+id/btnLogout"
             android:layout_width="match_parent" android:layout_height="52dp"
-            android:layout_marginTop="32dp" android:text="Sign Out"
-            android:textAllCaps="false" android:backgroundTint="#FF3B30"/>
+            android:layout_marginHorizontal="16dp" android:layout_marginTop="24dp"
+            android:text="Sign Out" android:textAllCaps="false"
+            android:backgroundTint="#FF3B30"/>
     </LinearLayout>
 </ScrollView>

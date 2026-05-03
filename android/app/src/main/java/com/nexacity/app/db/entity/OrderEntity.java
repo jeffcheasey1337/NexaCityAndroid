@@ -10,8 +10,7 @@ public class OrderEntity {
     public static OrderEntity fromModel(com.nexacity.app.model.OrderModel o) {
         OrderEntity e = new OrderEntity();
         e.id = o.id; e.userId = o.userId; e.status = o.status;
-        e.total = o.total; e.createdAt = o.createdAt;
-        e.updatedAt = (o.updatedAt != null) ? o.updatedAt : 0L;
+        e.total = o.getTotal(); e.createdAt = 0L; e.updatedAt = 0L;
         return e;
     }
 }

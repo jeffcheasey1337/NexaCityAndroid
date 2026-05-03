@@ -41,7 +41,7 @@
     </fragment>
 
     <fragment android:id="@+id/cartFragment"
-        android:name="com.nexacity.app.ui.market.CartFragment">
+        android:name="com.nexacity.app.ui.cart.CartFragment">
         <action android:id="@+id/action_cart_to_checkout" app:destination="@id/checkoutFragment"/>
     </fragment>
 
@@ -180,7 +180,7 @@
     <fragment android:id="@+id/myOrdersFragment"
         android:name="com.nexacity.app.ui.profile.MyOrdersFragment"/>
     <fragment android:id="@+id/settingsFragment"
-        android:name="com.nexacity.app.ui.profile.SettingsFragment"/>
+        android:name="com.nexacity.app.ui.settings.SettingsFragment"/>
     <fragment android:id="@+id/paymentFragment"
         android:name="com.nexacity.app.ui.profile.PaymentFragment"/>
     <fragment android:id="@+id/favoritesFragment"

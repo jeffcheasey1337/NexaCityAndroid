@@ -5,7 +5,5 @@ public class PagedResult<T> {
     public List<T> content;
     public int total, page, size, totalPages;
     public boolean hasNext;
-    public List<T> getItems() {
-        return items != null ? items : content;
-    }
+    public List<T> getItems() { return items != null ? items : content; }
 }

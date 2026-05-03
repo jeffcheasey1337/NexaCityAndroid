@@ -1,193 +1,120 @@
 package com.nexacity.app.ui.settings;
-
-import android.content.SharedPreferences;
+import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.view.*;
+import android.widget.*;
+import androidx.activity.result.*;
+import androidx.activity.result.contract.*;
 import androidx.annotation.*;
-import androidx.biometric.*;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProvider;
-import androidx.navigation.Navigation;
+import com.bumptech.glide.Glide;
 import com.nexacity.app.R;
-import com.nexacity.app.databinding.FragmentSettingsBinding;
-import com.nexacity.app.db.NexaCityDatabase;
 import com.nexacity.app.utils.SessionManager;
-
+import com.nexacity.app.utils.ThemeManager;
+import de.hdodenhof.circleimageview.CircleImageView;
 public class SettingsFragment extends Fragment {
-
-    private static final String PREFS = "nexacity_settings";
-    private FragmentSettingsBinding b;
-    private SharedPreferences prefs;
-
-    @Override
-    public View onCreateView(@NonNull LayoutInflater i, ViewGroup c, Bundle s) {
-        b = FragmentSettingsBinding.inflate(i, c, false);
-        return b.getRoot();
-    }
-
-    @Override
-    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        super.onViewCreated(view, savedInstanceState);
-        prefs = requireContext().getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE);
-
-        b.btnBack.setOnClickListener(v ->
-            Navigation.findNavController(requireView()).popBackStack());
-
-        loadSettings();
-        setupListeners();
-    }
-
-    // ── Загрузить сохранённые настройки ──────────────────
-    private void loadSettings() {
-        // Уведомления по типам
-        b.switchNotifOrders.setChecked(prefs.getBoolean("notif_orders",   true));
-        b.switchNotifTaxi.setChecked(  prefs.getBoolean("notif_taxi",     true));
-        b.switchNotifPromo.setChecked( prefs.getBoolean("notif_promo",    true));
-        b.switchNotifChat.setChecked(  prefs.getBoolean("notif_chat",     true));
-        b.switchNotifSocial.setChecked(prefs.getBoolean("notif_social",   false));
-
-        // Биометрия
-        b.switchBiometric.setChecked(prefs.getBoolean("biometric", false));
-        // Показать переключатель только если биометрия доступна
-        boolean biometricAvailable = isBiometricAvailable();
-        b.cardBiometric.setVisibility(biometricAvailable
-            ? View.VISIBLE : View.GONE);
-
-        // Тёмная тема
-        b.switchDarkTheme.setChecked(prefs.getBoolean("dark_theme", false));
-
-        // Язык
-        String lang = prefs.getString("language", "ru");
-        b.spinnerLanguage.setSelection("ru".equals(lang) ? 0 : 1);
-    }
-
-    // ── Подписки на изменения ─────────────────────────────
-    private void setupListeners() {
-        // Уведомления
-        b.switchNotifOrders.setOnCheckedChangeListener((v, c) ->
-            prefs.edit().putBoolean("notif_orders", c).apply());
-        b.switchNotifTaxi.setOnCheckedChangeListener((v, c) ->
-            prefs.edit().putBoolean("notif_taxi", c).apply());
-        b.switchNotifPromo.setOnCheckedChangeListener((v, c) ->
-            prefs.edit().putBoolean("notif_promo", c).apply());
-        b.switchNotifChat.setOnCheckedChangeListener((v, c) ->
-            prefs.edit().putBoolean("notif_chat", c).apply());
-        b.switchNotifSocial.setOnCheckedChangeListener((v, c) ->
-            prefs.edit().putBoolean("notif_social", c).apply());
-
-        // Биометрия — запрашивает подтверждение
-        b.switchBiometric.setOnCheckedChangeListener((v, checked) -> {
-            if (checked) {
-                authenticateBiometric(success -> {
-                    if (success) {
-                        prefs.edit().putBoolean("biometric", true).apply();
-                    } else {
-                        b.switchBiometric.setChecked(false);
-                    }
-                });
-            } else {
-                prefs.edit().putBoolean("biometric", false).apply();
+    private ActivityResultLauncher<Intent> pickImage;
+    @Override public void onCreate(@Nullable Bundle s) {
+        super.onCreate(s);
+        pickImage = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+            if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
+                Uri uri = result.getData().getData();
+                SessionManager.get(requireContext()).saveAvatarUrl(uri.toString());
+                // Обновить UI
+                View v = getView();
+                if (v != null) {
+                    CircleImageView iv = v.findViewById(R.id.ivSettingsAvatar);
+                    if (iv != null) Glide.with(this).load(uri).into(iv);
+                }
             }
         });
-
-        // Тёмная тема
-        b.switchDarkTheme.setOnCheckedChangeListener((v, checked) -> {
-            prefs.edit().putBoolean("dark_theme", checked).apply();
-            int mode = checked
-                ? androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
-                : androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO;
-            androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(mode);
+    }
+    @Override public View onCreateView(@NonNull LayoutInflater i, ViewGroup c, Bundle s) {
+        return i.inflate(R.layout.fragment_settings, c, false);
+    }
+    @Override public void onViewCreated(@NonNull View v, @Nullable Bundle s) {
+        super.onViewCreated(v, s);
+        CircleImageView ivAvatar = v.findViewById(R.id.ivSettingsAvatar);
+        TextView tvName = v.findViewById(R.id.tvSettingsName);
+        TextView tvEmail = v.findViewById(R.id.tvSettingsEmail);
+        SessionManager sm = SessionManager.get(requireContext());
+        if (tvName != null) tvName.setText(sm.getUserName());
+        if (tvEmail != null) tvEmail.setText(sm.getEmail());
+        String avatarUrl = sm.getAvatarUrl();
+        if (ivAvatar != null && avatarUrl != null && !avatarUrl.isEmpty())
+            Glide.with(this).load(avatarUrl).into(ivAvatar);
+        // Смена аватарки
+        if (ivAvatar != null) ivAvatar.setOnClickListener(b -> {
+            Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+            pickImage.launch(intent);
         });
-
-        // Язык
-        b.spinnerLanguage.setOnItemSelectedListener(
-            new android.widget.AdapterView.OnItemSelectedListener() {
-                @Override public void onItemSelected(android.widget.AdapterView<?> p,
-                                                      View v, int pos, long id) {
-                    String lang = pos == 0 ? "ru" : "en";
-                    prefs.edit().putString("language", lang).apply();
-                }
-                @Override public void onNothingSelected(android.widget.AdapterView<?> p) {}
-            });
-
-        // Очистить кэш
-        b.rowClearCache.setOnClickListener(v -> clearCache());
-
-        // О приложении
-        b.rowAbout.setOnClickListener(v -> showAbout());
+        // Темы
+        String[] themes = {ThemeManager.DARK, ThemeManager.AMOLED, ThemeManager.BLUE, ThemeManager.PURPLE, ThemeManager.LIGHT};
+        String[] themeNames = {"🌑 Dark", "⬛ Amoled", "🔵 Ocean Blue", "🟣 Purple", "☀️ Light"};
+        int[] themeColors = {0xFF121212, 0xFF000000, 0xFF0A1628, 0xFF12001A, 0xFFFFFFFF};
+        LinearLayout llThemes = v.findViewById(R.id.llThemes);
+        String currentTheme = ThemeManager.getTheme(requireContext());
+        if (llThemes != null) {
+            for (int i2 = 0; i2 < themes.length; i2++) {
+                LinearLayout row = new LinearLayout(requireContext());
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setPadding(0, 16, 0, 16);
+                row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+                // Color circle
+                View circle = new View(requireContext());
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(48, 48);
+                lp.setMarginEnd(24);
+                circle.setLayoutParams(lp);
+                android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
+                d.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+                d.setColor(themeColors[i2]);
+                d.setStroke(2, 0xFF444444);
+                circle.setBackground(d);
+                TextView tvTheme = new TextView(requireContext());
+                tvTheme.setText(themeNames[i2]);
+                tvTheme.setTextColor(0xFFFFFFFF);
+                tvTheme.setTextSize(15);
+                tvTheme.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+                TextView tvCheck = new TextView(requireContext());
+                tvCheck.setText(themes[i2].equals(currentTheme) ? "✓" : "");
+                tvCheck.setTextColor(0xFF2979FF);
+                tvCheck.setTextSize(18);
+                row.addView(circle); row.addView(tvTheme); row.addView(tvCheck);
+                final String theme = themes[i2];
+                row.setOnClickListener(b -> {
+                    ThemeManager.setTheme(requireContext(), theme);
+                    // Перезапустить MainActivity с новой темой
+android.content.Intent intent = new android.content.Intent(requireContext(), com.nexacity.app.MainActivity.class);
+intent.addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP | android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+requireActivity().startActivity(intent);
+requireActivity().finish();
+                });
+                // Divider
+                View div = new View(requireContext());
+                div.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 1));
+                div.setBackgroundColor(0xFF2A2A2A);
+                llThemes.addView(row);
+                if (i2 < themes.length - 1) llThemes.addView(div);
+            }
+        }
+        // Настройки уведомлений
+        setupSwitch(v, R.id.swNotifOrders, "notif_orders", true);
+        setupSwitch(v, R.id.swNotifTaxi, "notif_taxi", true);
+        setupSwitch(v, R.id.swNotifPromo, "notif_promo", true);
+        setupSwitch(v, R.id.swNotifSocial, "notif_social", false);
+        // Другие настройки
+        setupSwitch(v, R.id.swDarkMode, "dark_mode", true);
+        setupSwitch(v, R.id.swAnalytics, "analytics", true);
+        setupSwitch(v, R.id.swLocation, "location", true);
     }
-
-    // ── Биометрия ─────────────────────────────────────────
-    private void authenticateBiometric(java.util.function.Consumer<Boolean> callback) {
-        BiometricPrompt prompt = new BiometricPrompt(this,
-            requireContext().getMainExecutor(),
-            new BiometricPrompt.AuthenticationCallback() {
-                @Override public void onAuthenticationSucceeded(
-                        @NonNull BiometricPrompt.AuthenticationResult r) {
-                    callback.accept(true);
-                }
-                @Override public void onAuthenticationFailed() {
-                    callback.accept(false);
-                }
-                @Override public void onAuthenticationError(int code, @NonNull CharSequence msg) {
-                    callback.accept(false);
-                }
-            });
-
-        BiometricPrompt.PromptInfo info = new BiometricPrompt.PromptInfo.Builder()
-            .setTitle("Включить вход по биометрии")
-            .setSubtitle("Подтверди свою личность")
-            .setNegativeButtonText("Отмена")
-            .build();
-
-        prompt.authenticate(info);
+    private void setupSwitch(View v, int id, String key, boolean defaultVal) {
+        Switch sw = v.findViewById(id);
+        if (sw == null) return;
+        android.content.SharedPreferences prefs = requireContext().getSharedPreferences("nexacity_settings", 0);
+        sw.setChecked(prefs.getBoolean(key, defaultVal));
+        sw.setOnCheckedChangeListener((b, checked) -> prefs.edit().putBoolean(key, checked).apply());
     }
-
-    private boolean isBiometricAvailable() {
-        BiometricManager mgr = BiometricManager.from(requireContext());
-        return mgr.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG)
-            == BiometricManager.BIOMETRIC_SUCCESS;
-    }
-
-    // ── Очистка кэша ──────────────────────────────────────
-    private void clearCache() {
-        new android.app.AlertDialog.Builder(requireContext())
-            .setTitle("Очистить кэш?")
-            .setMessage("Локальные данные будут удалены. Приложение загрузит данные заново.")
-            .setPositiveButton("Очистить", (d, w) -> {
-                new Thread(() -> {
-                    NexaCityDatabase.get(requireContext()).clearAllTables();
-                    com.bumptech.glide.Glide.get(requireContext()).clearDiskCache();
-                    requireActivity().runOnUiThread(() -> {
-                        updateCacheSize();
-                        com.google.android.material.snackbar.Snackbar
-                            .make(requireView(), "Кэш очищен", 2000).show();
-                    });
-                }).start();
-            })
-            .setNegativeButton("Отмена", null)
-            .show();
-    }
-
-    private void updateCacheSize() {
-        new Thread(() -> {
-            long bytes = requireContext().getCacheDir().length();
-            String size = android.text.format.Formatter
-                .formatFileSize(requireContext(), bytes);
-            requireActivity().runOnUiThread(() ->
-                b.tvCacheSize.setText(size));
-        }).start();
-    }
-
-    private void showAbout() {
-        String version = "1.0.0";
-        new android.app.AlertDialog.Builder(requireContext())
-            .setTitle("NexaCity")
-            .setMessage("Версия " + version + "\n\nГородская суперплатформа\n© 2025 NexaCity")
-            .setPositiveButton("OK", null)
-            .show();
-    }
-
-    @Override public void onResume() { super.onResume(); updateCacheSize(); }
-    @Override public void onDestroyView() { super.onDestroyView(); b = null; }
 }

@@ -1,16 +1,18 @@
 package com.nexacity.app.ui.home;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.*;
 import android.widget.*;
 import androidx.annotation.*;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.*;
+import com.bumptech.glide.Glide;
 import com.nexacity.app.R;
-import com.nexacity.app.api.RetrofitClient;
 import com.nexacity.app.model.*;
 import com.nexacity.app.utils.SessionManager;
-import retrofit2.*;
-import java.util.List;
+import org.json.*;
+import java.util.*;
 public class HomeFragment extends Fragment {
     @Override public View onCreateView(@NonNull LayoutInflater i, ViewGroup c, Bundle s) {
         return i.inflate(R.layout.fragment_home, c, false);
@@ -18,36 +20,107 @@ public class HomeFragment extends Fragment {
     @Override public void onViewCreated(@NonNull View v, @Nullable Bundle s) {
         super.onViewCreated(v, s);
         // Приветствие
-        TextView tvWelcome = v.findViewById(R.id.tvWelcome);
+        TextView tvGreeting = v.findViewById(R.id.tvGreeting);
+        TextView tvName = v.findViewById(R.id.tvUserName);
         String name = SessionManager.get(requireContext()).getUserName();
-        if (tvWelcome != null) tvWelcome.setText("Hello, " + (name != null ? name : "User") + "!");
-        // Загрузить продукты
-        RecyclerView rvProducts = v.findViewById(R.id.rvHomeProducts);
-        if (rvProducts != null) {
-            rvProducts.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
-            RetrofitClient.api().getProducts(null, null, null, null, 1).enqueue(new Callback<ApiResponse<PagedResult<ProductModel>>>() {
-                @Override public void onResponse(Call<ApiResponse<PagedResult<ProductModel>>> c2, Response<ApiResponse<PagedResult<ProductModel>>> r) {
-                    if (r.isSuccessful() && r.body() != null && r.body().data != null) {
-                        HomeProductAdapter adapter = new HomeProductAdapter(r.body().data.items != null ? r.body().data.items : r.body().data.content);
-                        rvProducts.setAdapter(adapter);
-                    }
-                }
-                @Override public void onFailure(Call<ApiResponse<PagedResult<ProductModel>>> c2, Throwable t) {}
-            });
+        if (tvName != null) tvName.setText(name != null && !name.isEmpty() ? name : "NexaCity");
+        if (tvGreeting != null) {
+            int hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
+            tvGreeting.setText(hour < 12 ? "Good morning! ☀️" : hour < 18 ? "Good afternoon! 👋" : "Good evening! 🌙");
         }
-        // Загрузить рестораны
-        RecyclerView rvRest = v.findViewById(R.id.rvHomeRestaurants);
-        if (rvRest != null) {
-            rvRest.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
-            RetrofitClient.api().getRestaurants(null, null, null).enqueue(new Callback<ApiResponse<List<RestaurantModel>>>() {
-                @Override public void onResponse(Call<ApiResponse<List<RestaurantModel>>> c2, Response<ApiResponse<List<RestaurantModel>>> r) {
-                    if (r.isSuccessful() && r.body() != null && r.body().data != null) {
-                        HomeRestaurantAdapter adapter = new HomeRestaurantAdapter(r.body().data);
-                        rvRest.setAdapter(adapter);
-                    }
+        // Quick actions
+        View qaFood = v.findViewById(R.id.qaFood);
+        View qaMarket = v.findViewById(R.id.qaMarket);
+        View qaTaxi = v.findViewById(R.id.qaTaxi);
+        View qaRental = v.findViewById(R.id.qaRental);
+        if (qaFood!=null) qaFood.setOnClickListener(b -> Navigation.findNavController(v).navigate(R.id.foodFragment));
+        if (qaMarket!=null) qaMarket.setOnClickListener(b -> Navigation.findNavController(v).navigate(R.id.marketFragment));
+        if (qaTaxi!=null) qaTaxi.setOnClickListener(b -> Navigation.findNavController(v).navigate(R.id.taxiFragment));
+        if (qaRental!=null) qaRental.setOnClickListener(b -> Navigation.findNavController(v).navigate(R.id.rentalFragment));
+        // See all
+        TextView tvSeeAllProducts = v.findViewById(R.id.tvSeeAllProducts);
+        TextView tvSeeAllRest = v.findViewById(R.id.tvSeeAllRest);
+        TextView tvSeeAllRental = v.findViewById(R.id.tvSeeAllRental);
+        if (tvSeeAllProducts!=null) tvSeeAllProducts.setOnClickListener(b -> Navigation.findNavController(v).navigate(R.id.marketFragment));
+        if (tvSeeAllRest!=null) tvSeeAllRest.setOnClickListener(b -> Navigation.findNavController(v).navigate(R.id.foodFragment));
+        if (tvSeeAllRental!=null) tvSeeAllRental.setOnClickListener(b -> Navigation.findNavController(v).navigate(R.id.rentalFragment));
+        // RecyclerViews
+        RecyclerView rvProducts = v.findViewById(R.id.rvFeaturedProducts);
+        RecyclerView rvRestaurants = v.findViewById(R.id.rvRestaurants);
+        RecyclerView rvRentals = v.findViewById(R.id.rvHomeRentals);
+        if (rvProducts!=null) rvProducts.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
+        if (rvRestaurants!=null) rvRestaurants.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
+        if (rvRentals!=null) rvRentals.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
+        String token = SessionManager.get(requireContext()).getAccessToken();
+        loadProducts(rvProducts, token);
+        loadRestaurants(rvRestaurants, token);
+        loadRentals(rvRentals, token);
+    }
+    private void loadProducts(RecyclerView rv, String token) {
+        if (rv == null) return;
+        new Thread(() -> {
+            try {
+                okhttp3.OkHttpClient client = new okhttp3.OkHttpClient();
+                okhttp3.Request req = new okhttp3.Request.Builder()
+                    .url("http://10.0.2.2:8080/api/v1/products?page=1")
+                    .addHeader("Authorization","Bearer "+token).build();
+                String body = client.newCall(req).execute().body().string();
+                JSONArray data = new JSONObject(body).getJSONArray("data");
+                List<ProductModel> items = new ArrayList<>();
+                for (int i=0;i<Math.min(data.length(),6);i++) {
+                    JSONObject o = data.getJSONObject(i);
+                    ProductModel p = new ProductModel();
+                    p.id=o.optLong("id"); p.title=o.optString("title"); p.name=p.title;
+                    p.imageUrl=o.optString("imageUrl"); p.price=o.optDouble("price");
+                    items.add(p);
                 }
-                @Override public void onFailure(Call<ApiResponse<List<RestaurantModel>>> c2, Throwable t) {}
-            });
-        }
+                if (isAdded()) requireActivity().runOnUiThread(() -> rv.setAdapter(new HomeProductAdapter(items)));
+            } catch (Exception e) { Log.e("Home",e.getMessage()); }
+        }).start();
+    }
+    private void loadRestaurants(RecyclerView rv, String token) {
+        if (rv == null) return;
+        new Thread(() -> {
+            try {
+                okhttp3.OkHttpClient client = new okhttp3.OkHttpClient();
+                okhttp3.Request req = new okhttp3.Request.Builder()
+                    .url("http://10.0.2.2:8080/api/v1/restaurants")
+                    .addHeader("Authorization","Bearer "+token).build();
+                String body = client.newCall(req).execute().body().string();
+                JSONArray data = new JSONObject(body).getJSONArray("data");
+                List<RestaurantModel> items = new ArrayList<>();
+                for (int i=0;i<Math.min(data.length(),5);i++) {
+                    JSONObject o = data.getJSONObject(i);
+                    RestaurantModel r = new RestaurantModel();
+                    r.id=o.optLong("id"); r.name=o.optString("name");
+                    r.imageUrl=o.optString("imageUrl"); r.rating=o.optDouble("rating",4.5);
+                    r.deliveryTimeMin=o.optInt("deliveryTimeMin",20); r.deliveryTimeMax=o.optInt("deliveryTimeMax",35);
+                    items.add(r);
+                }
+                if (isAdded()) requireActivity().runOnUiThread(() -> rv.setAdapter(new HomeRestaurantAdapter(items)));
+            } catch (Exception e) { Log.e("Home",e.getMessage()); }
+        }).start();
+    }
+    private void loadRentals(RecyclerView rv, String token) {
+        if (rv == null) return;
+        new Thread(() -> {
+            try {
+                okhttp3.OkHttpClient client = new okhttp3.OkHttpClient();
+                okhttp3.Request req = new okhttp3.Request.Builder()
+                    .url("http://10.0.2.2:8080/api/v1/rentals")
+                    .addHeader("Authorization","Bearer "+token).build();
+                String body = client.newCall(req).execute().body().string();
+                JSONArray data = new JSONObject(body).getJSONArray("data");
+                List<RentalModel> items = new ArrayList<>();
+                for (int i=0;i<Math.min(data.length(),5);i++) {
+                    JSONObject o = data.getJSONObject(i);
+                    RentalModel r = new RentalModel();
+                    r.id=o.optLong("id"); r.title=o.optString("title");
+                    r.imageUrl=o.optString("imageUrl"); r.pricePerDay=o.optDouble("pricePerDay",0);
+                    items.add(r);
+                }
+                if (isAdded()) requireActivity().runOnUiThread(() -> rv.setAdapter(new HomeRentalAdapter(items)));
+            } catch (Exception e) { Log.e("Home",e.getMessage()); }
+        }).start();
     }
 }

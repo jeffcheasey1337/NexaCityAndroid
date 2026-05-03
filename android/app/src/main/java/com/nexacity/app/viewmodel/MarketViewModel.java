@@ -12,19 +12,19 @@ import retrofit2.*;
 import java.util.List;
 public class MarketViewModel extends AndroidViewModel {
     private final NexaCityDatabase db;
-    private final MutableLiveData<Resource<PagedResult<ProductModel>>> products = new MutableLiveData<>();
+    private final MutableLiveData<Resource<List<ProductModel>>> products = new MutableLiveData<>();
     private final MutableLiveData<Resource<ProductModel>> detail = new MutableLiveData<>();
-    private final MutableLiveData<Resource<List<CategoryModel>>> cats = new MutableLiveData<>();
     public MarketViewModel(@NonNull Application app) { super(app); db = NexaCityDatabase.get(app); }
     public void loadProducts(Long categoryId, String q, String sort, Double minPrice, int page) {
         products.setValue(Resource.loading());
-        RetrofitClient.api().getProducts(categoryId, q, sort, minPrice, page)
-            .enqueue(new Callback<ApiResponse<PagedResult<ProductModel>>>() {
-                @Override public void onResponse(Call<ApiResponse<PagedResult<ProductModel>>> c, Response<ApiResponse<PagedResult<ProductModel>>> r) {
+        String cat = categoryId != null ? String.valueOf(categoryId) : null;
+        RetrofitClient.api().getProducts(cat, q, null, sort, page)
+            .enqueue(new Callback<ApiResponse<List<ProductModel>>>() {
+                @Override public void onResponse(Call<ApiResponse<List<ProductModel>>> c, Response<ApiResponse<List<ProductModel>>> r) {
                     if (r.isSuccessful() && r.body() != null) products.postValue(Resource.success(r.body().data));
-                    else products.postValue(Resource.error("Ошибка"));
+                    else products.postValue(Resource.error("Error"));
                 }
-                @Override public void onFailure(Call<ApiResponse<PagedResult<ProductModel>>> c, Throwable t) { products.postValue(Resource.error(t.getMessage())); }
+                @Override public void onFailure(Call<ApiResponse<List<ProductModel>>> c, Throwable t) { products.postValue(Resource.error(t.getMessage())); }
             });
     }
     public void loadProduct(long productId) {
@@ -32,19 +32,12 @@ public class MarketViewModel extends AndroidViewModel {
         RetrofitClient.api().getProduct(productId).enqueue(new Callback<ApiResponse<ProductModel>>() {
             @Override public void onResponse(Call<ApiResponse<ProductModel>> c, Response<ApiResponse<ProductModel>> r) {
                 if (r.isSuccessful() && r.body() != null) detail.postValue(Resource.success(r.body().data));
-                else detail.postValue(Resource.error("Ошибка"));
+                else detail.postValue(Resource.error("Error"));
             }
             @Override public void onFailure(Call<ApiResponse<ProductModel>> c, Throwable t) { detail.postValue(Resource.error(t.getMessage())); }
         });
     }
-    public void loadCategories() {
-        RetrofitClient.api().getCategories("MARKET").enqueue(new Callback<ApiResponse<List<CategoryModel>>>() {
-            @Override public void onResponse(Call<ApiResponse<List<CategoryModel>>> c, Response<ApiResponse<List<CategoryModel>>> r) {
-                if (r.isSuccessful() && r.body() != null) cats.postValue(Resource.success(r.body().data));
-            }
-            @Override public void onFailure(Call<ApiResponse<List<CategoryModel>>> c, Throwable t) {}
-        });
-    }
+    public void loadCategories() {}
     public void addToCart(long productId, double price) {
         long uid = SessionManager.get(getApplication()).getUserId();
         new Thread(() -> {
@@ -71,7 +64,7 @@ public class MarketViewModel extends AndroidViewModel {
         }).start();
     }
     public LiveData<Integer> getCartCount() { return db.cartDao().getCount(SessionManager.get(getApplication()).getUserId()); }
-    public LiveData<Resource<PagedResult<ProductModel>>> getProducts() { return products; }
+    public LiveData<Resource<List<ProductModel>>> getProducts() { return products; }
     public LiveData<Resource<ProductModel>> getDetail() { return detail; }
-    public LiveData<Resource<List<CategoryModel>>> getCategories() { return cats; }
+    public LiveData<Resource<List<Object>>> getCategories() { return new MutableLiveData<>(); }
 }

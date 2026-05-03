@@ -9,21 +9,27 @@ import com.nexacity.app.model.ProductModel;
 import java.util.*;
 public class MarketProductAdapter extends RecyclerView.Adapter<MarketProductAdapter.VH> {
     public interface OnAddToCart { void onAdd(ProductModel item); }
+    public interface OnItemClick { void onClick(ProductModel item); }
     private List<ProductModel> items = new ArrayList<>();
-    private final OnAddToCart listener;
-    public MarketProductAdapter(OnAddToCart listener) { this.listener = listener; }
+    private final OnAddToCart addListener;
+    private OnItemClick clickListener;
+    public MarketProductAdapter(OnAddToCart addListener) { this.addListener = addListener; }
+    public void setOnItemClickListener(OnItemClick l) { this.clickListener = l; }
     public void setItems(List<ProductModel> list) { items = list; notifyDataSetChanged(); }
     @NonNull @Override public VH onCreateViewHolder(@NonNull ViewGroup p, int t) {
         return new VH(LayoutInflater.from(p.getContext()).inflate(R.layout.item_market_product, p, false));
     }
     @Override public void onBindViewHolder(@NonNull VH h, int pos) {
         ProductModel m = items.get(pos);
-        h.tvName.setText(m.title != null ? m.title : m.name);
-        h.tvPrice.setText(String.format("%.0f ₽", m.price));
-        if (m.oldPrice > 0 && m.oldPrice > m.price)
+        String name = m.title != null ? m.title : m.name;
+        if (h.tvName != null) h.tvName.setText(name);
+        if (h.tvPrice != null) h.tvPrice.setText(String.format("%.0f ₽", m.price));
+        if (h.tvOldPrice != null && m.oldPrice > 0 && m.oldPrice > m.price)
             h.tvOldPrice.setText(String.format("%.0f ₽", m.oldPrice));
-        if (m.imageUrl != null) Glide.with(h.ivPhoto).load(m.imageUrl).centerCrop().into(h.ivPhoto);
-        h.btnAdd.setOnClickListener(v -> listener.onAdd(m));
+        if (m.imageUrl != null && !m.imageUrl.isEmpty())
+            Glide.with(h.ivPhoto).load(m.imageUrl).centerCrop().into(h.ivPhoto);
+        if (h.btnAdd != null) h.btnAdd.setOnClickListener(v -> { if (addListener != null) addListener.onAdd(m); });
+        h.itemView.setOnClickListener(v -> { if (clickListener != null) clickListener.onClick(m); });
     }
     @Override public int getItemCount() { return items.size(); }
     static class VH extends RecyclerView.ViewHolder {

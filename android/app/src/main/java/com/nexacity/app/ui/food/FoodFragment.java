@@ -22,7 +22,9 @@ public class FoodFragment extends Fragment {
         if (rv != null) {
             rv.setLayoutManager(new LinearLayoutManager(requireContext()));
             adapter = new FoodRestaurantAdapter(rest -> {
-                Toast.makeText(requireContext(), rest.name, Toast.LENGTH_SHORT).show();
+                // Показать меню ресторана
+                RestaurantDetailBottomSheet sheet = RestaurantDetailBottomSheet.newInstance(rest);
+                sheet.show(getChildFragmentManager(), "restaurant");
             });
             rv.setAdapter(adapter);
         }
@@ -30,6 +32,7 @@ public class FoodFragment extends Fragment {
         RetrofitClient.api().getRestaurants(null, null, null).enqueue(new Callback<ApiResponse<List<RestaurantModel>>>() {
             @Override public void onResponse(Call<ApiResponse<List<RestaurantModel>>> c, Response<ApiResponse<List<RestaurantModel>>> r) {
                 if (pb != null) pb.setVisibility(View.GONE);
+                if (!isAdded()) return;
                 if (r.isSuccessful() && r.body() != null && r.body().data != null && adapter != null)
                     adapter.setItems(r.body().data);
             }

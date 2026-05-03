@@ -1,11 +1,7 @@
 package com.nexacity.app.model;
-import com.google.gson.annotations.SerializedName;
-import java.util.List;
-
 public class OrderItemModel {
-    public long   id, productId;
+    public long id, orderId, productId;
     public String productTitle, productImageUrl;
-    public double unitPrice;
-    public int    quantity;
-    public double itemTotal;
+    public double price, subtotal;
+    public int quantity;
 }

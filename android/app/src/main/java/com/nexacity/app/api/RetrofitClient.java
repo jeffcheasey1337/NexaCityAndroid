@@ -1,62 +1,50 @@
 package com.nexacity.app.api;
-import android.content.Context;
-import com.nexacity.app.BuildConfig;
-import com.nexacity.app.NexaCityApp;
+import com.google.gson.*;
 import com.nexacity.app.utils.SessionManager;
+import android.content.Context;
 import okhttp3.*;
-import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
-import java.util.concurrent.TimeUnit;
-
 public class RetrofitClient {
-    private static volatile RetrofitClient INSTANCE;
-    private final NexaCityApi nexaApi;
-
-    private RetrofitClient(Context ctx) {
-        SessionManager session = SessionManager.get(ctx);
-
-        Interceptor authInterceptor = chain -> {
-            Request original = chain.request();
-            Request.Builder builder = original.newBuilder()
-                .header("Accept", "application/json")
-                .header("X-App-Version", BuildConfig.VERSION_NAME);
-            String token = session.getAccessToken();
-            if (token != null) builder.header("Authorization", "Bearer " + token);
-            return chain.proceed(builder.build());
-        };
-
-        HttpLoggingInterceptor logger = new HttpLoggingInterceptor();
-        logger.setLevel(BuildConfig.DEBUG
-            ? HttpLoggingInterceptor.Level.BODY
-            : HttpLoggingInterceptor.Level.NONE);
-
-        OkHttpClient client = new OkHttpClient.Builder()
-            .addInterceptor(authInterceptor)
-            .addInterceptor(logger)
-            .authenticator(new TokenRefreshAuthenticator(ctx))
-            .connectTimeout(30, TimeUnit.SECONDS)
-            .readTimeout(30, TimeUnit.SECONDS)
-            .writeTimeout(30, TimeUnit.SECONDS)
-            .build();
-
-        nexaApi = new Retrofit.Builder()
-            .baseUrl(BuildConfig.BASE_URL)
-            .client(client)
-            .addConverterFactory(GsonConverterFactory.create())
-            .build()
-            .create(NexaCityApi.class);
+    private static final String BASE_URL = "http://10.0.2.2:8080/api/v1/";
+    private static NexaCityApi INSTANCE;
+    private static Context appContext;
+    public static void init(Context ctx) {
+        appContext = ctx.getApplicationContext();
+        INSTANCE = null; // сбросить при реинициализации
     }
-
-    public static RetrofitClient get(Context ctx) {
-        if (INSTANCE == null) synchronized (RetrofitClient.class) {
-            if (INSTANCE == null) INSTANCE = new RetrofitClient(ctx.getApplicationContext());
+    public static NexaCityApi api() {
+        if (INSTANCE == null) {
+            Gson gson = new GsonBuilder()
+                .setLenient()
+                .serializeNulls()
+                .create();
+            OkHttpClient client = new OkHttpClient.Builder()
+                .connectTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
+                .readTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
+                .addInterceptor(chain -> {
+                    Request.Builder rb = chain.request().newBuilder();
+                    rb.addHeader("Content-Type", "application/json");
+                    rb.addHeader("Accept", "application/json");
+                    if (appContext != null) {
+                        String token = SessionManager.get(appContext).getAccessToken();
+                        if (token != null) rb.addHeader("Authorization", "Bearer " + token);
+                    }
+                    return chain.proceed(rb.build());
+                })
+                .addInterceptor(chain -> {
+                    Response response = chain.proceed(chain.request());
+                    android.util.Log.d("RetrofitClient", "URL: " + chain.request().url() + " Code: " + response.code());
+                    return response;
+                })
+                .build();
+            INSTANCE = new Retrofit.Builder()
+                .baseUrl(BASE_URL)
+                .client(client)
+                .addConverterFactory(GsonConverterFactory.create(gson))
+                .build()
+                .create(NexaCityApi.class);
         }
         return INSTANCE;
-    }
-
-    // Static convenience accessor — единственный метод api()
-    public static NexaCityApi api() {
-        return get(NexaCityApp.get()).nexaApi;
     }
 }
