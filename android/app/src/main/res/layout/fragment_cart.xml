@@ -1,27 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:background="?android:colorBackground">
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="Cart" android:textColor="?android:textColorPrimary" android:textSize="22sp"
-        android:textStyle="bold" android:padding="16dp"/>
-    <TextView android:id="@+id/tvCartEmpty"
-        android:layout_width="match_parent" android:layout_height="0dp"
-        android:layout_weight="1" android:gravity="center"
-        android:text="Your cart is empty" android:textColor="?android:textColorSecondary"
-        android:textSize="16sp" android:visibility="gone"/>
-    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvCart"
-        android:layout_width="match_parent" android:layout_height="0dp"
-        android:layout_weight="1"/>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:padding="16dp" android:background="?attr/colorSurface">
-        <TextView android:id="@+id/tvCartTotal"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="Total: 0 ₽" android:textColor="?android:textColorPrimary"
-            android:textSize="18sp" android:textStyle="bold" android:layout_marginBottom="12dp"/>
-        <Button android:id="@+id/btnCheckout"
-            android:layout_width="match_parent" android:layout_height="52dp"
-            android:text="Place Order" android:textAllCaps="false"
-            android:backgroundTint="#2979FF"/>
+    android:background="?android:colorBackground">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:paddingTop="52dp"
+            android:paddingHorizontal="16dp" android:paddingBottom="16dp"
+            android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="@string/cart"
+                android:textColor="?android:textColorPrimary"
+                android:textSize="32sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/tvCartCount"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="?colorPrimary" android:textSize="15sp" android:textStyle="bold"/>
+        </LinearLayout>
+        <!-- Empty state -->
+        <LinearLayout android:id="@+id/emptyCart"
+            android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:orientation="vertical"
+            android:gravity="center" android:visibility="gone">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="&#128722;" android:textSize="80sp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/no_orders" android:textColor="?android:textColorSecondary"
+                android:textSize="18sp" android:layout_marginTop="16dp"/>
+        </LinearLayout>
+        <!-- Cart items -->
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvCartItems"
+            android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:clipToPadding="false"
+            android:paddingHorizontal="12dp" android:paddingBottom="8dp"/>
+        <!-- Bottom panel -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@drawable/bg_glass_dark"
+            android:padding="20dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="16dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="@string/total"
+                    android:textColor="?android:textColorSecondary" android:textSize="16sp"/>
+                <TextView android:id="@+id/tvTotal"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="0 &#8381;" android:textColor="?android:textColorPrimary"
+                    android:textSize="24sp" android:textStyle="bold"/>
+            </LinearLayout>
+            <TextView android:id="@+id/btnPlaceOrder"
+                android:layout_width="match_parent" android:layout_height="56dp"
+                android:text="@string/place_order" android:textColor="#FFFFFF"
+                android:textSize="16sp" android:textStyle="bold"
+                android:gravity="center" android:background="@drawable/bg_button_gradient"
+                android:clickable="true" android:focusable="true"/>
+        </LinearLayout>
     </LinearLayout>
-</LinearLayout>
+    <!-- Hidden aliases -->
+    <TextView android:id="@+id/tvCartTotal" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:visibility="gone"/>
+    <TextView android:id="@+id/tvCartEmpty" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:visibility="gone"/>
+    <TextView android:id="@+id/btnCheckout" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:visibility="gone"/>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvCart"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:visibility="gone"/>
+</FrameLayout>

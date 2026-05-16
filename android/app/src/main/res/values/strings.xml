@@ -1,18 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NexaCity</string>
-    <string name="hms_app_id">placeholder</string>
-    <string name="default_web_client_id">placeholder</string>
-    <string name="google_maps_key">placeholder</string>
+    <string name="google_maps_key">AIzaSyPlaceholderKeyForDebug</string>
+    <string name="hms_app_id">0</string>
     <string name="widget_description">NexaCity Widget</string>
-    <string name="btn_login">Sign In</string>
-    <string name="btn_google">Continue with Google</string>
-    <string name="btn_biometric">Biometrics</string>
-    <string name="txt_forgot">Forgot password?</string>
-    <string name="txt_no_account">No account? </string>
-    <string name="txt_register">Sign Up</string>
-    <string name="txt_or">or</string>
+    <!-- Greeting -->
+    <string name="good_morning">Good morning</string>
+    <string name="good_afternoon">Good afternoon</string>
+    <string name="good_evening">Good evening</string>
+    <string name="home_subtitle">What are you looking for?</string>
+    <!-- Sections -->
+    <string name="featured_products">🔥 Featured Products</string>
+    <string name="restaurants">🍽️ Restaurants</string>
+    <string name="popular_rentals">🏡 Popular Rentals</string>
+    <string name="see_all">See all →</string>
+    <!-- Quick actions -->
+    <string name="qa_food">Food</string>
+    <string name="qa_market">Market</string>
+    <string name="qa_taxi">Taxi</string>
+    <string name="qa_rental">Rental</string>
+    <!-- Auth -->
     <string name="hint_email">Email</string>
     <string name="hint_password">Password</string>
-    <string name="app_tagline">Urban Super Platform</string>
+    <string name="txt_forgot">Forgot password?</string>
+    <string name="btn_login">Sign In</string>
+    <string name="txt_or">or</string>
+    <string name="btn_google">Continue with Google</string>
+    <!-- Market -->
+    <string name="market_title">Marketplace</string>
+    <string name="market_subtitle">Find what you need</string>
+    <string name="search_products">Search products…</string>
+    <string name="sort_popular">Popular</string>
+    <string name="no_products">No products found</string>
+    <string name="add_to_cart">Add to Cart</string>
+    <!-- Food -->
+    <string name="food_title">Food</string>
+    <string name="food_subtitle">Order from best restaurants</string>
+    <string name="search_restaurants">Search restaurants…</string>
+    <string name="food_promo_title">Free delivery today 🎉</string>
+    <string name="food_promo_sub">Orders over 500 ₽</string>
+    <string name="no_restaurants">No restaurants found</string>
+    <!-- Rental -->
+    <string name="rental_title">Rentals</string>
+    <string name="rental_subtitle">Find your perfect place</string>
+    <string name="rental">Rental</string>
+    <string name="search_rentals">Search by address…</string>
+    <string name="no_rentals">No listings found</string>
+    <string name="view_details">View Details</string>
+    <string name="book_now">Book Now</string>
+    <!-- Taxi -->
+    <string name="taxi_title">Taxi</string>
+    <string name="taxi_subtitle">Fast &amp; comfortable rides</string>
+    <string name="taxi_from">From…</string>
+    <string name="taxi_to">To…</string>
+    <string name="taxi_book">Book Ride</string>
+    <string name="book_taxi">Book Taxi</string>
+    <!-- Cart -->
+    <string name="no_orders">No orders yet</string>
+    <string name="total">Total</string>
+    <string name="place_order">Place Order</string>
+    <string name="confirm_order">Confirm Order</string>
+    <!-- Profile -->
+    <string name="level">Level</string>
+    <string name="my_orders">My Orders</string>
+    <!-- Common -->
+    <string name="loading">Loading…</string>
+    <string name="settings">Settings</string>
+    <string name="notifications">Notifications</string>
+    <string name="appearance">Appearance</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="search">Search</string>
+    <string name="profile">Profile</string>
+    <string name="cart">Cart</string>
+    <string name="close">Close</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="exit_app">Exit App</string>
+    <string name="edit_display_name">Edit Display Name</string>
+    <!-- Themes -->
+    <string name="theme_dark">Dark</string>
+    <string name="theme_amoled">AMOLED</string>
+    <string name="theme_purple">Purple</string>
+    <string name="theme_blue">Blue</string>
+    <string name="theme_green">Green</string>
+    <string name="theme_orange">Orange</string>
 </resources>

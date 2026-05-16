@@ -34,6 +34,7 @@ public class SessionManager {
     public String getRole() { return prefs.getString("user_role", "USER"); }
     public void saveRole(String role) { prefs.edit().putString("user_role", role).apply(); }
     public boolean isLoggedIn() { return getAccessToken() != null; }
+    public void saveUserName(String name) { prefs.edit().putString("user_name", name).apply(); }
     public void saveAvatarUrl(String url) { prefs.edit().putString("avatarUrl", url).apply(); }
     public String getAvatarUrl() { return prefs.getString("avatarUrl", null); }
     public String getEmail() { return prefs.getString("email", ""); }

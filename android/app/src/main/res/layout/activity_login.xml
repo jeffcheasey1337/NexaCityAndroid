@@ -1,128 +1,160 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="?android:colorBackground">
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="24dp"
-        android:gravity="center_horizontal">
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="NexaCity"
-            android:textSize="36sp"
-            android:textStyle="bold"
-            android:textColor="#2979FF"
-            android:layout_marginTop="48dp"
-            android:layout_marginBottom="8dp"/>
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/app_tagline"
-            android:textSize="14sp"
-            android:textColor="?android:textColorSecondary"
-            android:layout_marginBottom="48dp"/>
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilEmail"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:hint="@string/hint_email">
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etEmail"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="textEmailAddress"
-                android:textColor="?android:textColorPrimary"/>
-        </com.google.android.material.textfield.TextInputLayout>
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilPassword"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:hint="@string/hint_password"
-            app:passwordToggleEnabled="true">
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etPassword"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="textPassword"
-                android:textColor="?android:textColorPrimary"/>
-        </com.google.android.material.textfield.TextInputLayout>
-        <TextView
-            android:id="@+id/tvForgotPassword"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/txt_forgot"
-            android:textColor="#2979FF"
-            android:layout_gravity="end"
-            android:layout_marginBottom="24dp"
-            android:padding="4dp"/>
-        <ProgressBar
-            android:id="@+id/progressBar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:visibility="gone"
-            android:layout_marginBottom="8dp"/>
-        <Button
-            android:id="@+id/btnLogin"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:text="@string/btn_login"
-            android:textSize="16sp"
-            android:backgroundTint="#2979FF"
-            android:layout_marginBottom="16dp"/>
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center"
-            android:layout_marginBottom="16dp">
-            <View android:layout_width="0dp" android:layout_height="1dp"
-                android:layout_weight="1" android:background="?attr/colorSurface"/>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="@string/txt_or" android:textColor="?android:textColorSecondary" android:padding="8dp"/>
-            <View android:layout_width="0dp" android:layout_height="1dp"
-                android:layout_weight="1" android:background="?attr/colorSurface"/>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#0A0A0F">
+    <!-- Gradient orbs background -->
+    <View android:layout_width="300dp" android:layout_height="300dp"
+        android:layout_gravity="top|end" android:layout_marginTop="-80dp"
+        android:layout_marginEnd="-80dp"
+        android:background="@drawable/bg_orb_blue" android:alpha="0.15"/>
+    <View android:layout_width="250dp" android:layout_height="250dp"
+        android:layout_gravity="bottom|start" android:layout_marginBottom="100dp"
+        android:layout_marginStart="-60dp"
+        android:background="@drawable/bg_orb_purple" android:alpha="0.12"/>
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:scrollbars="none" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingHorizontal="28dp"
+            android:paddingTop="80dp" android:paddingBottom="40dp">
+            <!-- Logo -->
+            <LinearLayout android:id="@+id/logoContainer"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:orientation="vertical" android:layout_marginBottom="48dp"
+                android:alpha="0">
+                <!-- Icon -->
+                <LinearLayout android:layout_width="72dp" android:layout_height="72dp"
+                    android:background="@drawable/bg_button_gradient"
+                    android:gravity="center" android:layout_marginBottom="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="&#127960;&#65039;" android:textSize="32sp"/>
+                </LinearLayout>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="NexaCity" android:textColor="#F1F5F9"
+                    android:textSize="36sp" android:textStyle="bold"
+                    android:letterSpacing="-0.02"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Your premium super app"
+                    android:textColor="#94A3B8" android:textSize="15sp"
+                    android:layout_marginTop="4dp"/>
+            </LinearLayout>
+            <!-- Glass card form -->
+            <LinearLayout android:id="@+id/formCard"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_glass_card"
+                android:padding="24dp" android:layout_marginBottom="20dp"
+                android:alpha="0">
+                <!-- Tab switcher -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="48dp"
+                    android:background="@drawable/bg_glass_dark"
+                    android:layout_marginBottom="24dp">
+                    <TextView android:id="@+id/tabLogin"
+                        android:layout_width="0dp" android:layout_height="match_parent"
+                        android:layout_weight="1" android:text="Sign In"
+                        android:textColor="#F1F5F9" android:textSize="15sp"
+                        android:textStyle="bold" android:gravity="center"
+                        android:background="@drawable/bg_button_gradient"/>
+                    <TextView android:id="@+id/tabRegister"
+                        android:layout_width="0dp" android:layout_height="match_parent"
+                        android:layout_weight="1" android:text="Sign Up"
+                        android:textColor="#94A3B8" android:textSize="15sp"
+                        android:gravity="center"/>
+                </LinearLayout>
+                <!-- Name field (register only) -->
+                <LinearLayout android:id="@+id/nameField"
+                    android:layout_width="match_parent" android:layout_height="56dp"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:background="@drawable/bg_input_glass"
+                    android:paddingHorizontal="16dp" android:layout_marginBottom="12dp"
+                    android:visibility="gone">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="&#128100;" android:textSize="18sp" android:layout_marginEnd="12dp"/>
+                    <EditText android:id="@+id/etName"
+                        android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:hint="Full name" android:textColor="#F1F5F9"
+                        android:textColorHint="#64748B" android:background="@null"
+                        android:textSize="15sp" android:inputType="textPersonName"/>
+                </LinearLayout>
+                <!-- Email field -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:background="@drawable/bg_input_glass"
+                    android:paddingHorizontal="16dp" android:layout_marginBottom="12dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="&#9993;&#65039;" android:textSize="18sp" android:layout_marginEnd="12dp"/>
+                    <EditText android:id="@+id/etEmail"
+                        android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:hint="@string/hint_email" android:textColor="#F1F5F9"
+                        android:textColorHint="#64748B" android:background="@null"
+                        android:textSize="15sp" android:inputType="textEmailAddress"
+                        android:autofillHints="emailAddress"/>
+                </LinearLayout>
+                <!-- Password field -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:background="@drawable/bg_input_glass"
+                    android:paddingHorizontal="16dp" android:layout_marginBottom="8dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="&#128274;" android:textSize="18sp" android:layout_marginEnd="12dp"/>
+                    <EditText android:id="@+id/etPassword"
+                        android:layout_width="0dp" android:layout_height="match_parent"
+                        android:layout_weight="1" android:hint="@string/hint_password"
+                        android:textColor="#F1F5F9" android:textColorHint="#64748B"
+                        android:background="@null" android:textSize="15sp"
+                        android:inputType="textPassword" android:autofillHints="password"/>
+                    <TextView android:id="@+id/btnTogglePass"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="&#128065;" android:textSize="18sp" android:padding="4dp"/>
+                </LinearLayout>
+                <!-- Forgot password -->
+                <TextView android:id="@+id/tvForgot"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/txt_forgot" android:textColor="#4F8EFF"
+                    android:textSize="13sp" android:layout_gravity="end"
+                    android:layout_marginBottom="24dp"/>
+                <!-- Error -->
+                <TextView android:id="@+id/tvError"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="#EF4444" android:textSize="13sp"
+                    android:visibility="gone" android:layout_marginBottom="12dp"
+                    android:gravity="center"/>
+                <!-- Main button -->
+                <TextView android:id="@+id/btnLogin"
+                    android:layout_width="match_parent" android:layout_height="56dp"
+                    android:text="@string/btn_login" android:textColor="#FFFFFF"
+                    android:textSize="16sp" android:textStyle="bold"
+                    android:gravity="center" android:background="@drawable/bg_button_gradient"
+                    android:layout_marginBottom="16dp"/>
+                <!-- Divider -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:layout_marginBottom="16dp">
+                    <View android:layout_width="0dp" android:layout_height="1dp"
+                        android:layout_weight="1" android:background="#20FFFFFF"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/txt_or" android:textColor="#64748B"
+                        android:textSize="13sp" android:paddingHorizontal="12dp"/>
+                    <View android:layout_width="0dp" android:layout_height="1dp"
+                        android:layout_weight="1" android:background="#20FFFFFF"/>
+                </LinearLayout>
+                <!-- Google button -->
+                <LinearLayout android:id="@+id/btnGoogle"
+                    android:layout_width="match_parent" android:layout_height="52dp"
+                    android:orientation="horizontal" android:gravity="center"
+                    android:background="@drawable/bg_glass_dark">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="G" android:textColor="#4285F4"
+                        android:textSize="20sp" android:textStyle="bold"
+                        android:layout_marginEnd="10dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/btn_google" android:textColor="#F1F5F9"
+                        android:textSize="15sp"/>
+                </LinearLayout>
+            </LinearLayout>
+            <!-- Loading -->
+            <ProgressBar android:id="@+id/progressLogin"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="center" android:visibility="gone"
+                android:indeterminateTint="#4F8EFF"/>
         </LinearLayout>
-        <Button
-            android:id="@+id/btnGoogle"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:text="@string/btn_google"
-            android:textColor="?android:textColorPrimary"
-            android:backgroundTint="#333333"
-            android:layout_marginBottom="12dp"/>
-        <Button
-            android:id="@+id/btnFaceId"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:text="@string/btn_biometric"
-            android:textColor="?android:textColorPrimary"
-            android:backgroundTint="#333333"
-            android:layout_marginBottom="32dp"/>
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/txt_no_account"
-                android:textColor="?android:textColorSecondary"/>
-            <TextView
-                android:id="@+id/tvRegister"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/txt_register"
-                android:textColor="#2979FF"
-                android:textStyle="bold"/>
-        </LinearLayout>
-    </LinearLayout>
-</ScrollView>
+    </ScrollView>
+</FrameLayout>

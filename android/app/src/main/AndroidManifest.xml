@@ -8,6 +8,8 @@
     <uses-permission android:name="android.permission.CAMERA"/>
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
     <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.CALL_PHONE"/>
+    <uses-permission android:name="android.permission.READ_CONTACTS"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
@@ -46,6 +48,9 @@
             android:windowSoftInputMode="adjustResize"/>
 
         <!-- Main: hosts all Fragments via Navigation -->
+        <activity android:name=".ui.sensor.SensorActivity" android:screenOrientation="portrait"/>
+        <activity android:name=".ui.touch.TouchActivity" android:screenOrientation="portrait"/>
+        <activity android:name=".ui.lifecycle.LifecycleActivity" android:screenOrientation="portrait"/>
         <activity android:name=".MainActivity" android:exported="true"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize">

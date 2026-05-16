@@ -1,130 +1,179 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Dark Theme (default) -->
+    <!-- ═══ BASE THEME ═══ -->
     <style name="Theme.NexaCity" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="colorPrimary">#2979FF</item>
-        <item name="colorPrimaryVariant">#1565C0</item>
-        <item name="colorSecondary">#00E5FF</item>
-        <item name="colorSurface">#1E1E1E</item>
-        <item name="colorOnSurface">#FFFFFF</item>
-        <item name="colorError">#FF3B30</item>
-        <item name="android:colorBackground">#121212</item>
-        <item name="android:textColorPrimary">#FFFFFF</item>
-        <item name="android:textColorSecondary">#AAAAAA</item>
-        <item name="android:windowBackground">#121212</item>
+        <item name="colorPrimary">#4F8EFF</item>
+        <item name="colorPrimaryVariant">#2563EB</item>
+        <item name="colorSecondary">#00D4FF</item>
+        <item name="colorSurface">#16161F</item>
+        <item name="colorOnSurface">#F1F5F9</item>
+        <item name="colorError">#EF4444</item>
+        <item name="android:colorBackground">#0A0A0F</item>
+        <item name="android:textColorPrimary">#F1F5F9</item>
+        <item name="android:textColorSecondary">#94A3B8</item>
+        <item name="android:windowBackground">#0A0A0F</item>
         <item name="android:statusBarColor">#00000000</item>
-        <item name="android:windowTranslucentStatus">false</item>
         <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowTranslucentStatus">false</item>
         <item name="android:textAllCaps">false</item>
+        <item name="android:windowActivityTransitions">true</item>
+        <item name="android:windowContentTransitions">true</item>
     </style>
 
-    <!-- Amoled Theme -->
+    <!-- Amoled Glass -->
     <style name="Theme.NexaCity.Amoled" parent="Theme.NexaCity">
         <item name="android:colorBackground">#000000</item>
         <item name="android:windowBackground">#000000</item>
-        <item name="colorSurface">#0A0A0A</item>
+        <item name="colorSurface">#0D0D0D</item>
+        <item name="colorPrimary">#4F8EFF</item>
+        <item name="colorSecondary">#00D4FF</item>
     </style>
 
-    <!-- Blue Theme -->
-    <style name="Theme.NexaCity.Blue" parent="Theme.NexaCity">
-        <item name="colorPrimary">#0091EA</item>
-        <item name="colorSecondary">#00B0FF</item>
-        <item name="android:colorBackground">#0A1628</item>
-        <item name="android:windowBackground">#0A1628</item>
-        <item name="colorSurface">#0F2040</item>
-    </style>
-
-    <!-- Purple Theme -->
+    <!-- Purple Glass -->
     <style name="Theme.NexaCity.Purple" parent="Theme.NexaCity">
-        <item name="colorPrimary">#7C4DFF</item>
-        <item name="colorSecondary">#E040FB</item>
-        <item name="android:colorBackground">#12001A</item>
-        <item name="android:windowBackground">#12001A</item>
-        <item name="colorSurface">#1E0030</item>
+        <item name="colorPrimary">#A855F7</item>
+        <item name="colorSecondary">#EC4899</item>
+        <item name="android:colorBackground">#0D0A1A</item>
+        <item name="android:windowBackground">#0D0A1A</item>
+        <item name="colorSurface">#1A1028</item>
     </style>
 
-    <!-- Light Theme -->
+    <!-- Ocean Glass -->
+    <style name="Theme.NexaCity.Blue" parent="Theme.NexaCity">
+        <item name="colorPrimary">#06B6D4</item>
+        <item name="colorSecondary">#8B5CF6</item>
+        <item name="android:colorBackground">#050D1A</item>
+        <item name="android:windowBackground">#050D1A</item>
+        <item name="colorSurface">#0A1628</item>
+    </style>
+
+    <!-- Emerald Glass -->
+    <style name="Theme.NexaCity.Green" parent="Theme.NexaCity">
+        <item name="colorPrimary">#10B981</item>
+        <item name="colorSecondary">#34D399</item>
+        <item name="android:colorBackground">#050F0A</item>
+        <item name="android:windowBackground">#050F0A</item>
+        <item name="colorSurface">#0A1F14</item>
+    </style>
+
+    <!-- Sunset Glass -->
+    <style name="Theme.NexaCity.Orange" parent="Theme.NexaCity">
+        <item name="colorPrimary">#F59E0B</item>
+        <item name="colorSecondary">#EF4444</item>
+        <item name="android:colorBackground">#150A00</item>
+        <item name="android:windowBackground">#150A00</item>
+        <item name="colorSurface">#1F1208</item>
+    </style>
+
+    <!-- Light Glass -->
     <style name="Theme.NexaCity.Light" parent="Theme.MaterialComponents.NoActionBar">
-        <item name="colorPrimary">#2979FF</item>
-        <item name="colorSurface">#F5F5F5</item>
-        <item name="android:colorBackground">#FFFFFF</item>
-        <item name="android:windowBackground">#FFFFFF</item>
-        <item name="android:textColorPrimary">#000000</item>
+        <item name="colorPrimary">#4F8EFF</item>
+        <item name="colorSurface">#F8FAFC</item>
+        <item name="android:colorBackground">#EEF2FF</item>
+        <item name="android:windowBackground">#EEF2FF</item>
+        <item name="android:textColorPrimary">#0F172A</item>
+        <item name="android:textColorSecondary">#64748B</item>
         <item name="android:statusBarColor">#00000000</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:textAllCaps">false</item>
     </style>
 
     <style name="AppTheme" parent="Theme.NexaCity"/>
+
+    <!-- Glass Card Style -->
+    <style name="Widget.NexaCity.GlassCard" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">#1AFFFFFF</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">#2AFFFFFF</item>
+    </style>
+
+    <!-- Button -->
     <style name="Widget.NexaCity.Button" parent="Widget.MaterialComponents.Button">
         <item name="android:textAllCaps">false</item>
-        <item name="cornerRadius">12dp</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
     </style>
+
     <style name="Widget.NexaCity.Card" parent="Widget.MaterialComponents.CardView">
-        <item name="cardCornerRadius">16dp</item>
-        <item name="cardElevation">2dp</item>
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+
+    <style name="Widget.NexaCity.Card.Small" parent="Widget.NexaCity.Card">
+        <item name="cardCornerRadius">12dp</item>
+    </style>
+
+    <style name="Widget.NexaCity.Card.Large" parent="Widget.NexaCity.Card">
+        <item name="cardCornerRadius">24dp</item>
+    </style>
+
+    <style name="Widget.NexaCity.BottomNav" parent="Widget.MaterialComponents.BottomNavigationView">
+        <item name="android:background">#16161F</item>
+    </style>
+
+    <style name="Widget.NexaCity.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">16dp</item>
+    </style>
+
+    <style name="Widget.NexaCity.Button.Destructive" parent="Widget.MaterialComponents.Button">
+        <item name="android:textAllCaps">false</item>
+        <item name="backgroundTint">#EF4444</item>
+        <item name="cornerRadius">16dp</item>
+    </style>
+
+    <style name="Widget.NexaCity.TextField" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">#2AFFFFFF</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="hintTextColor">#94A3B8</item>
+        <item name="android:textColorHint">#94A3B8</item>
+    </style>
+
+    <style name="NexaTextField" parent="Widget.NexaCity.TextField"/>
+    <style name="Widget.NexaCity.Chip" parent="Widget.MaterialComponents.Chip.Choice">
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- Text Styles -->
+    <style name="TextAppearance.NexaCity.LargeTitle" parent="TextAppearance.MaterialComponents.Headline3">
+        <item name="android:textSize">34sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+    <style name="TextAppearance.NexaCity.Title1" parent="TextAppearance.MaterialComponents.Headline4">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.01</item>
     </style>
     <style name="TextAppearance.NexaCity.Title2" parent="TextAppearance.MaterialComponents.Headline5">
         <item name="android:textSize">22sp</item>
         <item name="android:textStyle">bold</item>
     </style>
-    <style name="TextAppearance.NexaCity.Subheadline" parent="TextAppearance.MaterialComponents.Subtitle2">
-        <item name="android:textSize">15sp</item>
-    </style>
-    <style name="TextAppearance.NexaCity.Caption" parent="TextAppearance.MaterialComponents.Caption">
-        <item name="android:textSize">12sp</item>
-    </style>
-    <style name="NexaTextField" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-        <item name="boxStrokeColor">#555555</item>
-        <item name="hintTextColor">#888888</item>
-    </style>
     <style name="TextAppearance.NexaCity.Title3" parent="TextAppearance.MaterialComponents.Headline6">
         <item name="android:textSize">20sp</item>
-        <item name="android:textStyle">bold</item>
-    </style>
-    <style name="TextAppearance.NexaCity.Body" parent="TextAppearance.MaterialComponents.Body1">
-        <item name="android:textSize">17sp</item>
-    </style>
-    <style name="TextAppearance.NexaCity.LargeTitle" parent="TextAppearance.MaterialComponents.Headline3">
-        <item name="android:textSize">34sp</item>
-        <item name="android:textStyle">bold</item>
-    </style>
-    <style name="TextAppearance.NexaCity.Title1" parent="TextAppearance.MaterialComponents.Headline4">
-        <item name="android:textSize">28sp</item>
         <item name="android:textStyle">bold</item>
     </style>
     <style name="TextAppearance.NexaCity.Headline" parent="TextAppearance.MaterialComponents.Subtitle1">
         <item name="android:textSize">17sp</item>
         <item name="android:textStyle">bold</item>
     </style>
+    <style name="TextAppearance.NexaCity.Subheadline" parent="TextAppearance.MaterialComponents.Subtitle2">
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="TextAppearance.NexaCity.Body" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:textSize">16sp</item>
+    </style>
     <style name="TextAppearance.NexaCity.Footnote" parent="TextAppearance.MaterialComponents.Caption">
         <item name="android:textSize">13sp</item>
     </style>
-    <style name="Widget.NexaCity.BottomNav" parent="Widget.MaterialComponents.BottomNavigationView">
-        <item name="android:background">#1E1E1E</item>
-    </style>
-    <style name="Widget.NexaCity.Card.Small" parent="Widget.MaterialComponents.CardView">
-        <item name="cardCornerRadius">12dp</item>
-        <item name="cardElevation">1dp</item>
-    </style>
-    <style name="Widget.NexaCity.Card.Large" parent="Widget.MaterialComponents.CardView">
-        <item name="cardCornerRadius">20dp</item>
-        <item name="cardElevation">4dp</item>
-    </style>
-    <style name="Widget.NexaCity.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
-        <item name="android:textAllCaps">false</item>
-        <item name="cornerRadius">12dp</item>
-    </style>
-    <style name="Widget.NexaCity.Button.Destructive" parent="Widget.MaterialComponents.Button">
-        <item name="android:textAllCaps">false</item>
-        <item name="backgroundTint">#FF3B30</item>
-        <item name="cornerRadius">12dp</item>
-    </style>
-    <style name="Widget.NexaCity.TextField" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-        <item name="boxStrokeColor">#555555</item>
-        <item name="hintTextColor">#888888</item>
-    </style>
-    <style name="Widget.NexaCity.Chip" parent="Widget.MaterialComponents.Chip.Choice">
-        <item name="android:textAllCaps">false</item>
+    <style name="TextAppearance.NexaCity.Caption" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">12sp</item>
     </style>
 </resources>

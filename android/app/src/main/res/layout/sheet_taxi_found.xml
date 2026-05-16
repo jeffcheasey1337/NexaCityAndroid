@@ -101,7 +101,7 @@
         <TextView android:id="@+id/btnCancelRide"
             android:layout_width="0dp" android:layout_height="52dp"
             android:layout_weight="1" android:background="?attr/colorSurface"
-            android:text="Cancel" android:textColor="#FF3B30"
+            android:text="@string/cancel" android:textColor="#FF3B30"
             android:textSize="15sp" android:textStyle="bold"
             android:gravity="center" android:layout_marginEnd="8dp"/>
         <TextView android:id="@+id/btnCallDriver"

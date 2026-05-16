@@ -70,7 +70,7 @@
         <TextView android:id="@+id/btnDetailClose"
             android:layout_width="match_parent" android:layout_height="52dp"
             android:layout_marginHorizontal="20dp" android:background="#2979FF"
-            android:text="Close" android:textColor="?android:textColorPrimary"
+            android:text="@string/close" android:textColor="?android:textColorPrimary"
             android:textSize="16sp" android:textStyle="bold" android:gravity="center"/>
     </LinearLayout>
 </ScrollView>

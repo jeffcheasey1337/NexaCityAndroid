@@ -33,7 +33,7 @@ public class MarketProductAdapter extends RecyclerView.Adapter<MarketProductAdap
     }
     @Override public int getItemCount() { return items.size(); }
     static class VH extends RecyclerView.ViewHolder {
-        ImageView ivPhoto; TextView tvName, tvPrice, tvOldPrice; Button btnAdd;
+        ImageView ivPhoto; TextView tvName, tvPrice, tvOldPrice; ImageButton btnAdd;
         VH(View v) { super(v);
             ivPhoto = v.findViewById(R.id.ivProductPhoto);
             tvName = v.findViewById(R.id.tvProductTitle);

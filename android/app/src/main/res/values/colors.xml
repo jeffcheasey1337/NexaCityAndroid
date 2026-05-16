@@ -1,12 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="nexaBlue">#2979FF</color>
-    <color name="nexaGreen">#34C759</color>
-    <color name="nexaOrange">#FF9500</color>
-    <color name="nexaRed">#FF3B30</color>
-    <color name="nexaDark">#121212</color>
-    <color name="nexaSurface">#1E1E1E</color>
-    <color name="nexaTextPrimary">#FFFFFF</color>
-    <color name="nexaTextSecondary">#888888</color>
-    <color name="design_default_color_surface">#1E1E1E</color>
+    <color name="nexaDark">#0A0A0F</color>
+    <color name="nexaSurface">#16161F</color>
+    <color name="accentBlue">#4F8EFF</color>
+    <color name="accentBlue2">#00D4FF</color>
+    <color name="accentPurple">#A855F7</color>
+    <color name="accentPurple2">#EC4899</color>
+    <color name="accentGreen">#10B981</color>
+    <color name="accentGreen2">#34D399</color>
+    <color name="accentOrange">#F59E0B</color>
+    <color name="accentCyan">#06B6D4</color>
+    <color name="textPrimary">#F1F5F9</color>
+    <color name="textSecondary">#94A3B8</color>
+    <color name="textMuted">#475569</color>
+    <color name="nexaGreen">#10B981</color>
+    <color name="nexaRed">#EF4444</color>
+    <color name="nexaBlue">#4F8EFF</color>
+    <color name="nexaTextPrimary">#F1F5F9</color>
+    <color name="nexaTextSecondary">#94A3B8</color>
+    <color name="design_default_color_surface">#16161F</color>
 </resources>

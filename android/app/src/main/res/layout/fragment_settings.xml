@@ -4,11 +4,12 @@
     android:background="?android:colorBackground">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="vertical" android:paddingTop="56dp" android:paddingBottom="100dp">
-        <!-- Header -->
+
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Settings" android:textColor="?android:textColorPrimary"
+            android:text="@string/settings" android:textColor="?android:textColorPrimary"
             android:textSize="28sp" android:textStyle="bold"
             android:layout_marginHorizontal="20dp" android:layout_marginBottom="24dp"/>
+
         <!-- Profile card -->
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="horizontal" android:background="?attr/colorSurface"
@@ -31,7 +32,43 @@
                     android:textSize="12sp" android:layout_marginTop="4dp"/>
             </LinearLayout>
         </LinearLayout>
-        <!-- Appearance -->
+
+        <!-- PROFILE (Lab 3) -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="PROFILE" android:textColor="#888888" android:textSize="12sp"
+            android:letterSpacing="0.1" android:layout_marginHorizontal="20dp"
+            android:layout_marginBottom="8dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="?attr/colorSurface"
+            android:layout_marginHorizontal="16dp" android:layout_marginBottom="24dp"
+            android:paddingHorizontal="16dp">
+            <LinearLayout android:id="@+id/btnEditName"
+                android:layout_width="match_parent" android:layout_height="56dp"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:clickable="true" android:focusable="true">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="&#9999;&#65039; Edit Display Name"
+                    android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
+                <TextView android:id="@+id/tvCurrentName"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="?android:textColorSecondary" android:textSize="14sp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text=" &#8250;" android:textColor="?android:textColorSecondary" android:textSize="18sp"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2A2A2A"/>
+            <LinearLayout android:id="@+id/btnEditEmail"
+                android:layout_width="match_parent" android:layout_height="56dp"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:clickable="true" android:focusable="true">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="&#128231; Change Email"
+                    android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text=" &#8250;" android:textColor="?android:textColorSecondary" android:textSize="18sp"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- APPEARANCE -->
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:text="APPEARANCE" android:textColor="?android:textColorSecondary" android:textSize="12sp"
             android:letterSpacing="0.1" android:layout_marginHorizontal="20dp"
@@ -44,20 +81,67 @@
                 android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="vertical"/>
         </LinearLayout>
-        <!-- Notifications -->
+
+        <!-- NOTIFICATIONS (Lab 4) -->
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="NOTIFICATIONS" android:textColor="?android:textColorSecondary" android:textSize="12sp"
-            android:letterSpacing="0.1" android:layout_marginHorizontal="20dp"
-            android:layout_marginBottom="8dp"/>
+            android:text="@string/notifications" android:textColor="?android:textColorSecondary"
+            android:textSize="12sp" android:letterSpacing="0.1"
+            android:layout_marginHorizontal="20dp" android:layout_marginBottom="8dp"/>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="vertical" android:background="?attr/colorSurface"
-            android:layout_marginHorizontal="16dp" android:layout_marginBottom="24dp">
-            <include layout="@layout/item_setting_switch" android:id="@+id/rowOrders"/>
-            <include layout="@layout/item_setting_switch" android:id="@+id/rowTaxi"/>
-            <include layout="@layout/item_setting_switch" android:id="@+id/rowPromo"/>
-            <include layout="@layout/item_setting_switch" android:id="@+id/rowSocial"/>
+            android:layout_marginHorizontal="16dp" android:layout_marginBottom="8dp"
+            android:paddingHorizontal="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="&#128246; Order updates"
+                    android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
+                <Switch android:id="@+id/swNotifOrders" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2A2A2A"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="&#128662; Taxi updates"
+                    android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
+                <Switch android:id="@+id/swNotifTaxi" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2A2A2A"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="&#127873; Promo offers"
+                    android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
+                <Switch android:id="@+id/swNotifPromo" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2A2A2A"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="&#128101; Social activity"
+                    android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
+                <Switch android:id="@+id/swNotifSocial" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            </LinearLayout>
         </LinearLayout>
-        <!-- Privacy -->
+
+        <!-- Test notification button (Lab 4) -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="?attr/colorSurface"
+            android:layout_marginHorizontal="16dp" android:layout_marginBottom="24dp"
+            android:paddingHorizontal="16dp">
+            <LinearLayout android:id="@+id/btnTestNotification"
+                android:layout_width="match_parent" android:layout_height="56dp"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:clickable="true" android:focusable="true">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="&#128276; Send test notification"
+                    android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text=" &#8250;" android:textColor="?android:textColorSecondary" android:textSize="18sp"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- PRIVACY -->
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:text="PRIVACY" android:textColor="?android:textColorSecondary" android:textSize="12sp"
             android:letterSpacing="0.1" android:layout_marginHorizontal="20dp"
@@ -69,75 +153,155 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
                 android:orientation="horizontal" android:gravity="center_vertical">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="📊 Analytics"
+                    android:layout_weight="1" android:text="&#128202; Analytics"
                     android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
-                <Switch android:id="@+id/swAnalytics" android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
+                <Switch android:id="@+id/swAnalytics" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
             </LinearLayout>
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorSurface"/>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2A2A2A"/>
             <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
                 android:orientation="horizontal" android:gravity="center_vertical">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="📍 Location services"
+                    android:layout_weight="1" android:text="&#128205; Location services"
                     android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
-                <Switch android:id="@+id/swLocation" android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
+                <Switch android:id="@+id/swLocation" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
             </LinearLayout>
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorSurface"/>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2A2A2A"/>
             <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
                 android:orientation="horizontal" android:gravity="center_vertical">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="🌙 Dark mode"
+                    android:layout_weight="1" android:text="&#127769; Dark mode"
                     android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
-                <Switch android:id="@+id/swDarkMode" android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
+                <Switch android:id="@+id/swDarkMode" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
             </LinearLayout>
         </LinearLayout>
-        <!-- Notifications -->
+
+        <!-- ACTIVITY & INTENTS (Lab 5) -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="ACTIVITY &amp; INTENTS (LAB 5)" android:textColor="#888888"
+            android:textSize="12sp" android:letterSpacing="0.1"
+            android:layout_marginHorizontal="20dp" android:layout_marginBottom="8dp"/>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="vertical" android:background="?attr/colorSurface"
             android:layout_marginHorizontal="16dp" android:layout_marginBottom="24dp"
             android:paddingHorizontal="16dp">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
-                android:orientation="horizontal" android:gravity="center_vertical">
+            <LinearLayout android:id="@+id/btnOpenLifecycle"
+                android:layout_width="match_parent" android:layout_height="56dp"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:clickable="true" android:focusable="true">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="📦 Order updates"
+                    android:layout_weight="1" android:text="&#128260; Lifecycle Logger"
                     android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
-                <Switch android:id="@+id/swNotifOrders" android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text=" &#8250;" android:textColor="?android:textColorSecondary" android:textSize="18sp"/>
             </LinearLayout>
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorSurface"/>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
-                android:orientation="horizontal" android:gravity="center_vertical">
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2A2A2A"/>
+            <LinearLayout android:id="@+id/btnOpenTouch"
+                android:layout_width="match_parent" android:layout_height="56dp"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:clickable="true" android:focusable="true">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="🚖 Taxi updates"
+                    android:layout_weight="1" android:text="&#128422; Touch &amp; Gestures"
                     android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
-                <Switch android:id="@+id/swNotifTaxi" android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text=" &#8250;" android:textColor="?android:textColorSecondary" android:textSize="18sp"/>
             </LinearLayout>
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorSurface"/>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
-                android:orientation="horizontal" android:gravity="center_vertical">
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2A2A2A"/>
+            <LinearLayout android:id="@+id/btnOpenSensors"
+                android:layout_width="match_parent" android:layout_height="56dp"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:clickable="true" android:focusable="true">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="🎁 Promo offers"
+                    android:layout_weight="1" android:text="&#128268; Device Sensors"
                     android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
-                <Switch android:id="@+id/swNotifPromo" android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text=" &#8250;" android:textColor="?android:textColorSecondary" android:textSize="18sp"/>
             </LinearLayout>
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorSurface"/>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
-                android:orientation="horizontal" android:gravity="center_vertical">
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2A2A2A"/>
+            <LinearLayout android:id="@+id/btnCallPhone"
+                android:layout_width="match_parent" android:layout_height="56dp"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:clickable="true" android:focusable="true">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="👥 Social activity"
+                    android:layout_weight="1" android:text="&#128222; Call support"
                     android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
-                <Switch android:id="@+id/swNotifSocial" android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text=" &#8250;" android:textColor="?android:textColorSecondary" android:textSize="18sp"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2A2A2A"/>
+            <LinearLayout android:id="@+id/btnOpenContacts"
+                android:layout_width="match_parent" android:layout_height="56dp"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:clickable="true" android:focusable="true">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="&#128100; Open Contacts"
+                    android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text=" &#8250;" android:textColor="?android:textColorSecondary" android:textSize="18sp"/>
             </LinearLayout>
         </LinearLayout>
-        <!-- App info -->
+
+        <!-- TEXT EDITOR (Lab 1) -->
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="NexaCity v1.0.0 • Made with ❤️"
+            android:text="TEXT EDITOR" android:textColor="#888888" android:textSize="12sp"
+            android:letterSpacing="0.1" android:layout_marginHorizontal="20dp"
+            android:layout_marginBottom="8dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="?attr/colorSurface"
+            android:layout_marginHorizontal="16dp" android:padding="16dp"
+            android:layout_marginBottom="24dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="12dp">
+                <ToggleButton android:id="@+id/toggleBold"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textOn="B" android:textOff="B" android:textStyle="bold"
+                    android:layout_marginEnd="8dp"/>
+                <ToggleButton android:id="@+id/toggleItalic"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textOn="I" android:textOff="I" android:textStyle="italic"
+                    android:layout_marginEnd="16dp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Size:" android:textColor="?android:textColorPrimary"
+                    android:layout_marginEnd="8dp"/>
+                <TextView android:id="@+id/tvTextSize"
+                    android:layout_width="40dp" android:layout_height="wrap_content"
+                    android:text="16" android:textColor="?android:textColorPrimary"
+                    android:gravity="center"/>
+                <ImageButton android:id="@+id/btnTextPlus"
+                    android:layout_width="36dp" android:layout_height="36dp"
+                    android:src="@android:drawable/ic_input_add"
+                    android:background="?attr/colorSurface" android:layout_marginStart="4dp"/>
+                <ImageButton android:id="@+id/btnTextMinus"
+                    android:layout_width="36dp" android:layout_height="36dp"
+                    android:src="@android:drawable/ic_menu_close_clear_cancel"
+                    android:background="?attr/colorSurface" android:layout_marginStart="4dp"/>
+            </LinearLayout>
+            <RadioGroup android:id="@+id/rgFont"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="12dp">
+                <RadioButton android:id="@+id/rbSans"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="SansSerif" android:textColor="?android:textColorPrimary"
+                    android:checked="true" android:layout_marginEnd="12dp"/>
+                <RadioButton android:id="@+id/rbSerif"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Serif" android:textColor="?android:textColorPrimary"
+                    android:layout_marginEnd="12dp"/>
+                <RadioButton android:id="@+id/rbMono"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Mono" android:textColor="?android:textColorPrimary"/>
+            </RadioGroup>
+            <EditText android:id="@+id/etSampleText"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Sample text for editing"
+                android:textColor="?android:textColorPrimary" android:textSize="16sp"
+                android:background="?attr/colorSurface" android:padding="12dp"/>
+        </LinearLayout>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="NexaCity v1.0.0"
             android:textColor="#555555" android:textSize="12sp"
             android:layout_gravity="center" android:layout_marginTop="8dp"/>
+
     </LinearLayout>
 </ScrollView>

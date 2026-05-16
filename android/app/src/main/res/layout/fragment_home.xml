@@ -1,139 +1,352 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="?android:colorBackground" android:scrollbars="none">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:paddingTop="48dp" android:paddingBottom="80dp">
-        <!-- Header -->
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="horizontal" android:padding="16dp" android:gravity="center_vertical">
-            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:orientation="vertical">
-                <TextView android:id="@+id/tvGreeting"
-                    android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="Good morning! 👋" android:textColor="?android:textColorSecondary"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/nexaDark">
+
+    <!-- Decorative orbs -->
+    <View android:layout_width="320dp" android:layout_height="320dp"
+        android:layout_gravity="top|end" android:layout_marginTop="-80dp"
+        android:layout_marginEnd="-100dp" android:background="@drawable/bg_orb_blue"
+        android:alpha="0.25"/>
+    <View android:layout_width="240dp" android:layout_height="240dp"
+        android:layout_gravity="top|start" android:layout_marginTop="80dp"
+        android:layout_marginStart="-80dp" android:background="@drawable/bg_orb_purple"
+        android:alpha="0.20"/>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="90dp">
+
+            <!-- ── HEADER ── -->
+            <LinearLayout
+                android:id="@+id/homeHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="56dp"
+                android:paddingBottom="20dp"
+                android:alpha="0">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvGreeting"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/good_afternoon"
+                        android:textColor="@color/textSecondary"
+                        android:textSize="14sp"/>
+
+                    <TextView
+                        android:id="@+id/tvUserName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="NexaUser 👋"
+                        android:textColor="@color/textPrimary"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="-0.02"/>
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/btnSearch"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_glass_card"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_search"
+                    app:tint="@color/textSecondary"/>
+
+                <ImageButton
+                    android:id="@+id/btnNotifications"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_glass_card"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_notifications"
+                    app:tint="@color/textSecondary"/>
+
+                <ImageButton
+                    android:id="@+id/btnMenu"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/bg_glass_card"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_more_vert"
+                    app:tint="@color/textSecondary"/>
+            </LinearLayout>
+
+            <!-- ── SEARCH BAR ── -->
+            <LinearLayout
+                android:id="@+id/homeSearchBar"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginBottom="24dp"
+                android:background="@drawable/bg_input_glass"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp"
+                android:alpha="0">
+
+                <ImageView android:layout_width="16dp" android:layout_height="16dp"
+                    android:src="@drawable/ic_search" android:alpha="0.4"
+                    app:tint="@color/textSecondary"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:text="@string/search"
+                    android:textColor="@color/textMuted"
                     android:textSize="14sp"/>
-                <TextView android:id="@+id/tvUserName"
-                    android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="NexaCity" android:textColor="?android:textColorPrimary"
-                    android:textSize="24sp" android:textStyle="bold"/>
             </LinearLayout>
-            <TextView android:id="@+id/tvNotifBell"
-                android:layout_width="44dp" android:layout_height="44dp"
-                android:text="🔔" android:textSize="22sp" android:gravity="center"
-                android:background="?attr/colorSurface"/>
-        </LinearLayout>
-        <!-- Search bar -->
-        <LinearLayout android:layout_width="match_parent" android:layout_height="52dp"
-            android:orientation="horizontal" android:background="?attr/colorSurface"
-            android:layout_marginHorizontal="16dp" android:layout_marginBottom="20dp"
-            android:gravity="center_vertical" android:padding="12dp">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="🔍" android:textSize="18sp" android:layout_marginEnd="8dp"/>
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:text="Search anything..."
-                android:textColor="?android:textColorSecondary" android:textSize="15sp"/>
-        </LinearLayout>
-        <!-- Quick actions -->
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="horizontal" android:layout_marginHorizontal="16dp"
-            android:layout_marginBottom="24dp">
-            <LinearLayout android:id="@+id/qaFood" android:layout_width="0dp" android:layout_height="80dp"
-                android:layout_weight="1" android:orientation="vertical" android:gravity="center"
-                android:background="?attr/colorSurface" android:layout_marginEnd="8dp">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="🍔" android:textSize="28sp"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="Food" android:textColor="?android:textColorPrimary" android:textSize="12sp"/>
+
+            <!-- ── QUICK ACTIONS ── -->
+            <LinearLayout
+                android:id="@+id/quickActionsRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginBottom="28dp"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:alpha="0">
+
+                <LinearLayout android:id="@+id/qaFood"
+                    android:layout_width="0dp" android:layout_height="80dp"
+                    android:layout_weight="1" android:layout_marginEnd="10dp"
+                    android:background="@drawable/bg_glass_card"
+                    android:gravity="center" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="🍔" android:textSize="26sp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp" android:text="@string/qa_food"
+                        android:textColor="@color/textSecondary" android:textSize="11sp"/>
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/qaMarket"
+                    android:layout_width="0dp" android:layout_height="80dp"
+                    android:layout_weight="1" android:layout_marginEnd="10dp"
+                    android:background="@drawable/bg_glass_card"
+                    android:gravity="center" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="🛍️" android:textSize="26sp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp" android:text="@string/qa_market"
+                        android:textColor="@color/textSecondary" android:textSize="11sp"/>
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/qaTaxi"
+                    android:layout_width="0dp" android:layout_height="80dp"
+                    android:layout_weight="1" android:layout_marginEnd="10dp"
+                    android:background="@drawable/bg_glass_card"
+                    android:gravity="center" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="🚖" android:textSize="26sp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp" android:text="@string/qa_taxi"
+                        android:textColor="@color/textSecondary" android:textSize="11sp"/>
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/qaRental"
+                    android:layout_width="0dp" android:layout_height="80dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_glass_card"
+                    android:gravity="center" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="🏡" android:textSize="26sp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp" android:text="@string/qa_rental"
+                        android:textColor="@color/textSecondary" android:textSize="11sp"/>
+                </LinearLayout>
             </LinearLayout>
-            <LinearLayout android:id="@+id/qaMarket" android:layout_width="0dp" android:layout_height="80dp"
-                android:layout_weight="1" android:orientation="vertical" android:gravity="center"
-                android:background="?attr/colorSurface" android:layout_marginEnd="8dp">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="🛍️" android:textSize="28sp"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="Market" android:textColor="?android:textColorPrimary" android:textSize="12sp"/>
-            </LinearLayout>
-            <LinearLayout android:id="@+id/qaTaxi" android:layout_width="0dp" android:layout_height="80dp"
-                android:layout_weight="1" android:orientation="vertical" android:gravity="center"
-                android:background="?attr/colorSurface" android:layout_marginEnd="8dp">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="🚖" android:textSize="28sp"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="Taxi" android:textColor="?android:textColorPrimary" android:textSize="12sp"/>
-            </LinearLayout>
-            <LinearLayout android:id="@+id/qaRental" android:layout_width="0dp" android:layout_height="80dp"
-                android:layout_weight="1" android:orientation="vertical" android:gravity="center"
-                android:background="?attr/colorSurface">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="🏡" android:textSize="28sp"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="Rental" android:textColor="?android:textColorPrimary" android:textSize="12sp"/>
-            </LinearLayout>
-        </LinearLayout>
-        <!-- Promo banner -->
-        <LinearLayout android:layout_width="match_parent" android:layout_height="100dp"
-            android:orientation="horizontal" android:layout_marginHorizontal="16dp"
-            android:layout_marginBottom="24dp" android:background="#FF2979FF" android:padding="16dp"
-            android:gravity="center_vertical">
-            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:orientation="vertical">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="🎁 First order free!" android:textColor="#FFFFFF"
-                    android:textSize="18sp" android:textStyle="bold"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="Use promo code NEXA2026" android:textColor="#CCFFFFFF"
+
+            <!-- ── PROMO BANNER ── -->
+            <FrameLayout
+                android:id="@+id/promoBanner"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginBottom="28dp"
+                android:background="@drawable/bg_promo_gradient"
+                android:alpha="0">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical"
+                    android:paddingStart="20dp"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🎁 First order free!"
+                        android:textColor="#FFFFFF"
+                        android:textSize="20sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Use promo code NEXA2026"
+                        android:textColor="#CCffffff"
+                        android:textSize="13sp"/>
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginEnd="20dp"
+                    android:text="🎉"
+                    android:textSize="44sp"/>
+            </FrameLayout>
+
+            <!-- ── FEATURED PRODUCTS ── -->
+            <LinearLayout
+                android:id="@+id/sectionProducts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="20dp"
+                android:paddingBottom="12dp"
+                android:alpha="0">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/featured_products"
+                    android:textColor="@color/textPrimary"
+                    android:textSize="17sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:id="@+id/btnSeeAllProducts"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/see_all"
+                    android:textColor="@color/accentBlue"
                     android:textSize="13sp"/>
             </LinearLayout>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="🎉" android:textSize="48sp"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvFeaturedProducts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="28dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:orientation="horizontal"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+
+            <!-- ── RESTAURANTS ── -->
+            <LinearLayout
+                android:id="@+id/sectionRestaurants"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="20dp"
+                android:paddingBottom="12dp"
+                android:alpha="0">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/restaurants"
+                    android:textColor="@color/textPrimary"
+                    android:textSize="17sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:id="@+id/btnSeeAllRestaurants"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/see_all"
+                    android:textColor="@color/accentBlue"
+                    android:textSize="13sp"/>
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvRestaurants"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="28dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:orientation="horizontal"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+
+            <!-- ── POPULAR RENTALS ── -->
+            <LinearLayout
+                android:id="@+id/sectionRentals"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="20dp"
+                android:paddingBottom="12dp"
+                android:alpha="0">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/popular_rentals"
+                    android:textColor="@color/textPrimary"
+                    android:textSize="17sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:id="@+id/btnSeeAllRentals"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/see_all"
+                    android:textColor="@color/accentBlue"
+                    android:textSize="13sp"/>
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvPopularRentals"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:orientation="horizontal"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+
         </LinearLayout>
-        <!-- Featured Products -->
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="horizontal" android:layout_marginHorizontal="16dp"
-            android:layout_marginBottom="8dp" android:gravity="center_vertical">
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:text="🔥 Featured Products"
-                android:textColor="?android:textColorPrimary" android:textSize="18sp"
-                android:textStyle="bold"/>
-            <TextView android:id="@+id/tvSeeAllProducts"
-                android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="See all →" android:textColor="?colorPrimary" android:textSize="13sp"/>
-        </LinearLayout>
-        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvFeaturedProducts"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp" android:clipToPadding="false"
-            android:paddingHorizontal="12dp"/>
-        <!-- Restaurants -->
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="horizontal" android:layout_marginHorizontal="16dp"
-            android:layout_marginBottom="8dp" android:gravity="center_vertical">
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:text="🍽️ Restaurants"
-                android:textColor="?android:textColorPrimary" android:textSize="18sp"
-                android:textStyle="bold"/>
-            <TextView android:id="@+id/tvSeeAllRest"
-                android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="See all →" android:textColor="?colorPrimary" android:textSize="13sp"/>
-        </LinearLayout>
-        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvRestaurants"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp" android:clipToPadding="false"
-            android:paddingHorizontal="12dp"/>
-        <!-- Rentals -->
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="horizontal" android:layout_marginHorizontal="16dp"
-            android:layout_marginBottom="8dp" android:gravity="center_vertical">
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:text="🏡 Popular Rentals"
-                android:textColor="?android:textColorPrimary" android:textSize="18sp"
-                android:textStyle="bold"/>
-            <TextView android:id="@+id/tvSeeAllRental"
-                android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="See all →" android:textColor="?colorPrimary" android:textSize="13sp"/>
-        </LinearLayout>
-        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvHomeRentals"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:clipToPadding="false" android:paddingHorizontal="12dp"/>
-    </LinearLayout>
-</ScrollView>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -26,7 +26,7 @@ public class RentalAdapter extends ListAdapter<RentalModel, RentalAdapter.VH> {
         RentalModel m = getItem(pos);
         if (h.tvTitle != null) h.tvTitle.setText(m.title);
         if (h.tvType != null) h.tvType.setText(m.type != null ? m.type : "Apartment");
-        if (h.tvAddress != null) h.tvAddress.setText(m.address != null ? "📍 " + m.address : "");
+        if (h.tvAddress != null) h.tvAddress.setText(m.address != null && !m.address.equals("null") && !m.address.isEmpty() ? m.address : m.city != null && !m.city.equals("null") ? m.city : "");
         if (h.tvRooms != null) h.tvRooms.setText(m.rooms + " rooms • " + (int)m.areaSqm + " m²");
         if (h.tvPrice != null) {
             double price = m.pricePerNight > 0 ? m.pricePerNight : m.pricePerMonth;
