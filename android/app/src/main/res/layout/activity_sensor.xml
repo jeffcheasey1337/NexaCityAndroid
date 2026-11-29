@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?android:colorBackground">
+
+    <!-- Header -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:padding="16dp" android:background="?attr/colorSurface">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Device Sensors"
+            android:textSize="20sp" android:textStyle="bold"
+            android:textColor="?android:textColorPrimary"/>
+        <Button android:id="@+id/btnSensorBack"
+            android:layout_width="wrap_content" android:layout_height="36dp"
+            android:text="Back" android:textAllCaps="false" android:textSize="13sp"/>
+    </LinearLayout>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+
+            <!-- Live sensor readings -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="LIVE READINGS" android:textColor="#888888"
+                android:textSize="12sp" android:letterSpacing="0.1"
+                android:layout_marginBottom="8dp"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="?attr/colorSurface"
+                android:padding="16dp" android:layout_marginBottom="16dp">
+
+                <TextView android:id="@+id/tvAccel"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Accelerometer\nwaiting..."
+                    android:textColor="?android:textColorPrimary"
+                    android:textSize="14sp" android:fontFamily="monospace"
+                    android:layout_marginBottom="12dp"/>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:background="#2A2A2A" android:layout_marginBottom="12dp"/>
+
+                <TextView android:id="@+id/tvLight"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Light\nwaiting..."
+                    android:textColor="?android:textColorPrimary"
+                    android:textSize="14sp" android:fontFamily="monospace"
+                    android:layout_marginBottom="12dp"/>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:background="#2A2A2A" android:layout_marginBottom="12dp"/>
+
+                <TextView android:id="@+id/tvGyro"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Gyroscope\nwaiting..."
+                    android:textColor="?android:textColorPrimary"
+                    android:textSize="14sp" android:fontFamily="monospace"/>
+            </LinearLayout>
+
+            <!-- All sensors list -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="ALL SENSORS ON DEVICE" android:textColor="#888888"
+                android:textSize="12sp" android:letterSpacing="0.1"
+                android:layout_marginBottom="8dp"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="?attr/colorSurface"
+                android:padding="16dp">
+                <TextView android:id="@+id/tvSensorList"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Loading..."
+                    android:textColor="?android:textColorPrimary"
+                    android:textSize="12sp" android:fontFamily="monospace"
+                    android:lineSpacingExtra="2dp"/>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
