@@ -126,7 +126,17 @@ NexaCity/
 > Рабочий сервер лежит в `server/` (Spring Boot 3.2, PostgreSQL, Redis, JWT).
 > Старый черновик с заметками и неиспользуемыми заготовками перенесён в `legacy/server_draft/` и не собирается.
 
-### Сервер — вариант 1: Docker (одной командой)
+### Сервер — самый простой вариант: без Docker, Postgres и Redis
+Нужна только Java 17+ (подойдёт JDK из Android Studio). База H2 создаётся сама в `server/data/`.
+```bat
+cd server
+set JAVA_HOME=C:\Program Files\Android\Android Studio\jbr
+gradlew.bat bootRun --args="--spring.profiles.active=local"
+```
+(Linux/macOS: `./gradlew bootRun --args="--spring.profiles.active=local"`.)
+Готово, когда в логе есть `Started NexaCityApplication`, а http://localhost:8080/actuator/health отдаёт `UP`.
+
+### Сервер — вариант 2: Docker (одной командой)
 ```bash
 cp .env.example .env        # при желании поменять пароли
 make dev                    # Postgres + Redis + Mailhog + API
@@ -134,7 +144,7 @@ make dev                    # Postgres + Redis + Mailhog + API
 # Swagger: http://localhost:8080/swagger-ui.html
 ```
 
-### Сервер — вариант 2: без Docker
+### Сервер — вариант 3: PostgreSQL + Redis вручную
 ```bash
 # нужны запущенные PostgreSQL (БД nexacity, пользователь nexacity / nexacity123) и Redis
 cd server
