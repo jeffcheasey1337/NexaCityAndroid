@@ -123,28 +123,36 @@ NexaCity/
 
 ## 🚀 Запуск
 
-### Сервер
+> Рабочий сервер лежит в `server/` (Spring Boot 3.2, PostgreSQL, Redis, JWT).
+> Старый черновик с заметками и неиспользуемыми заготовками перенесён в `legacy/server_draft/` и не собирается.
+
+### Сервер — вариант 1: Docker (одной командой)
 ```bash
-# 1. Создать БД
-createdb nexacity
-
-# 2. Настроить application.yml (DB credentials, JWT secret)
-
-# 3. Добавить firebase-service-account.json в resources/
-
-# 4. Запустить
-cd server && ./gradlew bootRun
-
-# API: http://localhost:8080/api/v1/
+cp .env.example .env        # при желании поменять пароли
+make dev                    # Postgres + Redis + Mailhog + API
+# API:     http://localhost:8080/api/v1/
+# Swagger: http://localhost:8080/swagger-ui.html
 ```
+
+### Сервер — вариант 2: без Docker
+```bash
+# нужны запущенные PostgreSQL (БД nexacity, пользователь nexacity / nexacity123) и Redis
+cd server
+./gradlew bootRun
+```
+При первом запуске таблицы создаются автоматически, а `DataSeeder` заливает тестовые данные
+(товары, рестораны, курсы, события, аренду). Проверка: зарегистрироваться через
+`POST /api/v1/auth/register` (`name`, `email`, `password`), получить `accessToken` и
+передавать его в заголовке `Authorization: Bearer <token>` — все эндпоинты, кроме `/auth/**`, требуют токен.
 
 ### Android
 ```
 1. Открыть android/ в Android Studio Hedgehog+
-2. Добавить google-services.json → android/app/
-3. В build.gradle прописать Maps API key
-4. Run → AVD (API 26+) или физическое устройство
-   (эмулятор: BASE_URL = http://10.0.2.2:8080/api/v1/ — уже настроено)
+2. google-services.json уже лежит в android/app/ (для карт нужен свой ключ в build.gradle, иначе карта не работает)
+3. Run → эмулятор (API 26+). BASE_URL = http://10.0.2.2:8080/api/v1/ — это адрес хост-машины
+   внутри эмулятора, сервер должен быть запущен на том же компьютере.
+   Для реального телефона замени 10.0.2.2 на IP компьютера в локальной сети
+   (RetrofitClient.java).
 ```
 
 ---

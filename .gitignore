@@ -12,5 +12,9 @@ local.properties
 .idea/
 
 # Server
-server_clean/server/.gradle/
-server_clean/server/build/
+server/.gradle/
+server/build/
+
+# Secrets
+.env
+docker/firebase-service-account.json

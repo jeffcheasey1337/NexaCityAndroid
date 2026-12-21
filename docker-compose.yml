@@ -90,7 +90,8 @@ services:
       SPRING_DATA_REDIS_PASSWORD: ${REDIS_PASSWORD:-redis_secret}
 
       # JWT
-      NEXACITY_JWT_SECRET:              ${JWT_SECRET:-nexacity-secret-key-min-32-chars-here}
+      JWT_SECRET:                       ${JWT_SECRET:-nexacity-secret-key-min-32-chars-here-change-me-please-0123456789}
+      NEXACITY_JWT_SECRET:              ${JWT_SECRET:-nexacity-secret-key-min-32-chars-here-change-me-please-0123456789}
       NEXACITY_JWT_ACCESS_EXPIRATION:   ${JWT_ACCESS_EXP:-86400000}
       NEXACITY_JWT_REFRESH_EXPIRATION:  ${JWT_REFRESH_EXP:-2592000000}
 
@@ -114,7 +115,6 @@ services:
         -XX:+UseG1GC
     volumes:
       - logs-data:/app/logs
-      - ./docker/firebase-service-account.json:/app/config/firebase-service-account.json:ro
     ports:
       - "${API_PORT:-8080}:8080"
     networks:
