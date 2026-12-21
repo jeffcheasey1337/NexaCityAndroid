@@ -107,12 +107,11 @@ public class CartFragment extends Fragment {
                                                  retrofit2.Response<com.nexacity.app.model.ApiResponse<com.nexacity.app.model.OrderModel>> r) {
                     if (!isAdded()) return;
                     if (r.isSuccessful() && r.body() != null && r.body().success && r.body().data != null) {
-                        final long orderId = r.body().data.id;
                         new Thread(() -> {
                             db.cartDao().clearCart(uid);
                             loadCart();
                         }).start();
-                        OrderSuccessSheet.newInstance(orderId, address, pay, total)
+                        OrderSuccessSheet.newInstance(r.body().data, address, pay, total)
                             .show(getChildFragmentManager(), "success");
                     } else {
                         Toast.makeText(requireContext(), "Order failed (" + r.code() + ")", Toast.LENGTH_LONG).show();

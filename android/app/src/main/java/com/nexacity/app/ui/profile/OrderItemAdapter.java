@@ -3,32 +3,34 @@ import android.view.*;
 import android.widget.*;
 import androidx.annotation.*;
 import androidx.recyclerview.widget.*;
+import com.bumptech.glide.Glide;
+import com.nexacity.app.R;
 import com.nexacity.app.model.OrderItemModel;
 import java.util.*;
 public class OrderItemAdapter extends RecyclerView.Adapter<OrderItemAdapter.VH> {
     private final List<OrderItemModel> items;
     public OrderItemAdapter(List<OrderItemModel> items) { this.items = items; }
     @NonNull @Override public VH onCreateViewHolder(@NonNull ViewGroup p, int t) {
-        LinearLayout ll = new LinearLayout(p.getContext());
-        ll.setOrientation(LinearLayout.HORIZONTAL);
-        ll.setPadding(48, 16, 48, 16);
-        TextView tvName = new TextView(p.getContext()); tvName.setTextColor(0xFFFFFFFF); tvName.setTextSize(14);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-        tvName.setLayoutParams(lp); tvName.setTag("name");
-        TextView tvQty = new TextView(p.getContext()); tvQty.setTextColor(0xFF888888); tvQty.setTextSize(13);
-        tvQty.setTag("qty"); tvQty.setPadding(16, 0, 16, 0);
-        TextView tvPrice = new TextView(p.getContext()); tvPrice.setTextColor(0xFF2979FF); tvPrice.setTextSize(14);
-        tvPrice.setTypeface(null, android.graphics.Typeface.BOLD); tvPrice.setTag("price");
-        ll.addView(tvName); ll.addView(tvQty); ll.addView(tvPrice);
-        ll.setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        return new VH(ll);
+        return new VH(LayoutInflater.from(p.getContext()).inflate(R.layout.item_order_line, p, false));
     }
     @Override public void onBindViewHolder(@NonNull VH h, int pos) {
         OrderItemModel m = items.get(pos);
-        ((TextView)h.itemView.findViewWithTag("name")).setText(m.productTitle != null ? m.productTitle : "Product #" + m.productId);
-        ((TextView)h.itemView.findViewWithTag("qty")).setText("x" + m.quantity);
-        ((TextView)h.itemView.findViewWithTag("price")).setText(String.format("%.0f \u20bd", m.price * m.quantity));
+        int qty = Math.max(1, m.quantity);
+        h.tvName.setText(m.productTitle != null && !m.productTitle.isEmpty() ? m.productTitle : "Product #" + m.productId);
+        h.tvQty.setText(String.format("%d × %.0f \u20bd", qty, m.price));
+        h.tvPrice.setText(String.format("%.0f \u20bd", m.price * qty));
+        if (m.productImageUrl != null && !m.productImageUrl.isEmpty())
+            Glide.with(h.iv).load(m.productImageUrl).placeholder(R.drawable.ic_cart).error(R.drawable.ic_cart).into(h.iv);
+        else h.iv.setImageResource(R.drawable.ic_cart);
     }
     @Override public int getItemCount() { return items == null ? 0 : items.size(); }
-    static class VH extends RecyclerView.ViewHolder { VH(View v) { super(v); } }
+    static class VH extends RecyclerView.ViewHolder {
+        ImageView iv; TextView tvName, tvQty, tvPrice;
+        VH(View v) { super(v);
+            iv = v.findViewById(R.id.ivLineImage);
+            tvName = v.findViewById(R.id.tvLineName);
+            tvQty = v.findViewById(R.id.tvLineQty);
+            tvPrice = v.findViewById(R.id.tvLinePrice);
+        }
+    }
 }

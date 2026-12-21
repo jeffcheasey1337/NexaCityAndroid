@@ -12,7 +12,7 @@ import com.nexacity.app.api.RetrofitClient;
 import com.nexacity.app.model.*;
 import retrofit2.*;
 public class OrderDetailSheet extends BottomSheetDialogFragment {
-    private static final String ARG_ID="id",ARG_STATUS="status",ARG_TOTAL="total",ARG_METHOD="method",ARG_ADDR="addr";
+    private static final String ARG_ID="id",ARG_STATUS="status",ARG_TOTAL="total",ARG_METHOD="method",ARG_ADDR="addr",ARG_TITLE="title";
     private CountDownTimer timer;
     public static OrderDetailSheet newInstance(OrderModel o) {
         OrderDetailSheet f = new OrderDetailSheet();
@@ -22,6 +22,7 @@ public class OrderDetailSheet extends BottomSheetDialogFragment {
         b.putDouble(ARG_TOTAL, o.getTotal());
         b.putString(ARG_METHOD, o.paymentMethod != null ? o.paymentMethod : "Cash");
         b.putString(ARG_ADDR, o.getAddress());
+        b.putString(ARG_TITLE, o.getTitle());
         f.setArguments(b);
         return f;
     }
@@ -39,7 +40,6 @@ public class OrderDetailSheet extends BottomSheetDialogFragment {
     @Override public void onViewCreated(@NonNull View v, @Nullable Bundle s) {
         super.onViewCreated(v, s);
         Bundle args = getArguments(); if (args == null) return;
-        v.setBackgroundColor(com.nexacity.app.utils.ThemeManager.getBgColor(requireContext()));
         long orderId = args.getLong(ARG_ID);
         String status = args.getString(ARG_STATUS, "PENDING");
         boolean isActive = !status.equals("DELIVERED") && !status.equals("CANCELLED");
@@ -52,7 +52,7 @@ public class OrderDetailSheet extends BottomSheetDialogFragment {
         LinearLayout llTimer = v.findViewById(R.id.llDetailTimer);
         TextView btnClose = v.findViewById(R.id.btnDetailClose);
         RecyclerView rvItems = v.findViewById(R.id.rvDetailItems);
-        if (tvOrderId != null) tvOrderId.setText("Order #" + orderId);
+        if (tvOrderId != null) tvOrderId.setText(args.getString(ARG_TITLE, "Заказ №" + orderId));
         if (tvStatus != null) {
             tvStatus.setText(status);
             int color = isActive ? 0xFF2979FF : ("DELIVERED".equals(status) ? 0xFF4CAF50 : 0xFFFF3B30);
