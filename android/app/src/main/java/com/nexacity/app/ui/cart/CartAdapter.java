@@ -19,7 +19,10 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.VH> {
     }
     @Override public void onBindViewHolder(@NonNull VH h, int pos) {
         CartEntity m = items.get(pos);
-        if (h.tvName != null) h.tvName.setText("Product #" + m.productId);
+        if (h.tvName != null) h.tvName.setText(m.productName != null && !m.productName.isEmpty() ? m.productName : "Product #" + m.productId);
+        ImageView iv = h.itemView.findViewById(R.id.ivCartItem);
+        if (iv != null && m.productImage != null && !m.productImage.isEmpty())
+            com.bumptech.glide.Glide.with(iv).load(m.productImage).centerCrop().into(iv);
         if (h.tvPrice != null) h.tvPrice.setText(String.format("%.0f ₽", m.price));
         if (h.tvQty != null) h.tvQty.setText(String.valueOf(m.quantity));
         if (h.tvSubtotal != null) h.tvSubtotal.setText(String.format("%.0f ₽", m.price * m.quantity));

@@ -49,6 +49,8 @@ public class MarketFragment extends Fragment {
             } else {
                 CartEntity ce = new CartEntity();
                 ce.userId = uid; ce.productId = item.id;
+                ce.productName = item.title != null ? item.title : item.name;
+                ce.productImage = item.imageUrl;
                 ce.price = item.price; ce.unitPrice = item.price;
                 ce.quantity = 1; ce.addedAt = System.currentTimeMillis();
                 db.cartDao().insert(ce);

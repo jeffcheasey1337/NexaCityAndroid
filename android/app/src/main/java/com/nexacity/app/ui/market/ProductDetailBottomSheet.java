@@ -83,6 +83,8 @@ public class ProductDetailBottomSheet extends BottomSheetDialogFragment {
                 CartEntity item = new CartEntity();
                 item.userId = uid;
                 item.productId = productId;
+                item.productName = title;
+                item.productImage = getArguments() != null ? getArguments().getString(ARG_IMAGE) : null;
                 item.price = price;
                 item.unitPrice = price;
                 item.quantity = 1;
