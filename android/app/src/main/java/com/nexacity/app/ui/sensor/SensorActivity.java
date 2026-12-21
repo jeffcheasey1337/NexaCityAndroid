@@ -55,9 +55,9 @@ public class SensorActivity extends AppCompatActivity implements SensorEventList
         sensorLight = sensorManager.getDefaultSensor(Sensor.TYPE_LIGHT);
         sensorGyro  = sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE);
 
-        if (sensorAccel == null) tvAccel.setText("Accelerometer: not available");
-        if (sensorLight == null) tvLight.setText("Light: not available");
-        if (sensorGyro  == null) tvGyro.setText("Gyroscope: not available");
+        if (sensorAccel == null) tvAccel.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.sensor_accel_na));
+        if (sensorLight == null) tvLight.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.sensor_light_na));
+        if (sensorGyro  == null) tvGyro.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.sensor_gyro_na));
     }
 
     @Override

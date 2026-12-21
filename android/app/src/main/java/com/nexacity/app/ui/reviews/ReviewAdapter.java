@@ -30,7 +30,7 @@ public class ReviewAdapter extends ListAdapter<ReviewModel, ReviewAdapter.VH> {
     @Override
     public void onBindViewHolder(@NonNull VH h, int pos) {
         ReviewModel rv = getItem(pos);
-        h.tvName.setText(rv.author != null ? rv.author.name : "Пользователь");
+        h.tvName.setText(rv.author != null ? rv.author.name : com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.anonymous_user));
         h.tvText.setText(rv.text);
         h.tvDate.setText(String.valueOf(rv.createdAt));
         h.ratingBar.setRating(rv.rating);

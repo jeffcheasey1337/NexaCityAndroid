@@ -82,7 +82,7 @@ public class ShareManager {
         StringBuilder sb = new StringBuilder();
         sb.append("🏠 ").append(rental.title).append("\n");
         sb.append("📍 ").append(rental.city).append("\n");
-        sb.append("💰 ").append(String.format("%.0f ₽/ночь", rental.pricePerNight)).append("\n");
+        sb.append("💰 ").append(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.rental_price_night, String.format("%.0f", rental.pricePerNight))).append("\n");
         if (rental.rooms > 0) sb.append("🚪 ").append(rental.rooms).append(" комн. · ");
         if (rental.areaSqm > 0) sb.append(String.format("%.0f м²", rental.areaSqm)).append("\n");
         sb.append("\n📲 nexacity://app/rentals/").append(rental.id);

@@ -37,7 +37,7 @@ public class AuthViewModel extends AndroidViewModel {
                         SessionManager.get(getApplication()).saveTokens(
                             r.body().data.accessToken, r.body().data.refreshToken);
                         authState.postValue(Resource.success(r.body().data));
-                    } else authState.postValue(Resource.error("Google auth failed"));
+                    } else authState.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_google_auth)));
                 }
                 @Override public void onFailure(Call<ApiResponse<AuthResult>> c, Throwable t) {
                     authState.postValue(Resource.error(t.getMessage()));

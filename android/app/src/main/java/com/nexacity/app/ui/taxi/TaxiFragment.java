@@ -138,7 +138,7 @@ public class TaxiFragment extends Fragment {
         card.addView(icon);
 
         TextView name = new TextView(requireContext());
-        name.setText(CLASS_NAMES[idx]);
+        name.setText(getResources().getStringArray(com.nexacity.app.R.array.taxi_classes)[idx]);
         name.setTextSize(11f);
         name.setGravity(android.view.Gravity.CENTER);
         name.setTextColor(selected ? 0xFFFFFFFF : requireContext().getColor(R.color.textPrimary));
@@ -158,7 +158,7 @@ public class TaxiFragment extends Fragment {
         String p = CLASS_PRICES[selectedClassIdx] + " ₽";
         if (tvBookPrice != null) tvBookPrice.setText(p);
         if (tvBtnPrice  != null) tvBtnPrice.setText(p);
-        if (tvEta != null) tvEta.setText("Driver arrives in " + CLASS_ETA[selectedClassIdx] + " min");
+        if (tvEta != null) tvEta.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.taxi_eta, CLASS_ETA[selectedClassIdx]));
     }
 
     private void setupListeners() {
@@ -213,13 +213,13 @@ public class TaxiFragment extends Fragment {
         String from = etFrom.getText().toString().trim();
         String to   = etTo.getText().toString().trim();
         if (to.isEmpty()) {
-            Toast.makeText(requireContext(), "Укажите куда ехать", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.taxi_enter_dest), Toast.LENGTH_SHORT).show();
             return;
         }
         TaxiFoundSheet sheet = TaxiFoundSheet.newInstance(
             CLASS_NAMES[selectedClassIdx],
             CLASS_PRICES[selectedClassIdx],
-            from.isEmpty() ? "My location" : from, to);
+            from.isEmpty() ? com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.taxi_my_location) : from, to);
         sheet.show(getChildFragmentManager(), "taxi_found");
     }
 

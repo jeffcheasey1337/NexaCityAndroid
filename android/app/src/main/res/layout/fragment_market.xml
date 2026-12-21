@@ -9,7 +9,7 @@
             android:orientation="vertical" android:paddingTop="52dp"
             android:paddingHorizontal="16dp" android:paddingBottom="12dp">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Market" android:textColor="?android:textColorPrimary"
+                android:text="@string/qa_market" android:textColor="?android:textColorPrimary"
                 android:textSize="32sp" android:textStyle="bold" android:letterSpacing="-0.02"
                 android:layout_marginBottom="16dp"/>
             <!-- Search glass -->

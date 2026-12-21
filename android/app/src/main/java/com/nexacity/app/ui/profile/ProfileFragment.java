@@ -105,7 +105,7 @@ public class ProfileFragment extends Fragment {
         View btnNotifications = v.findViewById(R.id.btnNotifications);
         if (btnNotifications != null) btnNotifications.setOnClickListener(b -> {
             animateClick(btnNotifications);
-            Toast.makeText(requireContext(), "Notifications coming soon", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.msg_notifications_soon), Toast.LENGTH_SHORT).show();
         });
         // Logout
         if (btnLogout != null) btnLogout.setOnClickListener(b -> {

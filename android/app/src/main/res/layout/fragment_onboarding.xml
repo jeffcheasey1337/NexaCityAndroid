@@ -31,14 +31,14 @@
             android:id="@+id/btnNext"
             android:layout_width="match_parent" android:layout_height="56dp"
             android:layout_marginBottom="12dp"
-            android:text="Далее"
+            android:text="@string/ui_text_55"
             style="@style/Widget.NexaCity.Button"/>
 
         <!-- Кнопка Пропустить -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSkip"
             android:layout_width="match_parent" android:layout_height="48dp"
-            android:text="Пропустить"
+            android:text="@string/ui_text_56"
             style="@style/Widget.NexaCity.Button.Outlined"/>
     </LinearLayout>
 </LinearLayout>

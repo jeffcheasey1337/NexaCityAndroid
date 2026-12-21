@@ -17,7 +17,7 @@ public class EducationViewModel extends AndroidViewModel {
         RetrofitClient.api().getCourses(category).enqueue(new Callback<ApiResponse<List<CourseModel>>>() {
             @Override public void onResponse(Call<ApiResponse<List<CourseModel>>> c, Response<ApiResponse<List<CourseModel>>> r) {
                 if (r.isSuccessful() && r.body() != null) courses.postValue(Resource.success(r.body().data));
-                else courses.postValue(Resource.error("Error"));
+                else courses.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_generic)));
             }
             @Override public void onFailure(Call<ApiResponse<List<CourseModel>>> c, Throwable t) { courses.postValue(Resource.error(t.getMessage())); }
         });
@@ -27,7 +27,7 @@ public class EducationViewModel extends AndroidViewModel {
         RetrofitClient.api().getCourse(id).enqueue(new Callback<ApiResponse<CourseModel>>() {
             @Override public void onResponse(Call<ApiResponse<CourseModel>> c, Response<ApiResponse<CourseModel>> r) {
                 if (r.isSuccessful() && r.body() != null) detail.postValue(Resource.success(r.body().data));
-                else detail.postValue(Resource.error("Error"));
+                else detail.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_generic)));
             }
             @Override public void onFailure(Call<ApiResponse<CourseModel>> c, Throwable t) { detail.postValue(Resource.error(t.getMessage())); }
         });

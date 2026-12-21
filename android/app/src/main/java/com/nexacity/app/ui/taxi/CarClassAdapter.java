@@ -18,7 +18,7 @@ public class CarClassAdapter extends RecyclerView.Adapter<CarClassAdapter.VH> {
     @Override public void onBindViewHolder(@NonNull VH h, int pos) {
         String[] it = items.get(pos);
         h.tvClass.setText(it[1]);
-        h.tvPrice.setText("от " + it[2] + " ₽");
+        h.tvPrice.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.price_from, Integer.parseInt(String.valueOf(it[2]).replaceAll("[^0-9]", ""))));
         h.itemView.setOnClickListener(v -> onSelect.select(it[0]));
     }
     @Override public int getItemCount() { return items.size(); }

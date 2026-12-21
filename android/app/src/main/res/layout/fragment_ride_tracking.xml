@@ -32,12 +32,12 @@
             <!-- Status -->
             <TextView android:id="@+id/tvStatus"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Водитель едет к вам"
+                android:text="@string/ui_text_77"
                 android:textAppearance="@style/TextAppearance.NexaCity.Title3"
                 android:layout_marginBottom="4dp"/>
             <TextView android:id="@+id/tvEta"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="~5 мин"
+                android:text="@string/ui_5"
                 android:textColor="@color/nexaBlue" android:textSize="16sp"
                 android:textStyle="bold" android:layout_marginBottom="20dp"/>
 
@@ -122,7 +122,7 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCancel"
                 android:layout_width="match_parent" android:layout_height="52dp"
-                android:text="Отменить поездку"
+                android:text="@string/ui_text_78"
                 style="@style/Widget.NexaCity.Button.Destructive"/>
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>

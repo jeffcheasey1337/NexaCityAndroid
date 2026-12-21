@@ -30,7 +30,7 @@ public class RentalFragment extends Fragment {
         if (llFilters != null) {
             for (String type : types) {
                 TextView chip = new TextView(requireContext());
-                chip.setText(type); chip.setTextColor(0xFFFFFFFF); chip.setTextSize(13);
+                chip.setText(typeLabel(type)); chip.setTextColor(0xFFFFFFFF); chip.setTextSize(13);
                 chip.setPadding(24, 12, 24, 12); chip.setBackground(getChipBg(type.equals("All")));
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -46,6 +46,15 @@ public class RentalFragment extends Fragment {
             }
         }
         loadRentals(pb);
+    }
+    private String typeLabel(String type) {
+        switch (type) {
+            case "Apartment": return getString(R.string.filter_apartment);
+            case "Villa":     return getString(R.string.filter_villa);
+            case "House":     return getString(R.string.filter_house);
+            case "Studio":    return getString(R.string.filter_studio);
+            default:          return getString(R.string.filter_all);
+        }
     }
     private android.graphics.drawable.GradientDrawable getChipBg(boolean selected) {
         android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();

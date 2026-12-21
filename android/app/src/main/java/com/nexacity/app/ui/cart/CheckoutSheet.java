@@ -43,7 +43,7 @@ public class CheckoutSheet extends BottomSheetDialogFragment {
         if (tvCount != null) tvCount.setText(args.getInt(ARG_COUNT) + " items");
         if (btnConfirm != null) btnConfirm.setOnClickListener(b -> {
             String address = etAddress != null ? etAddress.getText().toString().trim() : "";
-            if (address.isEmpty()) { if (etAddress != null) etAddress.setError("Enter address"); return; }
+            if (address.isEmpty()) { if (etAddress != null) etAddress.setError(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.addr_required)); return; }
             String pay = "Cash";
             if (rgPayment != null) {
                 int id = rgPayment.getCheckedRadioButtonId();

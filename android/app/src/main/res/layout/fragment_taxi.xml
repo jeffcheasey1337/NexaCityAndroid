@@ -83,7 +83,7 @@
                     android:textSize="26sp" android:textStyle="bold"/>
                 <TextView android:id="@+id/tvEta"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="Driver arrives in 5 min"
+                    android:text="@string/ui_driver_arrives_in_5_min"
                     android:textColor="@color/textSecondary" android:textSize="12sp"/>
             </LinearLayout>
             <ImageButton android:id="@+id/btnLocateMe"

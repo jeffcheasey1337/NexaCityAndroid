@@ -66,19 +66,19 @@ public class TaxiTrackingSheet extends BottomSheetDialogFragment {
             double p = progress / 0.3;
             driverLat = fromLat + (pickupLat - fromLat) * p;
             driverLng = fromLng + (pickupLng - fromLng) * p;
-            currentStatus = "\uD83D\uDE97 Driver is coming to you...";
+            currentStatus = com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.taxi_st_coming);
         } else if (progress < 0.4) {
             // Ждёт у пассажира
             driverLat = pickupLat; driverLng = pickupLng;
-            currentStatus = "\uD83D\uDE97 Driver is waiting for you!";
+            currentStatus = com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.taxi_st_waiting);
         } else {
             // Везёт до назначения
             double p = (progress - 0.4) / 0.6;
             driverLat = pickupLat + (destLat - pickupLat) * p;
             driverLng = pickupLng + (destLng - pickupLng) * p;
-            currentStatus = "\uD83D\uDCCD On the way to destination";
+            currentStatus = com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.taxi_st_ontheway);
         }
-        if (progress >= 1.0) currentStatus = "✅ You have arrived!";
+        if (progress >= 1.0) currentStatus = com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.taxi_st_arrived);
         final String statusText = currentStatus;
         final double dLat = driverLat, dLng = driverLng;
         if (tvStatus != null) { tvStatus.setText(statusText); tvStatus.setTextColor(0xFF4CAF50); }
@@ -116,15 +116,15 @@ public class TaxiTrackingSheet extends BottomSheetDialogFragment {
         if (tvTimer != null) {
             long remaining = Math.max(0, totalMs - elapsed);
             if (remaining == 0) {
-                tvTimer.setText("Arrived!");
+                tvTimer.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.taxi_arrived));
             } else {
                 timer = new CountDownTimer(remaining, 1000) {
                     @Override public void onTick(long ms) {
                         if (tvTimer!=null&&isAdded()) tvTimer.setText(String.format("%02d:%02d",ms/60000,(ms%60000)/1000));
                     }
                     @Override public void onFinish() {
-                        if (tvTimer!=null&&isAdded()) tvTimer.setText("Arrived!");
-                        if (tvStatus!=null&&isAdded()) { tvStatus.setText("✅ Arrived!"); tvStatus.setTextColor(0xFF4CAF50); }
+                        if (tvTimer!=null&&isAdded()) tvTimer.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.taxi_arrived));
+                        if (tvStatus!=null&&isAdded()) { tvStatus.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.taxi_arrived_check)); tvStatus.setTextColor(0xFF4CAF50); }
                     }
                 }.start();
             }
@@ -132,7 +132,7 @@ public class TaxiTrackingSheet extends BottomSheetDialogFragment {
         if (btnCancel != null) btnCancel.setOnClickListener(b -> {
             requireContext().getSharedPreferences("active_ride",0).edit().clear().apply();
             if (timer != null) timer.cancel();
-            Toast.makeText(requireContext(),"Ride cancelled",Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(),com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.taxi_ride_cancelled),Toast.LENGTH_SHORT).show();
             dismiss();
         });
     }

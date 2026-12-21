@@ -14,7 +14,7 @@
         android:gravity="center"/>
     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:layout_gravity="center" android:layout_marginTop="14dp"
-        android:text="Order Confirmed!" android:textColor="?android:textColorPrimary"
+        android:text="@string/ui_order_confirmed" android:textColor="?android:textColorPrimary"
         android:textSize="22sp" android:textStyle="bold"/>
     <TextView android:id="@+id/tvSuccessOrderId"
         android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -26,7 +26,7 @@
         android:layout_marginHorizontal="20dp" android:padding="16dp"
         android:layout_marginBottom="16dp" android:gravity="center">
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Estimated delivery time" android:textColor="?android:textColorSecondary" android:textSize="13sp"/>
+            android:text="@string/ui_estimated_delivery_time" android:textColor="?android:textColorSecondary" android:textSize="13sp"/>
         <TextView android:id="@+id/tvSuccessTimer"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:text="35:00" android:textColor="?colorPrimary"
@@ -45,7 +45,7 @@
                 android:text="✓" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold"
                 android:gravity="center" android:background="@drawable/bg_step_done"/>
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Accepted" android:textColor="?android:textColorPrimary" android:textSize="10sp"
+                android:text="@string/ui_accepted" android:textColor="?android:textColorPrimary" android:textSize="10sp"
                 android:layout_marginTop="4dp" android:gravity="center"/>
         </LinearLayout>
         <View android:layout_width="0dp" android:layout_height="2dp" android:layout_marginBottom="16dp"
@@ -56,7 +56,7 @@
                 android:text="👨‍🍳" android:textSize="16sp"
                 android:gravity="center" android:background="@drawable/bg_step_idle"/>
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Preparing" android:textColor="?android:textColorSecondary" android:textSize="10sp"
+                android:text="@string/ui_text_59" android:textColor="?android:textColorSecondary" android:textSize="10sp"
                 android:layout_marginTop="4dp" android:gravity="center"/>
         </LinearLayout>
         <View android:layout_width="0dp" android:layout_height="2dp" android:layout_marginBottom="16dp"
@@ -67,7 +67,7 @@
                 android:text="🛵" android:textSize="16sp"
                 android:gravity="center" android:background="@drawable/bg_step_idle"/>
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="On way" android:textColor="?android:textColorSecondary" android:textSize="10sp"
+                android:text="@string/ui_on_way" android:textColor="?android:textColorSecondary" android:textSize="10sp"
                 android:layout_marginTop="4dp" android:gravity="center"/>
         </LinearLayout>
         <View android:layout_width="0dp" android:layout_height="2dp" android:layout_marginBottom="16dp"
@@ -78,13 +78,13 @@
                 android:text="📦" android:textSize="16sp"
                 android:gravity="center" android:background="@drawable/bg_step_idle"/>
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Delivered" android:textColor="?android:textColorSecondary" android:textSize="10sp"
+                android:text="@string/ui_delivered" android:textColor="?android:textColorSecondary" android:textSize="10sp"
                 android:layout_marginTop="4dp" android:gravity="center"/>
         </LinearLayout>
     </LinearLayout>
     <!-- Items -->
     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="Your order" android:textColor="?android:textColorPrimary" android:textSize="16sp"
+        android:text="@string/ui_your_order" android:textColor="?android:textColorPrimary" android:textSize="16sp"
         android:textStyle="bold" android:layout_marginHorizontal="20dp" android:layout_marginBottom="8dp"/>
     <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvSuccessItems"
         android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -96,7 +96,7 @@
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="horizontal" android:layout_marginBottom="8dp">
             <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:text="📍 Address" android:textColor="?android:textColorSecondary"/>
+                android:layout_weight="1" android:text="@string/ui_address" android:textColor="?android:textColorSecondary"/>
             <TextView android:id="@+id/tvSuccessAddress"
                 android:layout_width="0dp" android:layout_height="wrap_content"
                 android:layout_weight="1" android:textColor="?android:textColorPrimary" android:gravity="end"/>
@@ -104,7 +104,7 @@
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="horizontal" android:layout_marginBottom="8dp">
             <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:text="💳 Payment" android:textColor="?android:textColorSecondary"/>
+                android:layout_weight="1" android:text="@string/ui_payment" android:textColor="?android:textColorSecondary"/>
             <TextView android:id="@+id/tvSuccessPay"
                 android:layout_width="0dp" android:layout_height="wrap_content"
                 android:layout_weight="1" android:textColor="?android:textColorPrimary" android:gravity="end"/>
@@ -112,7 +112,7 @@
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="horizontal">
             <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:text="💰 Total" android:textColor="?android:textColorSecondary"/>
+                android:layout_weight="1" android:text="@string/ui_total" android:textColor="?android:textColorSecondary"/>
             <TextView android:id="@+id/tvSuccessTotal"
                 android:layout_width="0dp" android:layout_height="wrap_content"
                 android:layout_weight="1" android:textColor="?colorPrimary"
@@ -122,7 +122,7 @@
     <TextView android:id="@+id/btnSuccessClose"
         android:layout_width="match_parent" android:layout_height="52dp"
         android:layout_marginHorizontal="20dp" android:background="@drawable/bg_button_gradient"
-        android:text="Done" android:textColor="#FFFFFF"
+        android:text="@string/ui_done" android:textColor="#FFFFFF"
         android:textSize="16sp" android:textStyle="bold" android:gravity="center"/>
 </LinearLayout>
 </ScrollView>

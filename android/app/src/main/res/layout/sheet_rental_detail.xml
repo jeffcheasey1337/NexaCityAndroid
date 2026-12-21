@@ -124,7 +124,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Amenities"
+                android:text="@string/ui_text_69"
                 android:textColor="#F1F5F9"
                 android:textSize="14sp"
                 android:textStyle="bold"
@@ -153,7 +153,7 @@
                     android:background="@drawable/bg_glass_card"
                     android:paddingHorizontal="12dp"
                     android:paddingVertical="6dp"
-                    android:text="🅿️ Parking"
+                    android:text="@string/ui_parking"
                     android:textColor="#94A3B8"
                     android:textSize="12sp"
                     android:layout_marginEnd="8dp"/>
@@ -175,7 +175,7 @@
                     android:background="@drawable/bg_glass_card"
                     android:paddingHorizontal="12dp"
                     android:paddingVertical="6dp"
-                    android:text="🍳 Kitchen"
+                    android:text="@string/ui_kitchen"
                     android:textColor="#94A3B8"
                     android:textSize="12sp"/>
             </LinearLayout>
@@ -191,7 +191,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Location"
+                android:text="@string/ui_text_70"
                 android:textColor="#F1F5F9"
                 android:textSize="14sp"
                 android:textStyle="bold"
@@ -215,7 +215,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Select dates"
+                android:text="@string/ui_select_dates"
                 android:textColor="#F1F5F9"
                 android:textSize="14sp"
                 android:textStyle="bold"
@@ -242,7 +242,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Check-in"
+                        android:text="@string/ui_text_72"
                         android:textColor="#475569"
                         android:textSize="10sp"/>
 
@@ -250,7 +250,7 @@
                         android:id="@+id/tvCheckin"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Select date"
+                        android:text="@string/ui_select_date"
                         android:textColor="#94A3B8"
                         android:textSize="13sp"/>
                 </LinearLayout>
@@ -267,7 +267,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Check-out"
+                        android:text="@string/ui_text_74"
                         android:textColor="#475569"
                         android:textSize="10sp"/>
 
@@ -275,7 +275,7 @@
                         android:id="@+id/tvCheckout"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Select date"
+                        android:text="@string/ui_select_date"
                         android:textColor="#94A3B8"
                         android:textSize="13sp"/>
                 </LinearLayout>

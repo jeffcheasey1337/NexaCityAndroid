@@ -10,5 +10,5 @@
             android:layout_height="wrap_content" android:textColor="?android:textColorSecondary"/>
     </LinearLayout>
     <Button android:id="@+id/btnBanUser" android:layout_width="wrap_content"
-        android:layout_height="wrap_content" android:text="Ban" android:textAllCaps="false"/>
+        android:layout_height="wrap_content" android:text="@string/ui_ban" android:textAllCaps="false"/>
 </LinearLayout>

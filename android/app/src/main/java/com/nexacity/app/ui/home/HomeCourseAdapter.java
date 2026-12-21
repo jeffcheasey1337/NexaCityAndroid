@@ -28,7 +28,7 @@ public class HomeCourseAdapter extends RecyclerView.Adapter<HomeCourseAdapter.VH
     @Override public void onBindViewHolder(@NonNull VH h, int pos) {
         CourseModel c = items.get(pos);
         h.tvTitle.setText(c.title); h.tvRating.setText("★ " + c.rating);
-        h.tvPrice.setText(c.isFree ? "Бесплатно" : String.format("%.0f ₽", c.price));
+        h.tvPrice.setText(c.isFree ? com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.free) : String.format("%.0f ₽", c.price));
         Glide.with(h.ivPhoto).load(c.imageUrl).centerCrop().into(h.ivPhoto);
         h.itemView.setOnClickListener(v -> onClick.onClick(c));
     }

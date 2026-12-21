@@ -65,13 +65,13 @@ public class TaxiFoundSheet extends BottomSheetDialogFragment {
                         tvTimer.setText(String.format("%02d:%02d",ms/60000,(ms%60000)/1000));
                 }
                 @Override public void onFinish() {
-                    if (tvTimer!=null&&isAdded()) tvTimer.setText("Arrived!");
+                    if (tvTimer!=null&&isAdded()) tvTimer.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.taxi_arrived));
                 }
             }.start();
         }
         if (btnCancel != null) btnCancel.setOnClickListener(b -> {
             requireContext().getSharedPreferences("active_ride",0).edit().clear().apply();
-            Toast.makeText(requireContext(),"Ride cancelled",Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(),com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.taxi_ride_cancelled),Toast.LENGTH_SHORT).show();
             dismiss();
         });
         if (btnCall != null) btnCall.setOnClickListener(b -> {

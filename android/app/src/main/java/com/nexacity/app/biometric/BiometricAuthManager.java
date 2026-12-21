@@ -72,13 +72,13 @@ public class BiometricAuthManager {
     // ── Биометрическая аутентификация ─────────────────────
     public void authenticate(FragmentActivity activity, Callback callback) {
         if (!isAvailable()) { callback.onNotAvailable(); return; }
-        if (!hasSavedToken())  { callback.onFailure("Нет сохранённого токена"); return; }
+        if (!hasSavedToken())  { callback.onFailure(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.bio_no_token)); return; }
 
         Executor executor = activity.getMainExecutor();
 
         BiometricPrompt.PromptInfo promptInfo = new BiometricPrompt.PromptInfo.Builder()
-            .setTitle("Вход в NexaCity")
-            .setSubtitle("Используй биометрию для входа")
+            .setTitle(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.bio_title))
+            .setSubtitle(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.bio_subtitle))
             .setAllowedAuthenticators(
                 BiometricManager.Authenticators.BIOMETRIC_STRONG |
                 BiometricManager.Authenticators.DEVICE_CREDENTIAL)

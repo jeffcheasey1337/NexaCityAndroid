@@ -31,8 +31,8 @@ public class RestaurantListAdapter extends ListAdapter<RestaurantModel, Restaura
         h.tvName.setText(r.name);
         h.tvCuisine.setText(r.cuisineType);
         h.tvRating.setText("★ " + r.rating);
-        h.tvTime.setText(r.deliveryTimeMin + "-" + r.deliveryTimeMax + " мин");
-        h.tvMinOrder.setText("от " + (int)r.minOrderAmount + " ₽");
+        h.tvTime.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.minutes_short, r.deliveryTimeMin + "-" + r.deliveryTimeMax));
+        h.tvMinOrder.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.price_from, (int)r.minOrderAmount));
         Glide.with(h.ivCover).load(r.imageUrl).centerCrop()
             .placeholder(R.drawable.ic_food).into(h.ivCover);
         h.itemView.setOnClickListener(v -> onClick.onClick(r));

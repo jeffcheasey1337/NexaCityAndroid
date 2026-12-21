@@ -27,7 +27,7 @@ public class LeaderboardAdapter extends RecyclerView.Adapter<LeaderboardAdapter.
         LeaderboardEntry e = items.get(pos);
         h.tvRank.setText("#" + (pos + 1));
         h.tvName.setText(e.userName);
-        h.tvScore.setText(e.totalCoins + " монет");
+        h.tvScore.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.coins_amount, e.totalCoins));
         Glide.with(h.ivAvatar).load(e.avatarUrl)
             .placeholder(R.drawable.ic_avatar_placeholder)
             .circleCrop().into(h.ivAvatar);

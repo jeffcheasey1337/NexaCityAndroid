@@ -33,7 +33,7 @@ public class TransactionAdapter extends ListAdapter<TransactionModel, Transactio
         h.tvDesc.setText(t.description);
         h.tvDate.setText(String.valueOf(String.valueOf(t.createdAt)));
         boolean isPositive = t.amount > 0;
-        h.tvAmount.setText((isPositive ? "+" : "") + t.amount + " монет");
+        h.tvAmount.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.coins_amount, (isPositive ? "+" : "") + t.amount));
         h.tvAmount.setTextColor(h.itemView.getContext().getColor(
             isPositive ? R.color.nexaGreen : R.color.nexaRed));
     }

@@ -218,7 +218,7 @@ public class HomeFragment extends Fragment {
     }
 
     private void showThemeDialog() {
-        String[] themes = {"\uD83C\uDF11 Dark","⚫ AMOLED","\uD83D\uDC9C Purple","\uD83D\uDC99 Blue","\uD83D\uDC9A Green","\uD83D\uDFE0 Orange"};
+        String[] themes = {"\uD83C\uDF11 " + getString(R.string.theme_dark), "⚫ " + getString(R.string.theme_amoled), "\uD83D\uDC9C " + getString(R.string.theme_purple), "\uD83D\uDC99 " + getString(R.string.theme_blue), "\uD83D\uDC9A " + getString(R.string.theme_green), "\uD83D\uDFE0 " + getString(R.string.theme_orange)};
         String[] keys   = {"dark","amoled","purple","blue","green","orange"};
         new android.app.AlertDialog.Builder(requireContext())
             .setTitle(getString(R.string.appearance))

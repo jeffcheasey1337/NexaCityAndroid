@@ -101,7 +101,7 @@ public class LoginActivity extends AppCompatActivity {
             tabRegister.setTextColor(Color.WHITE);
             tabLogin.setBackground(null);
             tabLogin.setTextColor(0xFF94A3B8);
-            btnLogin.setText("Create Account");
+            btnLogin.setText(getString(R.string.ui_create_account));
         } else {
             tabLogin.setBackgroundResource(R.drawable.bg_button_gradient);
             tabLogin.setTextColor(Color.WHITE);
@@ -127,20 +127,20 @@ public class LoginActivity extends AppCompatActivity {
         String email = etEmail.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
         if (email.isEmpty() || password.isEmpty()) {
-            showError("Please fill in all fields");
+            showError(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.reg_fill_all));
             return;
         }
         setLoading(true);
         if (isRegister) {
             String name = etName.getText().toString().trim();
-            if (name.isEmpty()) { showError("Please enter your name"); setLoading(false); return; }
+            if (name.isEmpty()) { showError(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.login_enter_name)); setLoading(false); return; }
             RetrofitClient.api().register(createRegisterRequest(name, email, password))
                 .enqueue(new Callback<ApiResponse<AuthResult>>() {
                     @Override public void onResponse(Call<ApiResponse<AuthResult>> c, Response<ApiResponse<AuthResult>> r) {
                         handleAuthResponse(r);
                     }
                     @Override public void onFailure(Call<ApiResponse<AuthResult>> c, Throwable t) {
-                        runOnUiThread(() -> { setLoading(false); showError("Connection error"); });
+                        runOnUiThread(() -> { setLoading(false); showError(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.login_conn_error)); });
                     }
                 });
         } else {
@@ -150,7 +150,7 @@ public class LoginActivity extends AppCompatActivity {
                         handleAuthResponse(r);
                     }
                     @Override public void onFailure(Call<ApiResponse<AuthResult>> c, Throwable t) {
-                        runOnUiThread(() -> { setLoading(false); showError("Connection error"); });
+                        runOnUiThread(() -> { setLoading(false); showError(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.login_conn_error)); });
                     }
                 });
         }
@@ -185,7 +185,7 @@ public class LoginActivity extends AppCompatActivity {
                         .withEndAction(this::goToMain).start();
                 } else { goToMain(); }
             } else {
-                String msg = "Invalid credentials";
+                String msg = com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.login_invalid);
                 if (r.errorBody() != null) {
                     try {
                         String errStr = r.errorBody().string();

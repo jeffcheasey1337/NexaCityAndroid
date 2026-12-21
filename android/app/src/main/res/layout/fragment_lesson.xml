@@ -73,7 +73,7 @@
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:orientation="vertical" android:padding="16dp">
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="Проверь себя"
+                            android:text="@string/ui_text_45"
                             android:textAppearance="@style/TextAppearance.NexaCity.Footnote"
                             android:textColor="@color/nexaBlue" android:layout_marginBottom="10dp"/>
                         <TextView android:id="@+id/tvQuestion"
@@ -102,7 +102,7 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnFinishLesson"
                     android:layout_width="match_parent" android:layout_height="56dp"
-                    android:text="Завершить урок" android:visibility="gone"
+                    android:text="@string/ui_text_46" android:visibility="gone"
                     style="@style/Widget.NexaCity.Button"/>
             </LinearLayout>
 
@@ -120,7 +120,7 @@
                     android:layout_marginBottom="16dp"/>
 
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="Урок завершён!"
+                    android:text="@string/ui_text_47"
                     android:textAppearance="@style/TextAppearance.NexaCity.Title2"
                     android:gravity="center" android:layout_marginBottom="8dp"/>
 
@@ -133,13 +133,13 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnNextLesson"
                     android:layout_width="match_parent" android:layout_height="56dp"
-                    android:text="Следующий урок"
+                    android:text="@string/ui_text_48"
                     style="@style/Widget.NexaCity.Button"/>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnBackToCourse"
                     android:layout_width="match_parent" android:layout_height="52dp"
-                    android:text="К курсу" android:layout_marginTop="10dp"
+                    android:text="@string/ui_text_49" android:layout_marginTop="10dp"
                     style="@style/Widget.NexaCity.Button.Outlined"/>
             </LinearLayout>
 

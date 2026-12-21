@@ -294,7 +294,7 @@ public class NexaStackGame extends View {
         textPaint.setTextSize(36f);
         canvas.drawText("" + score, getWidth() / 2f, 80, textPaint);
         textPaint.setTextSize(18f);
-        canvas.drawText("уровень", getWidth() / 2f, 108, textPaint);
+        canvas.drawText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.stack_level), getWidth() / 2f, 108, textPaint);
 
         // Feedback текст (PERFECT! / GOOD!)
         if (feedbackAlpha > 0) {
@@ -312,7 +312,7 @@ public class NexaStackGame extends View {
             Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
             p.setColor(Color.WHITE); p.setTextSize(32f);
             p.setTextAlign(Paint.Align.CENTER);
-            canvas.drawText("Нажми для старта!", getWidth()/2f, getHeight()/2f, p);
+            canvas.drawText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.tap_to_start), getWidth()/2f, getHeight()/2f, p);
         }
     }
 
@@ -354,19 +354,19 @@ public class NexaStackGame extends View {
         tp.setTypeface(Typeface.DEFAULT_BOLD);
 
         tp.setTextSize(44f);
-        canvas.drawText("GAME OVER", getWidth()/2f, getHeight()/2f - 60, tp);
+        canvas.drawText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.game_over), getWidth()/2f, getHeight()/2f - 60, tp);
 
         tp.setTextSize(30f);
-        canvas.drawText("Уровень: " + score, getWidth()/2f, getHeight()/2f, tp);
+        canvas.drawText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.stack_level_score, score), getWidth()/2f, getHeight()/2f, tp);
 
         tp.setTextSize(22f);
         tp.setColor(0xFFFFD60A);
-        canvas.drawText("Заработано: " + calculateCoins(score) + " монет",
+        canvas.drawText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.stack_earned, calculateCoins(score)),
             getWidth()/2f, getHeight()/2f + 50, tp);
 
         tp.setTextSize(18f);
         tp.setColor(0xFFAAAAAA);
-        canvas.drawText("Нажми для новой игры", getWidth()/2f, getHeight()/2f + 100, tp);
+        canvas.drawText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.tap_new_game), getWidth()/2f, getHeight()/2f + 100, tp);
     }
 
     public void stopGame() {

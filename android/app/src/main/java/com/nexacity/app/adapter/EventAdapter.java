@@ -31,14 +31,14 @@ public class EventAdapter extends ListAdapter<EventModel, EventAdapter.VH> {
         h.tvTitle.setText(e.title);
         h.tvType.setText(e.type);
         h.tvVenue.setText(e.venue);
-        h.tvPrice.setText("от " + (int)e.minPrice + " ₽");
+        h.tvPrice.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.price_from, (int)e.minPrice));
 
         java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("d MMM, HH:mm",
-            new java.util.Locale("ru"));
+            java.util.Locale.getDefault());
         h.tvDate.setText(sdf.format(new java.util.Date(e.eventDate)));
 
         int left = e.totalTickets - e.soldTickets;
-        h.tvTickets.setText(left > 0 ? "Осталось: " + left : "Распродано");
+        h.tvTickets.setText(left > 0 ? com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.tickets_left, left) : com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.sold_out));
         h.tvTickets.setTextColor(h.itemView.getContext().getColor(
             left > 0 ? R.color.nexaGreen : R.color.nexaRed));
 

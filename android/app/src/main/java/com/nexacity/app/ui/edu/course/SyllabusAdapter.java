@@ -38,7 +38,7 @@ public class SyllabusAdapter extends RecyclerView.Adapter<SyllabusAdapter.VH> {
         LessonModel lesson = lessons.get(pos);
         h.tvNumber.setText(String.valueOf(pos + 1));
         h.tvTitle.setText(lesson.title);
-        h.tvDuration.setText(lesson.durationMin + " мин");
+        h.tvDuration.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.minutes_short, lesson.durationMin));
 
         boolean isExpanded = expanded.contains(pos);
         h.tvDescription.setVisibility(isExpanded ? View.VISIBLE : View.GONE);

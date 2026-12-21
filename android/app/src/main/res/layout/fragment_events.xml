@@ -20,14 +20,14 @@
             <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginBottom="14dp">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="Афиша"
+                    android:text="@string/ui_text_37"
                     android:textAppearance="@style/TextAppearance.NexaCity.LargeTitle"
                     android:layout_centerVertical="true"/>
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnDateFilter"
                     android:layout_width="wrap_content" android:layout_height="40dp"
                     android:layout_alignParentEnd="true" android:layout_centerVertical="true"
-                    android:text="Сегодня ▾"
+                    android:text="@string/ui_text_38"
                     style="@style/Widget.NexaCity.Button.Outlined"/>
             </RelativeLayout>
 
@@ -41,27 +41,27 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipAll" android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" android:text="Все"
+                        android:layout_height="wrap_content" android:text="@string/ui_text_39"
                         android:checked="true" style="@style/Widget.NexaCity.Chip"/>
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipConcert" android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" android:text="Концерты"
+                        android:layout_height="wrap_content" android:text="@string/ui_text_40"
                         style="@style/Widget.NexaCity.Chip"/>
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipTheater" android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" android:text="Театр"
+                        android:layout_height="wrap_content" android:text="@string/ui_text_41"
                         style="@style/Widget.NexaCity.Chip"/>
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipCinema" android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" android:text="Кино"
+                        android:layout_height="wrap_content" android:text="@string/ui_text_42"
                         style="@style/Widget.NexaCity.Chip"/>
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipSport" android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" android:text="Спорт"
+                        android:layout_height="wrap_content" android:text="@string/ui_text_43"
                         style="@style/Widget.NexaCity.Chip"/>
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipExhibition" android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" android:text="Выставки"
+                        android:layout_height="wrap_content" android:text="@string/ui_text_44"
                         style="@style/Widget.NexaCity.Chip"/>
                 </com.google.android.material.chip.ChipGroup>
             </HorizontalScrollView>

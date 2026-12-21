@@ -22,7 +22,7 @@ public class MarketViewModel extends AndroidViewModel {
             .enqueue(new Callback<ApiResponse<List<ProductModel>>>() {
                 @Override public void onResponse(Call<ApiResponse<List<ProductModel>>> c, Response<ApiResponse<List<ProductModel>>> r) {
                     if (r.isSuccessful() && r.body() != null) products.postValue(Resource.success(r.body().data));
-                    else products.postValue(Resource.error("Error"));
+                    else products.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_generic)));
                 }
                 @Override public void onFailure(Call<ApiResponse<List<ProductModel>>> c, Throwable t) { products.postValue(Resource.error(t.getMessage())); }
             });
@@ -32,7 +32,7 @@ public class MarketViewModel extends AndroidViewModel {
         RetrofitClient.api().getProduct(productId).enqueue(new Callback<ApiResponse<ProductModel>>() {
             @Override public void onResponse(Call<ApiResponse<ProductModel>> c, Response<ApiResponse<ProductModel>> r) {
                 if (r.isSuccessful() && r.body() != null) detail.postValue(Resource.success(r.body().data));
-                else detail.postValue(Resource.error("Error"));
+                else detail.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_generic)));
             }
             @Override public void onFailure(Call<ApiResponse<ProductModel>> c, Throwable t) { detail.postValue(Resource.error(t.getMessage())); }
         });

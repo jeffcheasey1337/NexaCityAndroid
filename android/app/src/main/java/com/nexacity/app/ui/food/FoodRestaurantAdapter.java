@@ -21,8 +21,8 @@ public class FoodRestaurantAdapter extends RecyclerView.Adapter<FoodRestaurantAd
         h.tvName.setText(m.name);
         h.tvCuisine.setText(m.cuisineType);
         h.tvRating.setText("★ " + m.rating);
-        h.tvTime.setText(m.deliveryTimeMin + "-" + m.deliveryTimeMax + " min");
-        h.tvMinOrder.setText("Min: " + (int)m.minOrder + " ₽");
+        h.tvTime.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.minutes_short, m.deliveryTimeMin + "-" + m.deliveryTimeMax));
+        h.tvMinOrder.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.min_order, (int)m.minOrder));
         if (m.imageUrl != null) Glide.with(h.ivCover).load(m.imageUrl).centerCrop().into(h.ivCover);
         h.itemView.setOnClickListener(v -> listener.onClick(m));
     }

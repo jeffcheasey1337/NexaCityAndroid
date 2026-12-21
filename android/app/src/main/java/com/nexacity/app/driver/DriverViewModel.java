@@ -56,7 +56,7 @@ public class DriverViewModel extends AndroidViewModel {
         RetrofitClient.api().getCourierOrders("DELIVERING,CONFIRMED").enqueue(new Callback<ApiResponse<List<OrderModel>>>() {
             @Override public void onResponse(Call<ApiResponse<List<OrderModel>>> c, Response<ApiResponse<List<OrderModel>>> r) {
                 if (r.isSuccessful() && r.body() != null) activeOrders.postValue(Resource.success(r.body().data));
-                else activeOrders.postValue(Resource.error("Error"));
+                else activeOrders.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_generic)));
             }
             @Override public void onFailure(Call<ApiResponse<List<OrderModel>>> c, Throwable t) { activeOrders.postValue(Resource.error(t.getMessage())); }
         });

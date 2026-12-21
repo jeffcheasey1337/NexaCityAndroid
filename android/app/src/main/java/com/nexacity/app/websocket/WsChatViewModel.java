@@ -22,7 +22,7 @@ public class WsChatViewModel extends AndroidViewModel {
         RetrofitClient.api().getMessages(chatId).enqueue(new Callback<ApiResponse<List<MessageModel>>>() {
             @Override public void onResponse(Call<ApiResponse<List<MessageModel>>> c, Response<ApiResponse<List<MessageModel>>> r) {
                 if (r.isSuccessful() && r.body() != null) messages.postValue(Resource.success(r.body().data));
-                else messages.postValue(Resource.error("Ошибка"));
+                else messages.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_generic)));
             }
             @Override public void onFailure(Call<ApiResponse<List<MessageModel>>> c, Throwable t) {
                 messages.postValue(Resource.error(t.getMessage()));

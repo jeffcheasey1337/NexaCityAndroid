@@ -62,7 +62,7 @@ public class RentalDetailSheet extends BottomSheetDialogFragment {
         if (tvTitle != null) tvTitle.setText(args.getString(ARG_TITLE));
         if (tvType != null) tvType.setText(args.getString(ARG_TYPE));
         if (tvDesc != null) tvDesc.setText(args.getString(ARG_DESC));
-        if (tvPrice != null) tvPrice.setText(String.format("%.0f ₽/night", pricePerNight));
+        if (tvPrice != null) tvPrice.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.rental_price_night, String.format("%.0f", pricePerNight)));
         if (tvRooms != null) tvRooms.setText(args.getInt(ARG_ROOMS) + " rooms");
         if (ivPhoto != null && args.getString(ARG_IMG) != null)
             Glide.with(this).load(args.getString(ARG_IMG)).centerCrop().into(ivPhoto);
@@ -86,7 +86,7 @@ public class RentalDetailSheet extends BottomSheetDialogFragment {
         if (tvCheckout != null) tvCheckout.setOnClickListener(b -> showDatePicker(false, tvCheckout, tvTotal));
         if (btnBook != null) btnBook.setOnClickListener(b -> {
             if (checkinDate.isEmpty() || checkoutDate.isEmpty()) {
-                Toast.makeText(requireContext(), "Select check-in and check-out dates", Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.msg_select_dates), Toast.LENGTH_SHORT).show();
                 return;
             }
             bookRental(args.getLong(ARG_ID), args.getString(ARG_TITLE));
@@ -104,7 +104,7 @@ public class RentalDetailSheet extends BottomSheetDialogFragment {
     }
     private void updateTotal(TextView tvTotal) {
         if (!checkinDate.isEmpty() && !checkoutDate.isEmpty() && tvTotal != null) {
-            tvTotal.setText(String.format("%.0f ₽ (3 nights)", pricePerNight * 3));
+            tvTotal.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.rental_total_nights, String.format("%.0f", pricePerNight * 3)));
         }
     }
     private void bookRental(long id, String title) {
@@ -126,10 +126,8 @@ public class RentalDetailSheet extends BottomSheetDialogFragment {
     }
     private void showBookingConfirmation(String title) {
         new android.app.AlertDialog.Builder(requireContext())
-            .setTitle("✅ Booking Confirmed!")
-            .setMessage(String.format(
-                "Property: %s\n\nCheck-in: %s\nCheck-out: %s\n\n💳 Payment will be processed upon check-in\n📧 Confirmation sent to your email\n\n📞 Host will contact you within 1 hour",
-                title, checkinDate, checkoutDate))
+            .setTitle(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.rental_booking_title))
+            .setMessage(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.rental_booking_message, title, checkinDate, checkoutDate))
             .setPositiveButton("OK", (d, w) -> dismiss())
             .show();
     }

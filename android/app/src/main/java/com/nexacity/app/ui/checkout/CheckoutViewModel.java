@@ -32,7 +32,7 @@ public class CheckoutViewModel extends AndroidViewModel {
             @Override public void onResponse(Call<ApiResponse<PromoResult>> c, Response<ApiResponse<PromoResult>> r) {
                 if (r.isSuccessful() && r.body() != null && r.body().success)
                     promoResult.postValue(Resource.success(r.body().data));
-                else promoResult.postValue(Resource.error("Промокод недействителен"));
+                else promoResult.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_promo_invalid)));
             }
             @Override public void onFailure(Call<ApiResponse<PromoResult>> c, Throwable t) {
                 promoResult.postValue(Resource.error(t.getMessage()));
@@ -44,7 +44,7 @@ public class CheckoutViewModel extends AndroidViewModel {
         new Thread(() -> {
             List<CartEntity> cartItems = db.cartDao().getCartSync(uid);
             if (cartItems == null || cartItems.isEmpty()) {
-                orderResult.postValue(Resource.error("Корзина пуста")); return;
+                orderResult.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.msg_cart_empty))); return;
             }
             List<OrderItemRequest> items = new ArrayList<>();
             for (CartEntity item : cartItems) {
@@ -62,7 +62,7 @@ public class CheckoutViewModel extends AndroidViewModel {
                     if (r.isSuccessful() && r.body() != null && r.body().success) {
                         new Thread(() -> db.cartDao().clearCart(uid)).start();
                         orderResult.postValue(Resource.success(r.body().data));
-                    } else orderResult.postValue(Resource.error("Ошибка оформления"));
+                    } else orderResult.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_order)));
                 }
                 @Override public void onFailure(Call<ApiResponse<OrderModel>> c, Throwable t) {
                     orderResult.postValue(Resource.error(t.getMessage()));

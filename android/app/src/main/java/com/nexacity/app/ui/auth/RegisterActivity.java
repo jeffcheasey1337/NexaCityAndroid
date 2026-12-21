@@ -37,10 +37,10 @@ public class RegisterActivity extends AppCompatActivity {
         String pass  = etPassword.getText().toString();
         String conf  = etConfirm.getText().toString();
         if (name.isEmpty() || email.isEmpty() || pass.isEmpty()) {
-            Toast.makeText(this, "Fill all fields", Toast.LENGTH_SHORT).show(); return;
+            Toast.makeText(this, com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.reg_fill_all), Toast.LENGTH_SHORT).show(); return;
         }
         if (!pass.equals(conf)) {
-            Toast.makeText(this, "Passwords do not match", Toast.LENGTH_SHORT).show(); return;
+            Toast.makeText(this, com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.reg_pw_mismatch), Toast.LENGTH_SHORT).show(); return;
         }
         progressBar.setVisibility(View.VISIBLE);
         RegisterRequest req = new RegisterRequest();
@@ -54,12 +54,12 @@ public class RegisterActivity extends AppCompatActivity {
                     startActivity(new Intent(RegisterActivity.this, com.nexacity.app.MainActivity.class)
                         .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK));
                 } else {
-                    Toast.makeText(RegisterActivity.this, "Registration failed", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(RegisterActivity.this, com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.reg_failed), Toast.LENGTH_SHORT).show();
                 }
             }
             @Override public void onFailure(Call<ApiResponse<AuthResult>> c, Throwable t) {
                 progressBar.setVisibility(View.GONE);
-                Toast.makeText(RegisterActivity.this, "No connection", Toast.LENGTH_SHORT).show();
+                Toast.makeText(RegisterActivity.this, com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_no_connection), Toast.LENGTH_SHORT).show();
             }
         });
     }

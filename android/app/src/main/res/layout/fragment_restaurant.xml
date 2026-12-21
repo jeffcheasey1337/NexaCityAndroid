@@ -111,7 +111,7 @@
         android:layout_gravity="bottom|center_horizontal"
         android:layout_marginHorizontal="20dp"
         android:layout_marginBottom="24dp"
-        android:text="Оформить заказ • 0 ₽"
+        android:text="@string/ui_0_2"
         android:visibility="gone"
         android:backgroundTint="@color/nexaBlue"/>
 

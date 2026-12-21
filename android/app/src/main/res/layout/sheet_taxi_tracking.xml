@@ -8,7 +8,7 @@
     <!-- Status -->
     <TextView android:id="@+id/tvTrackingStatus"
         android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="Driver is coming" android:textColor="#4CAF50"
+        android:text="@string/ui_driver_is_coming" android:textColor="#4CAF50"
         android:textSize="16sp" android:textStyle="bold"
         android:padding="16dp" android:gravity="center"/>
     <!-- Map -->
@@ -19,7 +19,7 @@
         android:orientation="horizontal" android:padding="16dp" android:gravity="center_vertical"
         android:background="?attr/colorSurface">
         <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_weight="1" android:text="Estimated arrival"
+            android:layout_weight="1" android:text="@string/ui_estimated_arrival"
             android:textColor="?android:textColorSecondary" android:textSize="13sp"/>
         <TextView android:id="@+id/tvTrackingTimer"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -68,7 +68,7 @@
                 android:text="Aleksey" android:textColor="?android:textColorPrimary"
                 android:textSize="16sp" android:textStyle="bold"/>
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="⭐ 4.9 • 1,243 trips"
+                android:text="@string/ui_4_9_1_243_trips"
                 android:textColor="?android:textColorSecondary" android:textSize="13sp"/>
         </LinearLayout>
         <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -86,6 +86,6 @@
     <TextView android:id="@+id/btnTrackingCancel"
         android:layout_width="match_parent" android:layout_height="52dp"
         android:layout_marginHorizontal="16dp" android:background="?attr/colorSurface"
-        android:text="Cancel Ride" android:textColor="#FF3B30"
+        android:text="@string/ui_cancel_ride" android:textColor="#FF3B30"
         android:textSize="15sp" android:textStyle="bold" android:gravity="center"/>
 </LinearLayout>

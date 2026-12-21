@@ -39,7 +39,7 @@
                 android:src="@drawable/ic_home" app:tint="@color/accentBlue"/>
             <TextView android:id="@+id/lblHome"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="3dp" android:text="Home"
+                android:layout_marginTop="3dp" android:text="@string/ui_home"
                 android:textColor="@color/accentBlue" android:textSize="9sp"/>
         </LinearLayout>
 
@@ -51,7 +51,7 @@
                 android:src="@drawable/ic_market" app:tint="@color/textMuted"/>
             <TextView android:id="@+id/lblMarket"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="3dp" android:text="Market"
+                android:layout_marginTop="3dp" android:text="@string/qa_market"
                 android:textColor="@color/textMuted" android:textSize="9sp"/>
         </LinearLayout>
 
@@ -63,7 +63,7 @@
                 android:src="@drawable/ic_food" app:tint="@color/textMuted"/>
             <TextView android:id="@+id/lblFood"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="3dp" android:text="Food"
+                android:layout_marginTop="3dp" android:text="@string/qa_food"
                 android:textColor="@color/textMuted" android:textSize="9sp"/>
         </LinearLayout>
 
@@ -75,7 +75,7 @@
                 android:src="@drawable/ic_taxi" app:tint="@color/textMuted"/>
             <TextView android:id="@+id/lblTaxi"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="3dp" android:text="Taxi"
+                android:layout_marginTop="3dp" android:text="@string/taxi_title"
                 android:textColor="@color/textMuted" android:textSize="9sp"/>
         </LinearLayout>
 
@@ -87,7 +87,7 @@
                 android:src="@drawable/ic_rental" app:tint="@color/textMuted"/>
             <TextView android:id="@+id/lblRental"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="3dp" android:text="Rental"
+                android:layout_marginTop="3dp" android:text="@string/rental"
                 android:textColor="@color/textMuted" android:textSize="9sp"/>
         </LinearLayout>
 
@@ -99,7 +99,7 @@
                 android:src="@drawable/ic_cart" app:tint="@color/textMuted"/>
             <TextView android:id="@+id/lblCart"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="3dp" android:text="Cart"
+                android:layout_marginTop="3dp" android:text="@string/cart"
                 android:textColor="@color/textMuted" android:textSize="9sp"/>
         </LinearLayout>
 
@@ -111,7 +111,7 @@
                 android:src="@drawable/ic_profile" app:tint="@color/textMuted"/>
             <TextView android:id="@+id/lblProfile"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="3dp" android:text="Profile"
+                android:layout_marginTop="3dp" android:text="@string/profile"
                 android:textColor="@color/textMuted" android:textSize="9sp"/>
         </LinearLayout>
 

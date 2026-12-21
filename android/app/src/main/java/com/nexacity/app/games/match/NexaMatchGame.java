@@ -114,7 +114,7 @@ public class NexaMatchGame extends View {
         canvas.drawRect(0, 0, getWidth(), getHeight(), bgPaint);
         if (!running && score == 0) {
             textPaint.setColor(Color.WHITE); textPaint.setTextSize(28f);
-            canvas.drawText("Нажми для старта!", getWidth()/2f, getHeight()/2f, textPaint);
+            canvas.drawText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.tap_to_start), getWidth()/2f, getHeight()/2f, textPaint);
             return;
         }
         drawGrid(canvas);

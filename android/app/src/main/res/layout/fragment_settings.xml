@@ -28,14 +28,14 @@
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textColor="?android:textColorSecondary" android:textSize="14sp"/>
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="Tap avatar to change photo" android:textColor="#2979FF"
+                    android:text="@string/ui_tap_avatar_to_change_photo" android:textColor="#2979FF"
                     android:textSize="12sp" android:layout_marginTop="4dp"/>
             </LinearLayout>
         </LinearLayout>
 
         <!-- PROFILE (Lab 3) -->
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="PROFILE" android:textColor="#888888" android:textSize="12sp"
+            android:text="@string/ui_profile" android:textColor="#888888" android:textSize="12sp"
             android:letterSpacing="0.1" android:layout_marginHorizontal="20dp"
             android:layout_marginBottom="8dp"/>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -47,7 +47,7 @@
                 android:orientation="horizontal" android:gravity="center_vertical"
                 android:clickable="true" android:focusable="true">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="&#9999;&#65039; Edit Display Name"
+                    android:layout_weight="1" android:text="@string/ui_edit_display_name_2"
                     android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
                 <TextView android:id="@+id/tvCurrentName"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -61,7 +61,7 @@
                 android:orientation="horizontal" android:gravity="center_vertical"
                 android:clickable="true" android:focusable="true">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="&#128231; Change Email"
+                    android:layout_weight="1" android:text="@string/ui_change_email"
                     android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:text=" &#8250;" android:textColor="?android:textColorSecondary" android:textSize="18sp"/>
@@ -70,7 +70,7 @@
 
         <!-- APPEARANCE -->
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="APPEARANCE" android:textColor="?android:textColorSecondary" android:textSize="12sp"
+            android:text="@string/ui_appearance" android:textColor="?android:textColorSecondary" android:textSize="12sp"
             android:letterSpacing="0.1" android:layout_marginHorizontal="20dp"
             android:layout_marginBottom="8dp"/>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -78,6 +78,20 @@
             android:layout_marginHorizontal="16dp" android:layout_marginBottom="24dp"
             android:paddingHorizontal="16dp">
             <LinearLayout android:id="@+id/llThemes"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical"/>
+        </LinearLayout>
+
+        <!-- LANGUAGE -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/language_section" android:textColor="?android:textColorSecondary" android:textSize="12sp"
+            android:letterSpacing="0.1" android:layout_marginHorizontal="20dp"
+            android:layout_marginBottom="8dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="?attr/colorSurface"
+            android:layout_marginHorizontal="16dp" android:layout_marginBottom="24dp"
+            android:paddingHorizontal="16dp">
+            <LinearLayout android:id="@+id/llLanguage"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="vertical"/>
         </LinearLayout>
@@ -94,7 +108,7 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
                 android:orientation="horizontal" android:gravity="center_vertical">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="&#128246; Order updates"
+                    android:layout_weight="1" android:text="@string/ui_order_updates"
                     android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
                 <Switch android:id="@+id/swNotifOrders" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
             </LinearLayout>
@@ -102,7 +116,7 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
                 android:orientation="horizontal" android:gravity="center_vertical">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="&#128662; Taxi updates"
+                    android:layout_weight="1" android:text="@string/ui_taxi_updates"
                     android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
                 <Switch android:id="@+id/swNotifTaxi" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
             </LinearLayout>
@@ -110,7 +124,7 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
                 android:orientation="horizontal" android:gravity="center_vertical">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="&#127873; Promo offers"
+                    android:layout_weight="1" android:text="@string/ui_promo_offers"
                     android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
                 <Switch android:id="@+id/swNotifPromo" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
             </LinearLayout>
@@ -118,7 +132,7 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
                 android:orientation="horizontal" android:gravity="center_vertical">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="&#128101; Social activity"
+                    android:layout_weight="1" android:text="@string/ui_social_activity"
                     android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
                 <Switch android:id="@+id/swNotifSocial" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
             </LinearLayout>
@@ -134,7 +148,7 @@
                 android:orientation="horizontal" android:gravity="center_vertical"
                 android:clickable="true" android:focusable="true">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="&#128276; Send test notification"
+                    android:layout_weight="1" android:text="@string/ui_send_test_notification"
                     android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:text=" &#8250;" android:textColor="?android:textColorSecondary" android:textSize="18sp"/>
@@ -143,7 +157,7 @@
 
         <!-- PRIVACY -->
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="PRIVACY" android:textColor="?android:textColorSecondary" android:textSize="12sp"
+            android:text="@string/ui_privacy" android:textColor="?android:textColorSecondary" android:textSize="12sp"
             android:letterSpacing="0.1" android:layout_marginHorizontal="20dp"
             android:layout_marginBottom="8dp"/>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -153,7 +167,7 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
                 android:orientation="horizontal" android:gravity="center_vertical">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="&#128202; Analytics"
+                    android:layout_weight="1" android:text="@string/ui_analytics"
                     android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
                 <Switch android:id="@+id/swAnalytics" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
             </LinearLayout>
@@ -161,7 +175,7 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
                 android:orientation="horizontal" android:gravity="center_vertical">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="&#128205; Location services"
+                    android:layout_weight="1" android:text="@string/ui_location_services"
                     android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
                 <Switch android:id="@+id/swLocation" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
             </LinearLayout>
@@ -169,7 +183,7 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
                 android:orientation="horizontal" android:gravity="center_vertical">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="&#127769; Dark mode"
+                    android:layout_weight="1" android:text="@string/ui_dark_mode"
                     android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
                 <Switch android:id="@+id/swDarkMode" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
             </LinearLayout>
@@ -177,7 +191,7 @@
 
         <!-- ACTIVITY & INTENTS (Lab 5) -->
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="ACTIVITY &amp; INTENTS (LAB 5)" android:textColor="#888888"
+            android:text="@string/ui_activity_intents_lab_5" android:textColor="#888888"
             android:textSize="12sp" android:letterSpacing="0.1"
             android:layout_marginHorizontal="20dp" android:layout_marginBottom="8dp"/>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -189,7 +203,7 @@
                 android:orientation="horizontal" android:gravity="center_vertical"
                 android:clickable="true" android:focusable="true">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="&#128260; Lifecycle Logger"
+                    android:layout_weight="1" android:text="@string/ui_lifecycle_logger"
                     android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:text=" &#8250;" android:textColor="?android:textColorSecondary" android:textSize="18sp"/>
@@ -200,7 +214,7 @@
                 android:orientation="horizontal" android:gravity="center_vertical"
                 android:clickable="true" android:focusable="true">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="&#128422; Touch &amp; Gestures"
+                    android:layout_weight="1" android:text="@string/ui_touch_gestures_2"
                     android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:text=" &#8250;" android:textColor="?android:textColorSecondary" android:textSize="18sp"/>
@@ -211,7 +225,7 @@
                 android:orientation="horizontal" android:gravity="center_vertical"
                 android:clickable="true" android:focusable="true">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="&#128268; Device Sensors"
+                    android:layout_weight="1" android:text="@string/ui_device_sensors_2"
                     android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:text=" &#8250;" android:textColor="?android:textColorSecondary" android:textSize="18sp"/>
@@ -222,7 +236,7 @@
                 android:orientation="horizontal" android:gravity="center_vertical"
                 android:clickable="true" android:focusable="true">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="&#128222; Call support"
+                    android:layout_weight="1" android:text="@string/ui_call_support"
                     android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:text=" &#8250;" android:textColor="?android:textColorSecondary" android:textSize="18sp"/>
@@ -233,7 +247,7 @@
                 android:orientation="horizontal" android:gravity="center_vertical"
                 android:clickable="true" android:focusable="true">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="&#128100; Open Contacts"
+                    android:layout_weight="1" android:text="@string/ui_open_contacts"
                     android:textColor="?android:textColorPrimary" android:textSize="15sp"/>
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:text=" &#8250;" android:textColor="?android:textColorSecondary" android:textSize="18sp"/>
@@ -242,7 +256,7 @@
 
         <!-- TEXT EDITOR (Lab 1) -->
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="TEXT EDITOR" android:textColor="#888888" android:textSize="12sp"
+            android:text="@string/ui_text_editor" android:textColor="#888888" android:textSize="12sp"
             android:letterSpacing="0.1" android:layout_marginHorizontal="20dp"
             android:layout_marginBottom="8dp"/>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -261,7 +275,7 @@
                     android:textOn="I" android:textOff="I" android:textStyle="italic"
                     android:layout_marginEnd="16dp"/>
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="Size:" android:textColor="?android:textColorPrimary"
+                    android:text="@string/ui_size" android:textColor="?android:textColorPrimary"
                     android:layout_marginEnd="8dp"/>
                 <TextView android:id="@+id/tvTextSize"
                     android:layout_width="40dp" android:layout_height="wrap_content"
@@ -293,7 +307,7 @@
             </RadioGroup>
             <EditText android:id="@+id/etSampleText"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:text="Sample text for editing"
+                android:text="@string/ui_sample_text_for_editing"
                 android:textColor="?android:textColorPrimary" android:textSize="16sp"
                 android:background="?attr/colorSurface" android:padding="12dp"/>
         </LinearLayout>

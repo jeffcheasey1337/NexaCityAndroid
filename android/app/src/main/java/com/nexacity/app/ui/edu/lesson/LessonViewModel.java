@@ -43,10 +43,10 @@ public class LessonViewModel extends AndroidViewModel {
                         if (course.syllabus != null && lessonNumber < course.syllabus.size()) {
                             lesson.setValue(Resource.success(course.syllabus.get(lessonNumber)));
                         } else {
-                            lesson.setValue(Resource.error("Урок не найден"));
+                            lesson.setValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_lesson_not_found)));
                         }
                     } else {
-                        lesson.setValue(Resource.error("Ошибка загрузки"));
+                        lesson.setValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_loading)));
                     }
                 }
                 @Override public void onFailure(Call<ApiResponse<CourseModel>> c, Throwable t) {

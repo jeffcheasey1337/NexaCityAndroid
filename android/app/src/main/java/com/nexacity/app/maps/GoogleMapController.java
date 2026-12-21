@@ -16,8 +16,8 @@ public class GoogleMapController implements MapController, OnMapReadyCallback {
     }
     @Override public void showRoute(LatLng from, LatLng to, RouteCallback callback) {
         if (gMap == null) { callback.onError("Map not ready"); return; }
-        addMarker(from, "От");
-        addMarker(to, "До");
+        addMarker(from, com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.marker_from));
+        addMarker(to, com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.marker_to));
         double dist = distanceBetween(from, to);
         int dur = (int)(dist / 40 * 60);
         callback.onRoute(List.of(from, to), dist, dur);

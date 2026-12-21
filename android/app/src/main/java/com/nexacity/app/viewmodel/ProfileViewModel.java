@@ -17,7 +17,7 @@ public class ProfileViewModel extends AndroidViewModel {
         RetrofitClient.api().getMe().enqueue(new Callback<ApiResponse<UserModel>>() {
             @Override public void onResponse(Call<ApiResponse<UserModel>> c, Response<ApiResponse<UserModel>> r) {
                 if (r.isSuccessful() && r.body() != null) profile.postValue(Resource.success(r.body().data));
-                else profile.postValue(Resource.error("Error"));
+                else profile.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_generic)));
             }
             @Override public void onFailure(Call<ApiResponse<UserModel>> c, Throwable t) { profile.postValue(Resource.error(t.getMessage())); }
         });

@@ -52,14 +52,14 @@ public class OrderDetailSheet extends BottomSheetDialogFragment {
         LinearLayout llTimer = v.findViewById(R.id.llDetailTimer);
         TextView btnClose = v.findViewById(R.id.btnDetailClose);
         RecyclerView rvItems = v.findViewById(R.id.rvDetailItems);
-        if (tvOrderId != null) tvOrderId.setText(args.getString(ARG_TITLE, "Заказ №" + orderId));
+        if (tvOrderId != null) tvOrderId.setText(args.getString(ARG_TITLE, com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.order_no, orderId)));
         if (tvStatus != null) {
-            tvStatus.setText(status);
+            tvStatus.setText(com.nexacity.app.utils.Labels.status(status));
             int color = isActive ? 0xFF2979FF : ("DELIVERED".equals(status) ? 0xFF4CAF50 : 0xFFFF3B30);
             tvStatus.setTextColor(color);
         }
         if (tvTotal != null) tvTotal.setText(String.format("%.0f \u20bd", args.getDouble(ARG_TOTAL)));
-        if (tvMethod != null) tvMethod.setText(args.getString(ARG_METHOD));
+        if (tvMethod != null) tvMethod.setText(com.nexacity.app.utils.Labels.pay(args.getString(ARG_METHOD)));
         if (tvAddr != null) tvAddr.setText(args.getString(ARG_ADDR));
         if (llTimer != null) llTimer.setVisibility(isActive ? View.VISIBLE : View.GONE);
         if (isActive && tvTimer != null) {
@@ -75,8 +75,8 @@ public class OrderDetailSheet extends BottomSheetDialogFragment {
             long elapsed = System.currentTimeMillis() - startTime;
             long remaining = Math.max(0, 35 * 60 * 1000 - elapsed);
             if (remaining == 0) {
-                tvTimer.setText("Delivered!");
-                if (tvStatus != null) { tvStatus.setText("DELIVERED"); tvStatus.setTextColor(0xFF4CAF50); }
+                tvTimer.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.delivered_excl));
+                if (tvStatus != null) { tvStatus.setText(com.nexacity.app.utils.Labels.status("DELIVERED")); tvStatus.setTextColor(0xFF4CAF50); }
             } else {
                 timer = new CountDownTimer(remaining, 1000) {
                     @Override public void onTick(long ms) {
@@ -84,8 +84,8 @@ public class OrderDetailSheet extends BottomSheetDialogFragment {
                             tvTimer.setText(String.format("%02d:%02d", ms/60000, (ms%60000)/1000));
                     }
                     @Override public void onFinish() {
-                        if (tvTimer != null && isAdded()) tvTimer.setText("Delivered!");
-                        if (tvStatus != null && isAdded()) { tvStatus.setText("DELIVERED"); tvStatus.setTextColor(0xFF4CAF50); }
+                        if (tvTimer != null && isAdded()) tvTimer.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.delivered_excl));
+                        if (tvStatus != null && isAdded()) { tvStatus.setText(com.nexacity.app.utils.Labels.status("DELIVERED")); tvStatus.setTextColor(0xFF4CAF50); }
                     }
                 }.start();
             }

@@ -22,7 +22,7 @@
             </FrameLayout>
             <TextView android:id="@+id/tvProfileName"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="User" android:textColor="?android:textColorPrimary"
+                android:text="@string/ui_user" android:textColor="?android:textColorPrimary"
                 android:textSize="24sp" android:textStyle="bold" android:letterSpacing="-0.01"/>
             <TextView android:id="@+id/tvProfileEmail"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -83,7 +83,7 @@
                 android:layout_weight="1" android:textColor="#10B981"
                 android:textSize="14sp" android:textStyle="bold"/>
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Track &#8594;" android:textColor="?colorPrimary"
+                android:text="@string/ui_track" android:textColor="?colorPrimary"
                 android:textSize="13sp"/>
         </LinearLayout>
         <!-- Action buttons -->

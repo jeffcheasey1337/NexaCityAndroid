@@ -10,6 +10,6 @@
         <TextView android:id="@+id/tvGameDifficulty" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
         <TextView android:id="@+id/tvGameReward" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
         <Button android:id="@+id/btnPlayGame" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:text="Играть"/>
+            android:layout_height="wrap_content" android:text="@string/ui_text_100"/>
     </LinearLayout>
 </androidx.cardview.widget.CardView>

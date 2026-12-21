@@ -35,7 +35,7 @@
             android:layout_marginBottom="10dp"
             style="@style/Widget.NexaCity.TextField"
             app:startIconDrawable="@drawable/ic_search"
-            android:hint="Поиск по карте...">
+            android:hint="@string/ui_text_50">
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etSearch"
                 android:layout_width="match_parent"
@@ -59,7 +59,7 @@
                     android:id="@+id/chipAll"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Все"
+                    android:text="@string/ui_text_39"
                     android:checked="true"
                     style="@style/Widget.NexaCity.Chip"/>
 
@@ -67,21 +67,21 @@
                     android:id="@+id/chipFood"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Еда"
+                    android:text="@string/qa_food"
                     style="@style/Widget.NexaCity.Chip"/>
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipRental"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Аренда"
+                    android:text="@string/rental_title"
                     style="@style/Widget.NexaCity.Chip"/>
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipEvents"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="События"
+                    android:text="@string/ui_text_51"
                     style="@style/Widget.NexaCity.Chip"/>
             </com.google.android.material.chip.ChipGroup>
         </HorizontalScrollView>
@@ -165,7 +165,7 @@
                 android:id="@+id/btnMapItemOpen"
                 android:layout_width="wrap_content"
                 android:layout_height="40dp"
-                android:text="Открыть"
+                android:text="@string/ui_text_52"
                 android:layout_marginStart="10dp"
                 style="@style/Widget.NexaCity.Button.Outlined"/>
         </LinearLayout>

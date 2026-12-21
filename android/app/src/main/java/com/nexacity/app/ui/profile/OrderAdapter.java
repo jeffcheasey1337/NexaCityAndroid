@@ -21,7 +21,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.VH> {
         if (h.tvOrderId != null) h.tvOrderId.setText(m.getTitle());
         if (h.tvOrderStatus != null) {
             String status = m.status != null ? m.status : "PENDING";
-            h.tvOrderStatus.setText(getEmoji(status) + " " + status);
+            h.tvOrderStatus.setText(getEmoji(status) + " " + com.nexacity.app.utils.Labels.status(status));
             int color = 0xFF2979FF;
             if ("DELIVERED".equals(status)) color = 0xFF4CAF50;
             else if ("CANCELLED".equals(status)) color = 0xFFFF3B30;

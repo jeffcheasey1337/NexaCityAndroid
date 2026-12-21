@@ -14,6 +14,7 @@ public class NexaCityApp extends Application {
     @Override public void onCreate() {
         super.onCreate();
         instance = this;
+        com.nexacity.app.utils.LocaleManager.apply(this);
         // Инициализация RetrofitClient с контекстом
         RetrofitClient.init(this);
         // Инициализация SessionManager

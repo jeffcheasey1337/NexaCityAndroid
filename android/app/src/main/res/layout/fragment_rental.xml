@@ -9,7 +9,7 @@
             android:textColor="?android:textColorPrimary" android:textSize="22sp" android:textStyle="bold"/>
         <TextView android:id="@+id/tvRentalFilter"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Filter" android:textColor="#2979FF" android:textSize="14sp"/>
+            android:text="@string/ui_filter" android:textColor="#2979FF" android:textSize="14sp"/>
     </LinearLayout>
     <!-- Filter chips -->
     <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"

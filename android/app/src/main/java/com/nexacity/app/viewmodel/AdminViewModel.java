@@ -22,7 +22,7 @@ public class AdminViewModel extends AndroidViewModel {
         RetrofitClient.api().getAdminStats().enqueue(new Callback<ApiResponse<AdminStats>>() {
             @Override public void onResponse(Call<ApiResponse<AdminStats>> c, Response<ApiResponse<AdminStats>> r) {
                 if (r.isSuccessful() && r.body() != null) stats.postValue(Resource.success(r.body().data));
-                else stats.postValue(Resource.error("Ошибка"));
+                else stats.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_generic)));
             }
             @Override public void onFailure(Call<ApiResponse<AdminStats>> c, Throwable t) {
                 stats.postValue(Resource.error(t.getMessage()));
@@ -36,7 +36,7 @@ public class AdminViewModel extends AndroidViewModel {
             @Override public void onResponse(Call<ApiResponse<PagedResult<OrderModel>>> c, Response<ApiResponse<PagedResult<OrderModel>>> r) {
                 if (r.isSuccessful() && r.body() != null && r.body().data != null)
                     orders.postValue(Resource.success(r.body().data.items));
-                else orders.postValue(Resource.error("Ошибка"));
+                else orders.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_generic)));
             }
             @Override public void onFailure(Call<ApiResponse<PagedResult<OrderModel>>> c, Throwable t) {
                 orders.postValue(Resource.error(t.getMessage()));
@@ -49,7 +49,7 @@ public class AdminViewModel extends AndroidViewModel {
             @Override public void onResponse(Call<ApiResponse<PagedResult<UserModel>>> c, Response<ApiResponse<PagedResult<UserModel>>> r) {
                 if (r.isSuccessful() && r.body() != null && r.body().data != null)
                     users.postValue(Resource.success(r.body().data.items));
-                else users.postValue(Resource.error("Ошибка"));
+                else users.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_generic)));
             }
             @Override public void onFailure(Call<ApiResponse<PagedResult<UserModel>>> c, Throwable t) {
                 users.postValue(Resource.error(t.getMessage()));

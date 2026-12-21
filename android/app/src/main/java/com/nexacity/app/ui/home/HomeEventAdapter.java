@@ -28,7 +28,7 @@ public class HomeEventAdapter extends RecyclerView.Adapter<HomeEventAdapter.VH> 
     @Override public void onBindViewHolder(@NonNull VH h, int pos) {
         EventModel e = items.get(pos);
         h.tvTitle.setText(e.title); h.tvVenue.setText(e.venue);
-        h.tvPrice.setText(String.format("от %.0f ₽", e.minPrice));
+        h.tvPrice.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.price_from, (int)e.minPrice));
         Glide.with(h.ivPhoto).load(e.imageUrl).centerCrop().into(h.ivPhoto);
         h.itemView.setOnClickListener(v -> onClick.onClick(e));
     }

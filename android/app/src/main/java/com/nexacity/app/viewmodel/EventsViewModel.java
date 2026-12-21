@@ -17,7 +17,7 @@ public class EventsViewModel extends AndroidViewModel {
         RetrofitClient.api().getEvents(type, null, null).enqueue(new Callback<ApiResponse<List<EventModel>>>() {
             @Override public void onResponse(Call<ApiResponse<List<EventModel>>> c, Response<ApiResponse<List<EventModel>>> r) {
                 if (r.isSuccessful() && r.body() != null) events.postValue(Resource.success(r.body().data));
-                else events.postValue(Resource.error("Ошибка"));
+                else events.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_generic)));
             }
             @Override public void onFailure(Call<ApiResponse<List<EventModel>>> c, Throwable t) {
                 events.postValue(Resource.error(t.getMessage()));
@@ -30,7 +30,7 @@ public class EventsViewModel extends AndroidViewModel {
         RetrofitClient.api().getEvent(id).enqueue(new Callback<ApiResponse<EventModel>>() {
             @Override public void onResponse(Call<ApiResponse<EventModel>> c, Response<ApiResponse<EventModel>> r) {
                 if (r.isSuccessful() && r.body() != null) detail.postValue(Resource.success(r.body().data));
-                else detail.postValue(Resource.error("Ошибка"));
+                else detail.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_generic)));
             }
             @Override public void onFailure(Call<ApiResponse<EventModel>> c, Throwable t) {
                 detail.postValue(Resource.error(t.getMessage()));
@@ -42,7 +42,7 @@ public class EventsViewModel extends AndroidViewModel {
         RetrofitClient.api().buyTicket(eventId, req).enqueue(new Callback<ApiResponse<TicketModel>>() {
             @Override public void onResponse(Call<ApiResponse<TicketModel>> c, Response<ApiResponse<TicketModel>> r) {
                 if (r.isSuccessful() && r.body() != null) ticket.postValue(Resource.success(r.body().data));
-                else ticket.postValue(Resource.error("Ошибка"));
+                else ticket.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_generic)));
             }
             @Override public void onFailure(Call<ApiResponse<TicketModel>> c, Throwable t) {
                 ticket.postValue(Resource.error(t.getMessage()));

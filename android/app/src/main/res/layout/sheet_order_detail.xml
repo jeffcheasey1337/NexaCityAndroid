@@ -23,7 +23,7 @@
             android:background="@drawable/bg_glass_card" android:layout_marginHorizontal="20dp"
             android:padding="16dp" android:layout_marginVertical="12dp">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Estimated delivery" android:textColor="?android:textColorSecondary" android:textSize="12sp"/>
+                android:text="@string/ui_estimated_delivery" android:textColor="?android:textColorSecondary" android:textSize="12sp"/>
             <TextView android:id="@+id/tvDetailTimer"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:text="30:00" android:textColor="?colorPrimary"
@@ -31,7 +31,7 @@
         </LinearLayout>
         <!-- Items list -->
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Order Items" android:textColor="?android:textColorPrimary" android:textSize="16sp"
+            android:text="@string/ui_order_items" android:textColor="?android:textColorPrimary" android:textSize="16sp"
             android:textStyle="bold" android:layout_marginHorizontal="20dp" android:layout_marginBottom="8dp"/>
         <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvDetailItems"
             android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -43,7 +43,7 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="horizontal" android:layout_marginBottom="8dp">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="📍 Address" android:textColor="?android:textColorSecondary"/>
+                    android:layout_weight="1" android:text="@string/ui_address" android:textColor="?android:textColorSecondary"/>
                 <TextView android:id="@+id/tvDetailAddr"
                     android:layout_width="0dp" android:layout_height="wrap_content"
                     android:layout_weight="1" android:textColor="?android:textColorPrimary" android:gravity="end"/>
@@ -51,7 +51,7 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="horizontal" android:layout_marginBottom="8dp">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="💳 Payment" android:textColor="?android:textColorSecondary"/>
+                    android:layout_weight="1" android:text="@string/ui_payment" android:textColor="?android:textColorSecondary"/>
                 <TextView android:id="@+id/tvDetailMethod"
                     android:layout_width="0dp" android:layout_height="wrap_content"
                     android:layout_weight="1" android:textColor="?android:textColorPrimary" android:gravity="end"/>
@@ -59,7 +59,7 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="horizontal">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="💰 Total" android:textColor="?android:textColorSecondary"/>
+                    android:layout_weight="1" android:text="@string/ui_total" android:textColor="?android:textColorSecondary"/>
                 <TextView android:id="@+id/tvDetailTotal"
                     android:layout_width="0dp" android:layout_height="wrap_content"
                     android:layout_weight="1" android:textColor="?colorPrimary"

@@ -97,7 +97,7 @@ public class MainActivity extends AppCompatActivity {
         if (id == R.id.menu_search) { nav.navigate(R.id.marketFragment); return true; }
         else if (id == R.id.menu_settings) { nav.navigate(R.id.settingsFragment); return true; }
         else if (id == R.id.menu_notifications) {
-            android.widget.Toast.makeText(this, "Notifications coming soon", android.widget.Toast.LENGTH_SHORT).show();
+            android.widget.Toast.makeText(this, com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.msg_notifications_soon), android.widget.Toast.LENGTH_SHORT).show();
             return true;
         } else if (id == R.id.menu_theme) { return true; }
         else if (id == R.id.menu_exit) {

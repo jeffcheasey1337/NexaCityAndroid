@@ -33,7 +33,7 @@ public class NotificationAdapter extends ListAdapter<com.nexacity.app.model.Noti
         h.itemView.setAlpha(n.isRead ? 0.6f : 1.0f);
 
         java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("d MMM HH:mm",
-            new java.util.Locale("ru"));
+            java.util.Locale.getDefault());
         h.tvTime.setText(sdf.format(new java.util.Date(n.createdAt)));
         h.itemView.setOnClickListener(v -> onClick.onClick(n));
     }

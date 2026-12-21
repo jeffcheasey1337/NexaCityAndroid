@@ -209,7 +209,7 @@
             android:layout_marginBottom="10dp"
             android:background="@drawable/bg_button_gradient"
             android:gravity="center"
-            android:text="В корзину"
+            android:text="@string/ui_text_61"
             android:textColor="#FFFFFF"
             android:textSize="16sp"
             android:textStyle="bold"/>
@@ -220,7 +220,7 @@
             android:layout_height="54dp"
             android:background="@drawable/bg_button_purple"
             android:gravity="center"
-            android:text="Buy Now"
+            android:text="@string/ui_buy_now"
             android:textColor="#FFFFFF"
             android:textSize="16sp"
             android:textStyle="bold"/>

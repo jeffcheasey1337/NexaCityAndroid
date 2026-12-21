@@ -13,6 +13,6 @@ public class ArTryOnFragment extends Fragment {
         // AR примерка — заглушка для диплома
         android.widget.Button btn = v.findViewById(R.id.btnCapture);
         if (btn != null) btn.setOnClickListener(b ->
-            android.widget.Toast.makeText(requireContext(), "AR примерка (demo)", android.widget.Toast.LENGTH_SHORT).show());
+            android.widget.Toast.makeText(requireContext(), com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.msg_ar_demo), android.widget.Toast.LENGTH_SHORT).show());
     }
 }

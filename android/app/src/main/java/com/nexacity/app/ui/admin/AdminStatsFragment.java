@@ -18,7 +18,7 @@ public class AdminStatsFragment extends Fragment {
         vm.getStats().observe(getViewLifecycleOwner(), res -> {
             if (res.isSuccess() && res.data != null) {
                 android.widget.TextView tv = v.findViewById(R.id.tvStatsInfo);
-                if (tv != null) tv.setText("Пользователи: " + res.data.totalUsers);
+                if (tv != null) tv.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.stats_users, res.data.totalUsers));
             }
         });
     }

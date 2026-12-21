@@ -73,7 +73,7 @@ public class CartFragment extends Fragment {
 
     private void openCheckout() {
         if (currentItems.isEmpty()) {
-            Toast.makeText(requireContext(), "Cart is empty", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.msg_cart_empty), Toast.LENGTH_SHORT).show();
             return;
         }
         double total = 0;
@@ -114,11 +114,11 @@ public class CartFragment extends Fragment {
                         OrderSuccessSheet.newInstance(r.body().data, address, pay, total)
                             .show(getChildFragmentManager(), "success");
                     } else {
-                        Toast.makeText(requireContext(), "Order failed (" + r.code() + ")", Toast.LENGTH_LONG).show();
+                        Toast.makeText(requireContext(), com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.msg_order_failed, r.code()), Toast.LENGTH_LONG).show();
                     }
                 }
                 @Override public void onFailure(retrofit2.Call<com.nexacity.app.model.ApiResponse<com.nexacity.app.model.OrderModel>> c, Throwable t) {
-                    if (isAdded()) Toast.makeText(requireContext(), "Network error: " + t.getMessage(), Toast.LENGTH_LONG).show();
+                    if (isAdded()) Toast.makeText(requireContext(), com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.msg_network_error, String.valueOf(t.getMessage())), Toast.LENGTH_LONG).show();
                 }
             });
     }

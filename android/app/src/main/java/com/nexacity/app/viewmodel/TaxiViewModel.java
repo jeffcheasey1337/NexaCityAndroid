@@ -21,7 +21,7 @@ public class TaxiViewModel extends AndroidViewModel {
         RetrofitClient.api().estimateRide(req).enqueue(new Callback<ApiResponse<TaxiEstimate>>() {
             @Override public void onResponse(Call<ApiResponse<TaxiEstimate>> c, Response<ApiResponse<TaxiEstimate>> r) {
                 if (r.isSuccessful() && r.body() != null) estimate.postValue(Resource.success(r.body().data));
-                else estimate.postValue(Resource.error("Ошибка"));
+                else estimate.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_generic)));
             }
             @Override public void onFailure(Call<ApiResponse<TaxiEstimate>> c, Throwable t) { estimate.postValue(Resource.error(t.getMessage())); }
         });
@@ -31,7 +31,7 @@ public class TaxiViewModel extends AndroidViewModel {
         RetrofitClient.api().bookRide(req).enqueue(new Callback<ApiResponse<TaxiRide>>() {
             @Override public void onResponse(Call<ApiResponse<TaxiRide>> c, Response<ApiResponse<TaxiRide>> r) {
                 if (r.isSuccessful() && r.body() != null) activeRide.postValue(Resource.success(r.body().data));
-                else activeRide.postValue(Resource.error("Ошибка"));
+                else activeRide.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_generic)));
             }
             @Override public void onFailure(Call<ApiResponse<TaxiRide>> c, Throwable t) { activeRide.postValue(Resource.error(t.getMessage())); }
         });

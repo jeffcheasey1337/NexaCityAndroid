@@ -58,9 +58,9 @@ public class OrderSuccessSheet extends BottomSheetDialogFragment {
         TextView tvTimer = v.findViewById(R.id.tvSuccessTimer);
         TextView tvStatus = v.findViewById(R.id.tvSuccessStatus);
         TextView btnClose = v.findViewById(R.id.btnSuccessClose);
-        if (tvOrderId != null) tvOrderId.setText(args.getString(ARG_TITLE, "Заказ №" + args.getLong(ARG_ID)));
+        if (tvOrderId != null) tvOrderId.setText(args.getString(ARG_TITLE, com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.order_no, args.getLong(ARG_ID))));
         if (tvAddress != null) tvAddress.setText(args.getString(ARG_ADDR));
-        if (tvPay != null) tvPay.setText(args.getString(ARG_PAY));
+        if (tvPay != null) tvPay.setText(com.nexacity.app.utils.Labels.pay(args.getString(ARG_PAY)));
         if (tvTotal != null) tvTotal.setText(String.format("%.0f ₽", args.getDouble(ARG_TOTAL)));
         // Таймер доставки 35 минут
         if (tvTimer != null) {
@@ -72,12 +72,12 @@ public class OrderSuccessSheet extends BottomSheetDialogFragment {
                     long min = ms / 60000; long sec = (ms % 60000) / 1000;
                     tvTimer.setText(String.format("%02d:%02d", min, sec));
                 }
-                @Override public void onFinish() { tvTimer.setText("Delivered!"); }
+                @Override public void onFinish() { tvTimer.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.delivered_excl)); }
             }.start();
         }
         // Анимация статусов
         if (tvStatus != null) {
-            String[] statuses = {"Order accepted ✓", "Preparing your order... 👨‍🍳", "Courier picked up 🛵", "On the way to you 📍"};
+            String[] statuses = {com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.success_st1), com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.success_st2), com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.success_st3), com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.success_st4)};
             tvStatus.setText(statuses[0]);
             new android.os.Handler().postDelayed(() -> { if (isAdded() && tvStatus != null) tvStatus.setText(statuses[1]); }, 3000);
             new android.os.Handler().postDelayed(() -> { if (isAdded() && tvStatus != null) tvStatus.setText(statuses[2]); }, 8000);

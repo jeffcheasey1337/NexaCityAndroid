@@ -53,7 +53,7 @@ public class DeviceAdapter extends ListAdapter<SmartDevice, DeviceAdapter.VH> {
 
         h.tvName.setText(dev.name);
         h.tvRoom.setText(dev.room != null ? dev.room : "");
-        h.tvStatus.setText(dev.isOnline ? (dev.isOn ? "Включён" : "Выключен") : "Офлайн");
+        h.tvStatus.setText(dev.isOnline ? (dev.isOn ? com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.dev_on) : com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.dev_off)) : com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.dev_offline));
         h.tvStatus.setTextColor(h.itemView.getContext().getColor(
             dev.isOnline ? (dev.isOn ? R.color.nexaGreen : R.color.textSecondary)
                          : R.color.nexaRed));

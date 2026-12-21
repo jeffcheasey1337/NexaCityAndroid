@@ -38,7 +38,7 @@ public class PostAdapter extends ListAdapter<PostModel, PostAdapter.VH> {
         h.tvComments.setText(String.valueOf(p.commentCount));
 
         java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("d MMM HH:mm",
-            new java.util.Locale("ru"));
+            java.util.Locale.getDefault());
         h.tvTime.setText(sdf.format(new java.util.Date(p.createdAt)));
 
         if (p.author != null) {

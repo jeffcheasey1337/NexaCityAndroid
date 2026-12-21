@@ -8,7 +8,7 @@
     <!-- в”Ђв”Ђ HOME в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ -->
     <fragment android:id="@+id/homeFragment"
         android:name="com.nexacity.app.ui.home.HomeFragment"
-        android:label="Р“Р»Р°РІРЅР°СЏ">
+        android:label="@string/ui_home">
         <action android:id="@+id/action_home_to_market"  app:destination="@id/marketFragment"/>
         <action android:id="@+id/action_home_to_food"    app:destination="@id/foodFragment"/>
         <action android:id="@+id/action_home_to_taxi"    app:destination="@id/taxiFragment"/>
@@ -218,11 +218,11 @@
 
     <fragment android:id="@+id/mapFragment"
         android:name="com.nexacity.app.ui.map.MapFragment"
-        android:label="Карта">
+        android:label="@string/ui_text_102">
         <action android:id="@+id/action_map_to_restaurant"
             app:destination="@id/restaurantDetailFragment"/>
     </fragment>
     <fragment android:id="@+id/restaurantDetailFragment"
         android:name="com.nexacity.app.ui.food.RestaurantFragment"
-        android:label="Ресторан"/>
+        android:label="@string/ui_text_103"/>
 </navigation>

@@ -41,7 +41,7 @@ public class AddressAdapter extends ListAdapter<AddressModel, AddressAdapter.VH>
         AddressModel addr = getItem(pos);
         h.tvLabel.setText(addr.label);
         h.tvAddress.setText(addr.street + (addr.building != null ? ", " + addr.building : "")
-            + (addr.apartment != null ? ", кв. " + addr.apartment : ""));
+            + (addr.apartment != null ? com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.addr_apt, addr.apartment) : ""));
         h.ivDefault.setVisibility(addr.isDefault ? View.VISIBLE : View.GONE);
         h.btnDefault.setVisibility(addr.isDefault ? View.GONE : View.VISIBLE);
         h.btnDefault.setOnClickListener(v -> onDefault.run(addr));

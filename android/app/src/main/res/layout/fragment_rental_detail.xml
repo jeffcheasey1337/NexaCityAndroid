@@ -106,7 +106,7 @@
                             android:orientation="vertical" android:gravity="center"
                             android:padding="10dp">
                             <TextView android:layout_width="wrap_content"
-                                android:layout_height="wrap_content" android:text="Комнаты"
+                                android:layout_height="wrap_content" android:text="@string/ui_text_66"
                                 android:textAppearance="@style/TextAppearance.NexaCity.Caption"/>
                             <TextView android:id="@+id/tvRooms"
                                 android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -123,7 +123,7 @@
                             android:orientation="vertical" android:gravity="center"
                             android:padding="10dp">
                             <TextView android:layout_width="wrap_content"
-                                android:layout_height="wrap_content" android:text="Площадь"
+                                android:layout_height="wrap_content" android:text="@string/ui_text_67"
                                 android:textAppearance="@style/TextAppearance.NexaCity.Caption"/>
                             <TextView android:id="@+id/tvArea"
                                 android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -140,7 +140,7 @@
                             android:orientation="vertical" android:gravity="center"
                             android:padding="10dp">
                             <TextView android:layout_width="wrap_content"
-                                android:layout_height="wrap_content" android:text="Этаж"
+                                android:layout_height="wrap_content" android:text="@string/ui_text_68"
                                 android:textAppearance="@style/TextAppearance.NexaCity.Caption"/>
                             <TextView android:id="@+id/tvFloor"
                                 android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -166,7 +166,7 @@
 
                 <!-- Удобства -->
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="Удобства"
+                    android:text="@string/ui_text_69"
                     android:textAppearance="@style/TextAppearance.NexaCity.Title3"
                     android:layout_marginBottom="10dp"/>
                 <LinearLayout android:id="@+id/layoutAmenities"
@@ -180,7 +180,7 @@
             <View android:layout_width="match_parent" android:layout_height="0.5dp"
                 android:background="@color/glassBorder"/>
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Расположение"
+                android:text="@string/ui_text_70"
                 android:textAppearance="@style/TextAppearance.NexaCity.Title3"
                 android:layout_margin="20dp"/>
             <fragment
@@ -214,7 +214,7 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnWriteOwner"
                     android:layout_width="wrap_content" android:layout_height="40dp"
-                    android:text="Написать" style="@style/Widget.NexaCity.Button.Outlined"/>
+                    android:text="@string/ui_text_71" style="@style/Widget.NexaCity.Button.Outlined"/>
             </LinearLayout>
 
             <!-- Выбор дат -->
@@ -232,11 +232,11 @@
                         android:layout_weight="1" android:orientation="vertical"
                         android:gravity="center">
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="Заезд"
+                            android:text="@string/ui_text_72"
                             android:textAppearance="@style/TextAppearance.NexaCity.Caption"/>
                         <TextView android:id="@+id/tvCheckIn"
                             android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="Выбрать"
+                            android:text="@string/ui_text_73"
                             android:textAppearance="@style/TextAppearance.NexaCity.Headline"
                             android:textColor="@color/nexaBlue"/>
                     </LinearLayout>
@@ -246,11 +246,11 @@
                         android:layout_weight="1" android:orientation="vertical"
                         android:gravity="center">
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="Выезд"
+                            android:text="@string/ui_text_74"
                             android:textAppearance="@style/TextAppearance.NexaCity.Caption"/>
                         <TextView android:id="@+id/tvCheckOut"
                             android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="Выбрать"
+                            android:text="@string/ui_text_73"
                             android:textAppearance="@style/TextAppearance.NexaCity.Headline"
                             android:textColor="@color/nexaBlue"/>
                     </LinearLayout>
@@ -260,7 +260,7 @@
                         android:layout_weight="1" android:orientation="vertical"
                         android:gravity="center">
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="Ночей"
+                            android:text="@string/ui_text_75"
                             android:textAppearance="@style/TextAppearance.NexaCity.Caption"/>
                         <TextView android:id="@+id/tvNights"
                             android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -292,7 +292,7 @@
             android:id="@+id/btnBook"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:text="Выбрать даты"
+            android:text="@string/ui_text_76"
             style="@style/Widget.NexaCity.Button"/>
     </LinearLayout>
 

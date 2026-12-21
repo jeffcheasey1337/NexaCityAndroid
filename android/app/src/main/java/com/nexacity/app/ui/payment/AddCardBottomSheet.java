@@ -74,9 +74,9 @@ public class AddCardBottomSheet extends com.google.android.material.bottomsheet.
             String cvv    = etCvv.getText().toString();
             String name   = etName.getText().toString().trim();
 
-            if (number.length() < 16) { etNumber.setError("Введи полный номер"); return; }
-            if (expiry.length() < 5)  { etExpiry.setError("Введи срок MM/YY");  return; }
-            if (cvv.length() < 3)     { etCvv.setError("Введи CVV");             return; }
+            if (number.length() < 16) { etNumber.setError(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.card_err_number)); return; }
+            if (expiry.length() < 5)  { etExpiry.setError(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.card_err_expiry));  return; }
+            if (cvv.length() < 3)     { etCvv.setError(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.card_err_cvv));             return; }
 
             AddCardRequest req = new AddCardRequest();
             req.cardNumber = number; req.expiry = expiry;

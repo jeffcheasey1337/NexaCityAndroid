@@ -14,7 +14,7 @@
             <TextView android:id="@+id/tvProductDetailDesc" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
             <Button android:id="@+id/btnProductAddToCart" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="В корзину"/>
+                android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/ui_text_61"/>
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

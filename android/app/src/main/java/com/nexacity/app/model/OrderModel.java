@@ -25,12 +25,13 @@ public class OrderModel {
         } catch (Exception e) { return 0; }
     }
 
-    /** "Заказ от 21 декабря 2026, 15:48" */
+    /** "Заказ от 21 декабря 2026, 15:48" / "Order from Dec 21, 2026, 15:48" (по языку приложения) */
     public String getTitle() {
         long t = getCreatedMillis();
-        if (t == 0) return "Заказ №" + id;
-        SimpleDateFormat f = new SimpleDateFormat("d MMMM yyyy, HH:mm", new Locale("ru"));
-        return "Заказ от " + f.format(new Date(t));
+        if (t == 0) return com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.order_no, id);
+        java.util.Locale loc = new java.util.Locale(com.nexacity.app.utils.LocaleManager.get(com.nexacity.app.NexaCityApp.get()));
+        SimpleDateFormat f = new SimpleDateFormat(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.date_pattern), loc);
+        return com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.order_from, f.format(new Date(t)));
     }
 
     public int getItemsCount() {
@@ -40,9 +41,6 @@ public class OrderModel {
     }
 
     public static String pluralItems(int n) {
-        int m10 = n % 10, m100 = n % 100;
-        String w = (m10 == 1 && m100 != 11) ? "товар"
-                : (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) ? "товара" : "товаров";
-        return n + " " + w;
+        return com.nexacity.app.NexaCityApp.get().getResources().getQuantityString(com.nexacity.app.R.plurals.items_count, n, n);
     }
 }

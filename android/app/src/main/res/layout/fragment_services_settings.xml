@@ -44,20 +44,20 @@
                         android:paddingHorizontal="12dp">
                         <RadioButton android:id="@+id/radioMapsYandex"
                             android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:text="Яндекс Карты"
+                            android:layout_weight="1" android:text="@string/ui_text_82"
                             android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
                         <ImageButton android:id="@+id/btnMapsInfo"
                             android:layout_width="32dp" android:layout_height="32dp"
                             android:background="@android:color/transparent"
                             android:src="@drawable/ic_notification"
-                            android:contentDescription="Подробнее"/>
+                            android:contentDescription="@string/ui_text_83"/>
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <!-- ── НАВИГАЦИЯ ── -->
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Навигация и маршруты"
+                android:text="@string/ui_text_84"
                 android:textAppearance="@style/TextAppearance.NexaCity.Footnote"
                 android:textColor="@color/textSecondary" android:layout_marginBottom="8dp"
                 android:paddingStart="4dp"/>
@@ -73,7 +73,7 @@
                         android:paddingHorizontal="12dp">
                         <RadioButton android:id="@+id/radioNavGoogle"
                             android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:text="Google Маршруты"
+                            android:layout_weight="1" android:text="@string/ui_google"
                             android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
                     </LinearLayout>
 
@@ -85,7 +85,7 @@
                         android:paddingHorizontal="12dp">
                         <RadioButton android:id="@+id/radioNavYandex"
                             android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:text="Яндекс Навигатор"
+                            android:layout_weight="1" android:text="@string/ui_text_85"
                             android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
                         <ImageButton android:id="@+id/btnNavInfo"
                             android:layout_width="32dp" android:layout_height="32dp"
@@ -97,7 +97,7 @@
 
             <!-- ── ПЛАТЕЖИ ── -->
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Платёжный сервис"
+                android:text="@string/ui_text_86"
                 android:textAppearance="@style/TextAppearance.NexaCity.Footnote"
                 android:textColor="@color/textSecondary" android:layout_marginBottom="8dp"
                 android:paddingStart="4dp"/>
@@ -113,10 +113,10 @@
                         android:paddingHorizontal="12dp">
                         <RadioButton android:id="@+id/radioPayYoo"
                             android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:text="ЮКасса"
+                            android:layout_weight="1" android:text="@string/ui_text_87"
                             android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="Рекомендуется" android:textSize="11sp"
+                            android:text="@string/ui_text_88" android:textSize="11sp"
                             android:textColor="@color/nexaGreen" android:layout_marginEnd="8dp"/>
                     </LinearLayout>
 
@@ -152,7 +152,7 @@
 
             <!-- ── ГОЛОСОВОЙ ПОИСК ── -->
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Распознавание речи"
+                android:text="@string/ui_text_89"
                 android:textAppearance="@style/TextAppearance.NexaCity.Footnote"
                 android:textColor="@color/textSecondary" android:layout_marginBottom="8dp"
                 android:paddingStart="4dp"/>
@@ -180,7 +180,7 @@
                         android:paddingHorizontal="12dp">
                         <RadioButton android:id="@+id/radioSpeechYandex"
                             android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:text="Яндекс SpeechKit"
+                            android:layout_weight="1" android:text="@string/ui_speechkit"
                             android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
                         <ImageButton android:id="@+id/btnSpeechInfo"
                             android:layout_width="32dp" android:layout_height="32dp"
@@ -192,7 +192,7 @@
 
             <!-- ── АНАЛИТИКА ── -->
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Аналитика"
+                android:text="@string/ui_text_90"
                 android:textAppearance="@style/TextAppearance.NexaCity.Footnote"
                 android:textColor="@color/textSecondary" android:layout_marginBottom="8dp"
                 android:paddingStart="4dp"/>
@@ -232,10 +232,10 @@
                         android:paddingHorizontal="12dp">
                         <RadioButton android:id="@+id/radioAnalyticsBoth"
                             android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:text="Оба сервиса"
+                            android:layout_weight="1" android:text="@string/ui_text_91"
                             android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="Рекомендуется" android:textSize="11sp"
+                            android:text="@string/ui_text_88" android:textSize="11sp"
                             android:textColor="@color/nexaGreen" android:layout_marginEnd="4dp"/>
                         <ImageButton android:id="@+id/btnAnalyticsInfo"
                             android:layout_width="32dp" android:layout_height="32dp"
@@ -247,7 +247,7 @@
 
             <!-- Сноска -->
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:text="Некоторые сервисы требуют отдельного ключа API. Все настройки применяются немедленно."
+                android:text="@string/ui_api"
                 android:textAppearance="@style/TextAppearance.NexaCity.Caption"
                 android:textColor="@color/textTertiary"
                 android:gravity="center" android:padding="8dp"/>

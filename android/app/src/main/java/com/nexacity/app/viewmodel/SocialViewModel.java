@@ -17,7 +17,7 @@ public class SocialViewModel extends AndroidViewModel {
             @Override public void onResponse(Call<ApiResponse<List<PostModel>>> c, Response<ApiResponse<List<PostModel>>> r) {
                 if (r.isSuccessful() && r.body() != null && r.body().data != null)
                     feed.postValue(Resource.success(r.body().data));
-                else feed.postValue(Resource.error("Error"));
+                else feed.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_generic)));
             }
             @Override public void onFailure(Call<ApiResponse<List<PostModel>>> c, Throwable t) { feed.postValue(Resource.error(t.getMessage())); }
         });

@@ -29,11 +29,11 @@ public class GameCardAdapter extends RecyclerView.Adapter<GameCardAdapter.VH> {
         h.tvName.setText(g.name);
         h.tvDesc.setText(g.description);
         h.ivIcon.setImageResource(g.icon);
-        h.tvDifficulty.setText(g.difficulty.equals("EASY") ? "Простая" : "Средняя");
+        h.tvDifficulty.setText(g.difficulty.equals("EASY") ? com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.diff_easy) : com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.diff_medium));
         h.tvDifficulty.setTextColor(h.itemView.getContext().getColor(
             g.difficulty.equals("EASY") ? R.color.nexaGreen : R.color.nexaOrange));
         // Максимальная награда
-        h.tvMaxReward.setText("до +" + g.rewards[g.rewards.length-1] + " монет");
+        h.tvMaxReward.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.game_max_reward, g.rewards[g.rewards.length-1]));
         h.btnPlay.setOnClickListener(v -> onClick.click(g));
     }
     @Override public int getItemCount() { return items.length; }

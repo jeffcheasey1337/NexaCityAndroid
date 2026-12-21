@@ -25,7 +25,7 @@ public class FoodViewModel extends AndroidViewModel {
         RetrofitClient.api().getRestaurants(cuisine, null, null).enqueue(new Callback<ApiResponse<List<RestaurantModel>>>() {
             @Override public void onResponse(Call<ApiResponse<List<RestaurantModel>>> c, Response<ApiResponse<List<RestaurantModel>>> r) {
                 if (r.isSuccessful() && r.body() != null) restaurants.postValue(Resource.success(r.body().data));
-                else restaurants.postValue(Resource.error("Ошибка"));
+                else restaurants.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_generic)));
             }
             @Override public void onFailure(Call<ApiResponse<List<RestaurantModel>>> c, Throwable t) {
                 restaurants.postValue(Resource.error(t.getMessage()));

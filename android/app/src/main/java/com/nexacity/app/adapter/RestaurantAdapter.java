@@ -31,9 +31,9 @@ public class RestaurantAdapter extends ListAdapter<RestaurantModel, RestaurantAd
         h.tvName.setText(r.name);
         h.tvCuisine.setText(r.cuisineType);
         h.tvRating.setText(String.valueOf(r.rating));
-        h.tvDelivery.setText(r.deliveryTimeMin + "–" + r.deliveryTimeMax + " мин");
-        h.tvMinOrder.setText("от " + (int)r.minOrderAmount + " ₽");
-        h.tvStatus.setText(r.isOpen ? "Открыто" : "Закрыто");
+        h.tvDelivery.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.minutes_short, r.deliveryTimeMin + "–" + r.deliveryTimeMax));
+        h.tvMinOrder.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.price_from, (int)r.minOrderAmount));
+        h.tvStatus.setText(r.isOpen ? com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.open_now) : com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.closed_now));
         h.tvStatus.setTextColor(h.itemView.getContext().getColor(r.isOpen ? R.color.nexaGreen : R.color.nexaRed));
         Glide.with(h.ivLogo).load(r.logoUrl).placeholder(R.drawable.ic_restaurant_placeholder).into(h.ivLogo);
         h.itemView.setOnClickListener(v -> onClick.onClick(r));

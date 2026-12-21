@@ -15,7 +15,7 @@ public class NotificationsViewModel extends AndroidViewModel {
         RetrofitClient.api().getNotifications().enqueue(new Callback<ApiResponse<List<NotificationModel>>>() {
             @Override public void onResponse(Call<ApiResponse<List<NotificationModel>>> c, Response<ApiResponse<List<NotificationModel>>> r) {
                 if (r.isSuccessful() && r.body() != null) notifications.postValue(Resource.success(r.body().data));
-                else notifications.postValue(Resource.error("Error"));
+                else notifications.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_generic)));
             }
             @Override public void onFailure(Call<ApiResponse<List<NotificationModel>>> c, Throwable t) {
                 notifications.postValue(Resource.error(t.getMessage()));

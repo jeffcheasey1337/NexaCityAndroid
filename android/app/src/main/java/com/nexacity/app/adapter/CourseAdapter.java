@@ -33,7 +33,7 @@ public class CourseAdapter extends ListAdapter<CourseModel, CourseAdapter.VH> {
         h.tvLevel.setText(c.level);
         h.tvDuration.setText(c.durationMinutes / 60 + " ч");
         h.tvRating.setText(String.valueOf(c.rating));
-        h.tvPrice.setText(c.isFree ? "Бесплатно" : (int)c.price + " ₽");
+        h.tvPrice.setText(c.isFree ? com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.free) : (int)c.price + " ₽");
         h.tvPrice.setTextColor(h.itemView.getContext().getColor(
             c.isFree ? R.color.nexaGreen : R.color.textPrimary));
 

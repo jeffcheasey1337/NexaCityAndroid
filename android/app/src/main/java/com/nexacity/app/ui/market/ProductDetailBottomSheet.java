@@ -63,12 +63,12 @@ public class ProductDetailBottomSheet extends BottomSheetDialogFragment {
         if (btnAdd != null) btnAdd.setOnClickListener(btn -> {
             addToCart(args.getLong(ARG_ID), args.getString(ARG_TITLE), args.getDouble(ARG_PRICE));
             if (tvStatus != null) tvStatus.setVisibility(View.VISIBLE);
-            btnAdd.setText("Added to Cart ✓");
+            btnAdd.setText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.added_to_cart_btn));
             btnAdd.setBackgroundColor(0xFF4CAF50);
         });
         if (btnBuy != null) btnBuy.setOnClickListener(btn -> {
             addToCart(args.getLong(ARG_ID), args.getString(ARG_TITLE), args.getDouble(ARG_PRICE));
-            Toast.makeText(requireContext(), "Proceeding to checkout...", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.proceeding_checkout), Toast.LENGTH_SHORT).show();
             dismiss();
         });
     }
@@ -92,7 +92,7 @@ public class ProductDetailBottomSheet extends BottomSheetDialogFragment {
                 db.cartDao().insert(item);
             }
             if (isAdded()) requireActivity().runOnUiThread(() ->
-                Toast.makeText(requireContext(), "Added to cart!", Toast.LENGTH_SHORT).show());
+                Toast.makeText(requireContext(), com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.added_to_cart), Toast.LENGTH_SHORT).show());
         }).start();
     }
 }

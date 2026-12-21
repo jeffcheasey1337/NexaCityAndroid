@@ -24,7 +24,7 @@ public class CallbackHelper {
                         r.body() != null ? r.body().message : "Ошибка сервера"));
             }
             @Override public void onFailure(Call<ApiResponse<T>> c, Throwable t) {
-                liveData.postValue(Resource.error("Нет соединения: " + t.getMessage()));
+                liveData.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_connection_fmt, String.valueOf(t.getMessage()))));
             }
         };
     }

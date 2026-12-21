@@ -28,7 +28,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:hint="Поиск по всему..."
+            android:hint="@string/ui_text_79"
             style="@style/Widget.NexaCity.TextField"
             app:startIconDrawable="@drawable/ic_search">
             <com.google.android.material.textfield.TextInputEditText
@@ -90,14 +90,14 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Введи запрос"
+            android:text="@string/ui_text_80"
             android:textAppearance="@style/TextAppearance.NexaCity.Title3"
             android:alpha="0.4"
             android:gravity="center"/>
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Товары, рестораны, события, курсы"
+            android:text="@string/ui_text_81"
             android:textAppearance="@style/TextAppearance.NexaCity.Caption"
             android:gravity="center"
             android:layout_marginTop="6dp"/>

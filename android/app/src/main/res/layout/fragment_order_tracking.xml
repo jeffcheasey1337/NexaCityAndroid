@@ -35,18 +35,18 @@
                         android:layout_weight="1" android:orientation="vertical">
                         <TextView android:id="@+id/tvOrderNumber"
                             android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="Заказ #0000"
+                            android:text="@string/ui_0000"
                             android:textAppearance="@style/TextAppearance.NexaCity.Title3"/>
                         <TextView android:id="@+id/tvEta"
                             android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="~30 мин"
+                            android:text="@string/ui_30"
                             android:textColor="@color/nexaOrange"
                             android:textSize="14sp" android:textStyle="bold"
                             android:layout_marginTop="2dp"/>
                     </LinearLayout>
                     <TextView android:id="@+id/tvStatus"
                         android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="В пути"
+                        android:text="@string/ui_text_57"
                         android:background="@drawable/bg_chip_blue"
                         android:textColor="@color/nexaBlue"
                         android:textSize="12sp" android:textStyle="bold"
@@ -68,7 +68,7 @@
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
                             android:layout_weight="1" android:orientation="vertical">
                             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                android:text="Заказ принят"
+                                android:text="@string/ui_text_58"
                                 android:textAppearance="@style/TextAppearance.NexaCity.Headline"/>
                             <TextView android:id="@+id/tvStep1Time"
                                 android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -87,7 +87,7 @@
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
                             android:layout_weight="1" android:orientation="vertical">
                             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                android:text="Готовится"
+                                android:text="@string/ui_text_59"
                                 android:textAppearance="@style/TextAppearance.NexaCity.Headline"/>
                             <TextView android:id="@+id/tvStep2Time"
                                 android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -106,7 +106,7 @@
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
                             android:layout_weight="1" android:orientation="vertical">
                             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                android:text="В пути"
+                                android:text="@string/ui_text_57"
                                 android:textColor="@color/nexaBlue"
                                 android:textAppearance="@style/TextAppearance.NexaCity.Headline"/>
                             <TextView android:id="@+id/tvCourierName"
@@ -123,7 +123,7 @@
                             android:src="@drawable/ic_step_pending"
                             android:layout_marginEnd="12dp"/>
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="Доставлено"
+                            android:text="@string/ui_text_60"
                             android:textAppearance="@style/TextAppearance.NexaCity.Headline"/>
                     </LinearLayout>
                 </LinearLayout>

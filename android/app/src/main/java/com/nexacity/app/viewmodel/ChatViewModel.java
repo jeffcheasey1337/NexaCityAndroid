@@ -20,7 +20,7 @@ public class ChatViewModel extends AndroidViewModel {
         RetrofitClient.api().getChats().enqueue(new Callback<ApiResponse<List<ChatModel>>>() {
             @Override public void onResponse(Call<ApiResponse<List<ChatModel>>> c, Response<ApiResponse<List<ChatModel>>> r) {
                 if (r.isSuccessful() && r.body() != null) chats.postValue(Resource.success(r.body().data));
-                else chats.postValue(Resource.error("Ошибка"));
+                else chats.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_generic)));
             }
             @Override public void onFailure(Call<ApiResponse<List<ChatModel>>> c, Throwable t) { chats.postValue(Resource.error(t.getMessage())); }
         });
@@ -30,7 +30,7 @@ public class ChatViewModel extends AndroidViewModel {
         RetrofitClient.api().getMessages(chatId).enqueue(new Callback<ApiResponse<List<MessageModel>>>() {
             @Override public void onResponse(Call<ApiResponse<List<MessageModel>>> c, Response<ApiResponse<List<MessageModel>>> r) {
                 if (r.isSuccessful() && r.body() != null) messages.postValue(Resource.success(r.body().data));
-                else messages.postValue(Resource.error("Ошибка"));
+                else messages.postValue(Resource.error(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.err_generic)));
             }
             @Override public void onFailure(Call<ApiResponse<List<MessageModel>>> c, Throwable t) { messages.postValue(Resource.error(t.getMessage())); }
         });

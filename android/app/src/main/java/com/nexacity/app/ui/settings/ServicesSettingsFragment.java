@@ -193,7 +193,7 @@ public class ServicesSettingsFragment extends Fragment {
         new androidx.appcompat.app.AlertDialog.Builder(requireContext())
             .setTitle(title)
             .setMessage(message)
-            .setPositiveButton("Понятно", null)
+            .setPositiveButton(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.got_it), null)
             .show();
     }
 

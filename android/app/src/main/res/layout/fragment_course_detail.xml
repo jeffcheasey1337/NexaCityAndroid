@@ -84,7 +84,7 @@
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:orientation="horizontal" android:layout_marginBottom="8dp">
                         <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:text="Ваш прогресс"
+                            android:layout_weight="1" android:text="@string/ui_text_20"
                             android:textAppearance="@style/TextAppearance.NexaCity.Subheadline"/>
                         <TextView android:id="@+id/tvProgressPct"
                             android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -102,7 +102,7 @@
 
             <!-- Description -->
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="О курсе" android:textAppearance="@style/TextAppearance.NexaCity.Title3"
+                android:text="@string/ui_text_21" android:textAppearance="@style/TextAppearance.NexaCity.Title3"
                 android:layout_marginBottom="8dp"/>
             <TextView android:id="@+id/tvDescription"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -111,7 +111,7 @@
 
             <!-- Lessons list -->
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Программа" android:textAppearance="@style/TextAppearance.NexaCity.Title3"
+                android:text="@string/ui_text_22" android:textAppearance="@style/TextAppearance.NexaCity.Title3"
                 android:layout_marginBottom="12dp"/>
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvLessons"
@@ -126,7 +126,7 @@
         android:layout_width="match_parent" android:layout_height="56dp"
         android:layout_gravity="bottom|center_horizontal"
         android:layout_marginHorizontal="20dp" android:layout_marginBottom="24dp"
-        android:text="Записаться — бесплатно"
+        android:text="@string/ui_text_23"
         android:backgroundTint="@color/nexaBlue"/>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

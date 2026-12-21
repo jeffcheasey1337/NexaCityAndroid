@@ -10,16 +10,16 @@
         android:orientation="horizontal" android:gravity="center_vertical"
         android:padding="16dp" android:background="?attr/colorSurface">
         <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_weight="1" android:text="Touch &amp; Gestures"
+            android:layout_weight="1" android:text="@string/ui_touch_gestures"
             android:textSize="20sp" android:textStyle="bold"
             android:textColor="?android:textColorPrimary"/>
         <Button android:id="@+id/btnTouchClear"
             android:layout_width="wrap_content" android:layout_height="36dp"
-            android:text="Clear" android:textAllCaps="false"
+            android:text="@string/ui_clear" android:textAllCaps="false"
             android:textSize="13sp" android:layout_marginEnd="8dp"/>
         <Button android:id="@+id/btnTouchBack"
             android:layout_width="wrap_content" android:layout_height="36dp"
-            android:text="Back" android:textAllCaps="false"
+            android:text="@string/ui_back" android:textAllCaps="false"
             android:textSize="13sp"/>
     </LinearLayout>
 
@@ -31,16 +31,16 @@
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="horizontal" android:layout_marginBottom="6dp">
             <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:text="DOWN"
+                android:layout_weight="1" android:text="@string/ui_down"
                 android:textColor="#888888" android:textSize="12sp" android:textStyle="bold"/>
             <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:text="MOVE"
+                android:layout_weight="1" android:text="@string/ui_move"
                 android:textColor="#888888" android:textSize="12sp" android:textStyle="bold"/>
             <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:text="UP"
+                android:layout_weight="1" android:text="@string/ui_up"
                 android:textColor="#888888" android:textSize="12sp" android:textStyle="bold"/>
             <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:text="VELOCITY"
+                android:layout_weight="1" android:text="@string/ui_velocity"
                 android:textColor="#888888" android:textSize="12sp" android:textStyle="bold"/>
         </LinearLayout>
 
@@ -90,7 +90,7 @@
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="horizontal" android:gravity="center_vertical">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Gesture: " android:textColor="#888888" android:textSize="13sp"/>
+                android:text="@string/ui_gesture" android:textColor="#888888" android:textSize="13sp"/>
             <TextView android:id="@+id/tvGesture" android:layout_width="wrap_content"
                 android:layout_height="wrap_content" android:text="-"
                 android:textColor="#7C5CFF" android:textSize="14sp" android:textStyle="bold"/>
@@ -99,7 +99,7 @@
 
     <!-- Touch area -->
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="Touch area — tap, swipe, double-tap, long-press"
+        android:text="@string/ui_touch_area_tap_swipe_double_"
         android:textColor="#888888" android:textSize="12sp" android:gravity="center"
         android:layout_marginTop="12dp" android:layout_marginBottom="4dp"/>
 

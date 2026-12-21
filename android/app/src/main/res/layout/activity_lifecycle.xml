@@ -9,7 +9,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Activity Lifecycle Log"
+        android:text="@string/ui_activity_lifecycle_log"
         android:textSize="22sp"
         android:textStyle="bold"
         android:textColor="?android:textColorPrimary"
@@ -18,7 +18,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Minimise the app, return to it, press Back — and watch the log update."
+        android:text="@string/ui_minimise_the_app_return_to_i"
         android:textSize="13sp"
         android:textColor="?android:textColorSecondary"
         android:layout_marginBottom="24dp"/>
@@ -44,7 +44,7 @@
         android:id="@+id/btnLifecycleBack"
         android:layout_width="match_parent"
         android:layout_height="52dp"
-        android:text="Back to NexaCity"
+        android:text="@string/ui_back_to_nexacity"
         android:textAllCaps="false"
         android:textSize="15sp"
         android:layout_marginTop="16dp"/>

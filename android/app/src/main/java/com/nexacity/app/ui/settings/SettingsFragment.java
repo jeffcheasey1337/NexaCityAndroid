@@ -74,10 +74,10 @@ public class SettingsFragment extends Fragment implements EditNameDialog.EditNam
 
         View btnEditEmail = v.findViewById(R.id.btnEditEmail);
         if (btnEditEmail != null) btnEditEmail.setOnClickListener(b ->
-            Toast.makeText(requireContext(), "Email change coming soon", Toast.LENGTH_SHORT).show());
+            Toast.makeText(requireContext(), com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.msg_email_soon), Toast.LENGTH_SHORT).show());
 
         String[] themes = {ThemeManager.DARK, ThemeManager.AMOLED, ThemeManager.BLUE, ThemeManager.PURPLE, ThemeManager.LIGHT};
-        String[] themeNames = {"\uD83C\uDF11 Dark", "\u2B1B Amoled", "\uD83D\uDD35 Ocean Blue", "\uD83D\uDFE3 Purple", "\u2600\uFE0F Light"};
+        String[] themeNames = {"\uD83C\uDF11 " + getString(R.string.theme_dark), "\u2B1B " + getString(R.string.theme_amoled), "\uD83D\uDD35 " + getString(R.string.theme_blue), "\uD83D\uDFE3 " + getString(R.string.theme_purple), "\u2600\uFE0F " + getString(R.string.theme_light)};
         int[] themeColors = {0xFF121212, 0xFF000000, 0xFF0A1628, 0xFF12001A, 0xFFFFFFFF};
         LinearLayout llThemes = v.findViewById(R.id.llThemes);
         String currentTheme = ThemeManager.getTheme(requireContext());
@@ -125,6 +125,42 @@ public class SettingsFragment extends Fragment implements EditNameDialog.EditNam
                 div.setBackgroundColor(0xFF2A2A2A);
                 llThemes.addView(row);
                 if (i2 < themes.length - 1) llThemes.addView(div);
+            }
+        }
+
+        // Язык интерфейса
+        LinearLayout llLanguage = v.findViewById(R.id.llLanguage);
+        if (llLanguage != null) {
+            String curLang = com.nexacity.app.utils.LocaleManager.get(requireContext());
+            String[] langCodes = {com.nexacity.app.utils.LocaleManager.RU, com.nexacity.app.utils.LocaleManager.EN};
+            String[] langNames = {"\uD83C\uDDF7\uD83C\uDDFA " + getString(R.string.lang_ru), "\uD83C\uDDEC\uD83C\uDDE7 " + getString(R.string.lang_en)};
+            for (int li = 0; li < langCodes.length; li++) {
+                LinearLayout row = new LinearLayout(requireContext());
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setPadding(0, 16, 0, 16);
+                row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+                TextView tvName = new TextView(requireContext());
+                tvName.setText(langNames[li]);
+                tvName.setTextColor(0xFFFFFFFF);
+                tvName.setTextSize(15);
+                tvName.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+                TextView tvCheck = new TextView(requireContext());
+                tvCheck.setText(langCodes[li].equals(curLang) ? "\u2714" : "");
+                tvCheck.setTextColor(0xFF2979FF);
+                tvCheck.setTextSize(18);
+                row.addView(tvName); row.addView(tvCheck);
+                final String code = langCodes[li];
+                row.setOnClickListener(b -> {
+                    if (!code.equals(com.nexacity.app.utils.LocaleManager.get(requireContext())))
+                        com.nexacity.app.utils.LocaleManager.set(requireContext(), code);
+                });
+                llLanguage.addView(row);
+                if (li < langCodes.length - 1) {
+                    View div = new View(requireContext());
+                    div.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 1));
+                    div.setBackgroundColor(0xFF2A2A2A);
+                    llLanguage.addView(div);
+                }
             }
         }
 
@@ -184,7 +220,7 @@ public class SettingsFragment extends Fragment implements EditNameDialog.EditNam
         SessionManager.get(requireContext()).saveUserName(name);
         if (tvSettingsName != null) tvSettingsName.setText(name);
         if (tvCurrentName != null) tvCurrentName.setText(name);
-        Toast.makeText(requireContext(), "Name updated: " + name, Toast.LENGTH_SHORT).show();
+        Toast.makeText(requireContext(), com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.msg_name_updated, name), Toast.LENGTH_SHORT).show();
     }
 
     private void setupSwitch(View v, int id, String key, boolean defaultVal) {
@@ -219,8 +255,8 @@ public class SettingsFragment extends Fragment implements EditNameDialog.EditNam
         String channelId = "nexacity_test_channel";
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
             android.app.NotificationChannel channel = new android.app.NotificationChannel(
-                    channelId, "NexaCity Notifications", android.app.NotificationManager.IMPORTANCE_DEFAULT);
-            channel.setDescription("Test notifications from NexaCity");
+                    channelId, com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.notif_channel_name), android.app.NotificationManager.IMPORTANCE_DEFAULT);
+            channel.setDescription(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.notif_channel_desc));
             android.app.NotificationManager nm = requireContext().getSystemService(android.app.NotificationManager.class);
             if (nm != null) nm.createNotificationChannel(channel);
         }
@@ -232,7 +268,7 @@ public class SettingsFragment extends Fragment implements EditNameDialog.EditNam
                 new androidx.core.app.NotificationCompat.Builder(requireContext(), channelId)
                         .setSmallIcon(android.R.drawable.ic_dialog_info)
                         .setContentTitle("NexaCity")
-                        .setContentText("Your order is on the way! Tap to open the app.")
+                        .setContentText(com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.notif_test_text))
                         .setPriority(androidx.core.app.NotificationCompat.PRIORITY_DEFAULT)
                         .setContentIntent(pendingIntent)
                         .setAutoCancel(true);

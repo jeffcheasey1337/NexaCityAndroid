@@ -71,7 +71,7 @@ public class EditNameDialog extends DialogFragment {
         btnSave.setOnClickListener(v -> {
             String name = editName.getText().toString().trim();
             if (TextUtils.isEmpty(name)) {
-                Toast.makeText(ctx, "Name cannot be empty", Toast.LENGTH_SHORT).show();
+                Toast.makeText(ctx, com.nexacity.app.utils.Str.s(com.nexacity.app.R.string.msg_name_empty), Toast.LENGTH_SHORT).show();
                 return;
             }
             if (listener != null) listener.onNameEntered(name);

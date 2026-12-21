@@ -4,7 +4,7 @@
     android:orientation="vertical" android:padding="16dp">
     <com.google.android.material.textfield.TextInputEditText android:id="@+id/etCardNumber"
         android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:hint="Номер карты" android:inputType="number"/>
+        android:hint="@string/ui_text_2" android:inputType="number"/>
     <com.google.android.material.textfield.TextInputEditText android:id="@+id/etCardExpiry"
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:hint="ММ/ГГ"/>
@@ -13,7 +13,7 @@
         android:hint="CVV" android:inputType="numberPassword"/>
     <com.google.android.material.textfield.TextInputEditText android:id="@+id/etCardName"
         android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:hint="Имя владельца"/>
+        android:hint="@string/ui_text_3"/>
     <Button android:id="@+id/btnSaveCard" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:text="Сохранить карту"/>
+        android:layout_height="wrap_content" android:text="@string/ui_text_4"/>
 </LinearLayout>
