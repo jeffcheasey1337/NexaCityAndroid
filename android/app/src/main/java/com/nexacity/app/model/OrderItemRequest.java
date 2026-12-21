@@ -6,4 +6,6 @@ public class OrderItemRequest {
     public long productId;
     public int  quantity;
     public String extras;
+    public String productTitle, productImageUrl;
+    public double price;
 }

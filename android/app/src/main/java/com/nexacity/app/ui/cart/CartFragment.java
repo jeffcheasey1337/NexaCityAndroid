@@ -78,8 +78,50 @@ public class CartFragment extends Fragment {
         }
         double total = 0;
         for (CartEntity e : currentItems) total += e.price * e.quantity;
+        final double orderTotal = total;
         CheckoutSheet sheet = CheckoutSheet.newInstance(total, currentItems.size());
+        sheet.setOnConfirmListener((address, pay) -> placeOrder(address, pay, orderTotal));
         sheet.show(getChildFragmentManager(), "checkout");
+    }
+
+    private void placeOrder(String address, String pay, double total) {
+        final List<CartEntity> snapshot = new ArrayList<>(currentItems);
+        com.nexacity.app.model.CreateOrderRequest req = new com.nexacity.app.model.CreateOrderRequest();
+        req.type = "MARKET";
+        req.deliveryAddress = address;
+        req.paymentMethod = pay;
+        req.totalAmount = total;
+        req.items = new ArrayList<>();
+        for (CartEntity e : snapshot) {
+            com.nexacity.app.model.OrderItemRequest it = new com.nexacity.app.model.OrderItemRequest();
+            it.productId = e.productId;
+            it.quantity = e.quantity;
+            it.price = e.price;
+            it.productTitle = e.productName != null && !e.productName.isEmpty() ? e.productName : "Product #" + e.productId;
+            it.productImageUrl = e.productImage;
+            req.items.add(it);
+        }
+        com.nexacity.app.api.RetrofitClient.api().createOrder(req).enqueue(
+            new retrofit2.Callback<com.nexacity.app.model.ApiResponse<com.nexacity.app.model.OrderModel>>() {
+                @Override public void onResponse(retrofit2.Call<com.nexacity.app.model.ApiResponse<com.nexacity.app.model.OrderModel>> c,
+                                                 retrofit2.Response<com.nexacity.app.model.ApiResponse<com.nexacity.app.model.OrderModel>> r) {
+                    if (!isAdded()) return;
+                    if (r.isSuccessful() && r.body() != null && r.body().success && r.body().data != null) {
+                        final long orderId = r.body().data.id;
+                        new Thread(() -> {
+                            db.cartDao().clearCart(uid);
+                            loadCart();
+                        }).start();
+                        OrderSuccessSheet.newInstance(orderId, address, pay, total)
+                            .show(getChildFragmentManager(), "success");
+                    } else {
+                        Toast.makeText(requireContext(), "Order failed (" + r.code() + ")", Toast.LENGTH_LONG).show();
+                    }
+                }
+                @Override public void onFailure(retrofit2.Call<com.nexacity.app.model.ApiResponse<com.nexacity.app.model.OrderModel>> c, Throwable t) {
+                    if (isAdded()) Toast.makeText(requireContext(), "Network error: " + t.getMessage(), Toast.LENGTH_LONG).show();
+                }
+            });
     }
 
     private void animateClick(View v) {
