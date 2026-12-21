@@ -149,6 +149,8 @@ services:
       - "443:443"
     networks:
       - nexacity-net
+    profiles:
+      - prod          # нужны SSL-сертификаты, поэтому в dev не запускается
 
   # ── Mailhog — локальный SMTP для разработки ─────────────
   mailhog:

@@ -24,7 +24,6 @@ services:
         -XX:MaxRAMPercentage=75.0
         -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
     ports:
-      - "8080:8080"
       - "5005:5005"   # Remote debug
     volumes:
       - ./server/src:/build/src   # Hot reload

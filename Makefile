@@ -28,7 +28,7 @@ dev-d: ## Запустить dev в фоне
 # ── Продакшн ─────────────────────────────────────────────
 prod: ## Запустить prod окружение
 	@echo "$(GREEN)Starting production environment...$(NC)"
-	docker compose --env-file .env up --build -d
+	docker compose --profile prod --env-file .env up --build -d
 
 build: ## Собрать образ API без запуска
 	docker compose build api
