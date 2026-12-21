@@ -35,7 +35,10 @@ public class CartFragment extends Fragment {
         RecyclerView rv = v.findViewById(R.id.rvCartItems);
 
         adapter = new CartAdapter(
-            item -> new Thread(() -> { db.cartDao().setQty(item.id, Math.max(0, item.quantity-1)); loadCart(); }).start(),
+            item -> new Thread(() -> {
+                if (item.quantity <= 1) db.cartDao().delete(item);
+                else db.cartDao().setQty(item.id, item.quantity - 1);
+                loadCart(); }).start(),
             item -> new Thread(() -> { db.cartDao().setQty(item.id, item.quantity+1); loadCart(); }).start(),
             item -> new Thread(() -> { db.cartDao().delete(item); loadCart(); }).start()
         );

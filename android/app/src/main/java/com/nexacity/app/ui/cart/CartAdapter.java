@@ -37,11 +37,11 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.VH> {
         VH(View v) { super(v);
             tvName = v.findViewById(R.id.tvCartItemName);
             tvPrice = v.findViewById(R.id.tvCartItemPrice);
-            tvQty = v.findViewById(R.id.tvCartItemQty);
+            tvQty = v.findViewById(R.id.tvQty);
             tvSubtotal = v.findViewById(R.id.tvCartItemSubtotal);
-            btnMinus = v.findViewById(R.id.btnCartMinus);
-            btnPlus = v.findViewById(R.id.btnCartPlus);
-            btnDelete = v.findViewById(R.id.btnCartDelete);
+            btnMinus = v.findViewById(R.id.btnDecrease);
+            btnPlus = v.findViewById(R.id.btnIncrease);
+            btnDelete = v.findViewById(R.id.btnRemove);
         }
     }
 }
